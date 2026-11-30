@@ -189,6 +189,17 @@ document.addEventListener("DOMContentLoaded", () => {
     htmlEl.setAttribute("dir", lang === "ar" ? "rtl" : "ltr");
     langLabel.textContent = lang === "en" ? "العربية" : "English";
 
+    // Dynamic SEO Document Title & Meta Description per language
+    const pageTitle =
+      lang === "ar"
+        ? `${data.hero.name.ar} | ${data.hero.title.ar} (.NET) — ${data.hero.name.en}`
+        : `${data.hero.name.en} | ${data.hero.title.en} (.NET) & Technical Consultant`;
+    document.title = pageTitle;
+    const metaDesc = document.querySelector('meta[name="description"]');
+    if (metaDesc && data.hero.description && data.hero.description[lang]) {
+      metaDesc.setAttribute("content", data.hero.description[lang]);
+    }
+
     // Static UI labels
     document.querySelectorAll("[data-i18n]").forEach((el) => {
       const key = el.getAttribute("data-i18n");
