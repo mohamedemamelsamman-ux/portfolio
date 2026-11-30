@@ -73,58 +73,82 @@ window.DEFAULT_PORTFOLIO_DATA = {
       pill: { ar: "إدارة الشركات والمؤسسات", en: "Business & Enterprise" },
       title: { ar: "بناء أنظمة الـ ERP وإدارة الأعمال", en: "Integrated Business & ERP Systems" },
       desc: {
-        ar: "تطوير منصات وأنظمة متكاملة تربط وتدير كافة عمليات شركتك اليومية، والتقارير، ولوحات التحكم الإدارية في نظام واحد موثوق وسريع.",
+        ar: "تطوير منصات وأنظمة متكاملة تربط وتدير كافة عمليات شركتك اليومية، والمبيعات، والمخازن، والتقارير الإدارية في نظام واحد موثوق وسريع.",
         en: "Building complete platforms that connect and manage your daily company operations, workflows, reports, and administrative dashboards in one reliable system."
       },
       highlights: [
-        { ar: "أنظمة إدارة مخصصة بالكامل لتناسب طبيعة عملك", en: "Custom ERP & management systems tailored to your workflow" },
-        { ar: "حماية عالية، صلاحيات متعددة للمستخدمين، وتقارير دقيقة", en: "High security, multi-user permissions & accurate reporting" }
-      ]
+        { ar: "أنظمة إدارة مخصصة بالكامل لتناسب طبيعة ودورة عملك", en: "Custom ERP & management systems tailored to your exact workflow" },
+        { ar: "حماية عالية، صلاحيات متعددة للمستخدمين، ولوحات تقارير لحظية", en: "High security, role-based permissions & real-time reporting dashboards" }
+      ],
+      impact: {
+        ar: "🎯 النتيجة لشركتك: توفير +60% من وقت الإدارة ومنع الأخطاء اليدوية تماماً.",
+        en: "🎯 Business Result: Save 60%+ of administrative time & eliminate manual errors."
+      },
+      tech: ["ASP.NET Core", "ASP.NET MVC", "C#", "SQL Server", "Clean Architecture"],
+      cta: { ar: "اطلب بناء نظام لشركتك", en: "Request an ERP / System" }
     },
     {
       id: "srv-2",
       num: "02",
       color: "indigo",
-      pill: { ar: "التصميم وتجربة المستخدم", en: "Design & User Experience" },
-      title: { ar: "تصميم وتطوير مواقع وواجهات عصرية", en: "Modern Websites & Interface Design" },
+      pill: { ar: "تقنيات تصميم وتطوير الواجهات", en: "UI/UX & Frontend Engineering" },
+      title: { ar: "تصميم وتطوير مواقع وواجهات تفاعلية عصرية", en: "Modern Websites & Interactive UI Engineering" },
       desc: {
-        ar: "تصميم وبرمجة مواقع ولوحات تحكم جذابة وسريعة التجاوب، تعمل بكفاءة وأناقة على الموبايل والتابلت والكمبيوتر وتجعل الاستخدام بسيطاً لأي شخص.",
-        en: "Designing and coding attractive, responsive websites and dashboards that look great on phones, tablets, and desktops — making complex tasks simple for any user."
+        ar: "تحويل الأفكار والأنظمة المعقدة إلى واجهات ويب ولوحات تحكم جذابة، سريعة، وسهلة الاستخدام تعمل بكفاءة وأناقة على الموبايل والتابلت والكمبيوتر.",
+        en: "Transforming complex workflows into attractive, fast, and intuitive web interfaces and dashboards that work seamlessly across phones, tablets, and desktops."
       },
       highlights: [
-        { ar: "تصميم بصري احترافي بخبرة في Photoshop و Illustrator", en: "Clean visual design backed by Photoshop & Illustrator expertise" },
-        { ar: "متجاوب 100% مع جميع مقاسات الشاشات والأجهزة", en: "100% responsive across mobile, tablet, and desktop screens" }
-      ]
+        { ar: "بناء واجهات قياسية بأحدث تقنيات HTML5, CSS3, Bootstrap, JavaScript & jQuery", en: "Pixel-perfect frontend engineering with HTML5, CSS3, Bootstrap, JS & jQuery" },
+        { ar: "تصميم متجاوب 100% (Responsive Media Queries) وتجربة مستخدم سلسة (UI/UX)", en: "100% responsive layouts (Media Queries) with intuitive UI/UX design flows" }
+      ],
+      impact: {
+        ar: "🎯 النتيجة لشركتك: واجهة احترافية تبهر عملاءك وتسهّل شغل موظفينك بدون تدريب معقد.",
+        en: "🎯 Business Result: A polished interface that impresses clients & simplifies staff work."
+      },
+      tech: ["HTML5 & CSS3", "Bootstrap", "JavaScript & jQuery", "Responsive Media Queries", "UI/UX Design"],
+      cta: { ar: "اطلب تصميم وتطوير واجهة موقعك", en: "Request Website / UI Design" }
     },
     {
       id: "srv-3",
       num: "03",
       color: "emerald",
-      pill: { ar: "الاستشارات وتطوير الأنظمة", en: "Technical Rescue & Upgrades" },
+      pill: { ar: "الاستشارات وإنقاذ الأنظمة", en: "Technical Rescue & Upgrades" },
       title: { ar: "إنقاذ وتحديث الأنظمة والمشاريع القائمة", en: "Upgrading & Fixing Existing Systems" },
       desc: {
-        ar: "هل لديك نظام بطيء أو مشروع برمجي متعثر؟ أتدخل كاستشاري تقني لإعادة تنظيم النظام وتسريعه وتأمينه وتجهيزه للإطلاق دون الحاجة لهدمه أو بنائه من الصفر.",
-        en: "Have a slow, unstable, or stalled software project? I step in as a Technical Consultant to reorganize, speed up, and secure your system without starting over from scratch."
+        ar: "هل لديك نظام بطيء أو مشروع برمجي متعثر؟ أتدخل كاستشاري تقني لإعادة هيكلة الكود (Refactoring) وتسريعه وتأمينه وتجهيزه للإطلاق دون هدمه أو بنائه من الصفر.",
+        en: "Have a slow, unstable, or stalled software project? I step in as a Technical Consultant to refactor, speed up, and secure your system without starting over from scratch."
       },
       highlights: [
-        { ar: "حل المشاكل التقنية المعقدة مع الحفاظ الكامل على قواعد عملك", en: "Solve architectural bottlenecks while keeping your business rules intact" },
-        { ar: "رفع كفاءة وسرعة النظام وتجهيزه للتشغيل الفعلي بأمان", en: "Prepare stalled projects for a smooth, successful launch" }
-      ]
+        { ar: "حل المشاكل المعمارية وتطوير نظام الحماية (Auth) مع الحفاظ على الـ Business Logic", en: "Solve architectural bottlenecks & upgrade Auth while keeping business rules intact" },
+        { ar: "توفير تكلفة ووقت إعادة البناء وتجهيز النظام للتشغيل الفعلي (Production)", en: "Save rebuild costs & prepare stalled projects for a smooth production launch" }
+      ],
+      impact: {
+        ar: "🎯 النتيجة لشركتك: إنقاذ استثمارك البرمجي وتوفير شهور من وقت وتكلفة إعادة البرمجة.",
+        en: "🎯 Business Result: Protect your software investment & save months of rebuild costs."
+      },
+      tech: ["Code Refactoring", "Repository & UoW", "Auth & Security", "Performance Tuning", "Technical Leadership"],
+      cta: { ar: "اطلب استشارة لإنقاذ أو تطوير نظامك", en: "Book a System Rescue Consultation" }
     },
     {
       id: "srv-4",
       num: "04",
       color: "amber",
       pill: { ar: "السرعة واستقرار البيانات", en: "Speed & Data Reliability" },
-      title: { ar: "تنظيم قواعد البيانات ورفع الكفاءة", en: "Database Management & Performance" },
+      title: { ar: "هندسة قواعد البيانات ومضاعفة سرعة الأداء", en: "Database Engineering & High-Speed Performance" },
       desc: {
-        ar: "بناء وتحسين قواعد بيانات الشركات لضمان سرعة استخراج التقارير والبحث وإتمام العمليات اليومية بسلاسة تامة مهما زاد حجم البيانات بمرور السنين.",
-        en: "Structuring and optimizing company databases so your reports, searches, and daily transactions run smoothly and reliably even as your data grows over the years."
+        ar: "بناء وتحسين قواعد بيانات الشركات لضمان سرعة استخراج التقارير الضخمة والبحث وإتمام العمليات اليومية في أجزاء من الثانية مهما زاد حجم البيانات.",
+        en: "Structuring and optimizing company databases so large reports, searches, and daily transactions run in milliseconds even as your data grows over the years."
       },
       highlights: [
-        { ar: "تسريع عمليات البحث والتقارير في قواعد بيانات SQL Server", en: "Fast data retrieval & query optimization in SQL Server" },
-        { ar: "هيكلة بيانات آمنة ومنظمة قابلة للتوسع المستقبلي", en: "Safe, well-structured data architecture built for growth" }
-      ]
+        { ar: "تحسين وتسريع الاستعلامات المعقدة في SQL Server و T-SQL و Entity Framework", en: "Deep query optimization across SQL Server, T-SQL, Entity Framework & LINQ" },
+        { ar: "هيكلة بيانات آمنة ومنظمة تتحمل ضغط العمل وتمنع بطء النظام مستقبلاً", en: "Scalable database schemas engineered to handle heavy workloads reliably" }
+      ],
+      impact: {
+        ar: "🎯 النتيجة لشركتك: تقارير وعمليات فورية بدون تهنيج أو انتظار مهما كبر حجم شركتك.",
+        en: "🎯 Business Result: Instant reports and zero lag even under heavy enterprise data growth."
+      },
+      tech: ["SQL Server", "T-SQL Optimization", "Entity Framework", "LINQ", "Schema Architecture"],
+      cta: { ar: "اطلب تسريع وتطوير قاعدة بياناتك", en: "Request Database Optimization" }
     }
   ],
   skills: [

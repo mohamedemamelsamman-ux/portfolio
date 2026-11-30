@@ -242,7 +242,27 @@ document.addEventListener("DOMContentLoaded", () => {
 
     document.getElementById("servicesGrid").innerHTML = (data.services || [])
       .map(
-        (srv, idx) => `
+        (srv, idx) => {
+          const impactText = srv.impact && srv.impact[lang] ? srv.impact[lang] : "";
+          const impactHtml = impactText
+            ? `<div class="service-impact-box">${escapeHtml(impactText)}</div>`
+            : "";
+
+          const techHtml =
+            srv.tech && srv.tech.length
+              ? `<div class="service-tech-row">${srv.tech
+                  .map((t) => `<span class="service-tech-pill" dir="ltr">${escapeHtml(t)}</span>`)
+                  .join("")}</div>`
+              : "";
+
+          const ctaText =
+            srv.cta && srv.cta[lang]
+              ? srv.cta[lang]
+              : lang === "ar"
+              ? "اطلب هذه الخدمة الآن"
+              : "Request This Service";
+
+          return `
       <article class="service-card service-${escapeHtml(srv.color || "blue")} reveal visible">
         <div class="service-top">
           <div class="service-icon-wrap">
@@ -256,10 +276,41 @@ document.addEventListener("DOMContentLoaded", () => {
         <ul class="service-highlights">
           ${(srv.highlights || []).map((h) => `<li>${escapeHtml(h[lang])}</li>`).join("")}
         </ul>
+        ${impactHtml}
+        ${techHtml}
+        <div class="service-footer">
+          <button type="button" class="service-cta-btn" data-service-subject="${escapeHtml(srv.title[lang])}">
+            <span>${escapeHtml(ctaText)}</span>
+            <svg class="icon icon-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+              <polyline points="12 5 19 12 12 19"></polyline>
+            </svg>
+          </button>
+        </div>
       </article>
-    `
+    `;
+        }
       )
       .join("");
+
+    // Bind Service CTA buttons -> scroll to Contact Form and prefill Subject
+    document.querySelectorAll(".service-cta-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const subjectTitle = btn.getAttribute("data-service-subject") || "";
+        const subjectInput = document.getElementById("senderSubject");
+        const contactSection = document.getElementById("contact");
+        if (subjectInput) {
+          subjectInput.value = subjectTitle;
+        }
+        if (contactSection) {
+          contactSection.scrollIntoView({ behavior: "smooth" });
+          setTimeout(() => {
+            const nameInput = document.getElementById("senderName");
+            if (nameInput) nameInput.focus();
+          }, 550);
+        }
+      });
+    });
 
     // Skills Grid
     document.getElementById("skillsGrid").innerHTML = (data.skills || [])

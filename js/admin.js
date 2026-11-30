@@ -691,6 +691,11 @@ function renderServicesEditor() {
     .map((srv, idx) => {
       const hAr = (srv.highlights || []).map((h) => h.ar).join("\n");
       const hEn = (srv.highlights || []).map((h) => h.en).join("\n");
+      const impactAr = (srv.impact && srv.impact.ar) || "";
+      const impactEn = (srv.impact && srv.impact.en) || "";
+      const ctaAr = (srv.cta && srv.cta.ar) || "";
+      const ctaEn = (srv.cta && srv.cta.en) || "";
+      const techStr = (srv.tech || []).join(", ");
 
       return `
       <div class="admin-card">
@@ -742,6 +747,33 @@ function renderServicesEditor() {
             <textarea rows="2" dir="ltr" oninput="updateServiceHighlights(${idx}, 'en', this.value)">${esc(hEn)}</textarea>
           </div>
         </div>
+
+        <div class="bilingual-grid">
+          <div class="field">
+            <label>🎯 النتيجة لشركتك (Business Impact) <span class="lang-chip">عربي</span></label>
+            <input type="text" value="${esc(impactAr)}" oninput="updateService(${idx}, 'impact', 'ar', this.value)" />
+          </div>
+          <div class="field">
+            <label>🎯 Business Result <span class="lang-chip">EN</span></label>
+            <input type="text" value="${esc(impactEn)}" oninput="updateService(${idx}, 'impact', 'en', this.value)" dir="ltr" />
+          </div>
+        </div>
+
+        <div class="bilingual-grid">
+          <div class="field">
+            <label>نص زرار الطلب (CTA Button) <span class="lang-chip">عربي</span></label>
+            <input type="text" value="${esc(ctaAr)}" oninput="updateService(${idx}, 'cta', 'ar', this.value)" />
+          </div>
+          <div class="field">
+            <label>CTA Button Text <span class="lang-chip">EN</span></label>
+            <input type="text" value="${esc(ctaEn)}" oninput="updateService(${idx}, 'cta', 'en', this.value)" dir="ltr" />
+          </div>
+        </div>
+
+        <div class="field">
+          <label>التقنيات المعروضة أسفل الكارت (افصل بينها بفاصلة <code>,</code>)</label>
+          <input type="text" value="${esc(techStr)}" dir="ltr" oninput="updateServiceTech(${idx}, this.value)" />
+        </div>
       </div>
     `;
     })
@@ -749,7 +781,16 @@ function renderServicesEditor() {
 }
 
 window.updateService = function (idx, field, lang, val) {
+  state.services[idx][field] = state.services[idx][field] || {};
   state.services[idx][field][lang] = val;
+  syncLivePreview();
+};
+
+window.updateServiceTech = function (idx, val) {
+  state.services[idx].tech = val
+    .split(",")
+    .map((s) => s.trim())
+    .filter(Boolean);
   syncLivePreview();
 };
 
