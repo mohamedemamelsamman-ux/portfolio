@@ -17,6 +17,7 @@ const uiTranslations = {
 
     "hero.ctaPrimary": "Start a Conversation",
     "hero.ctaHelp": "How Can I Help You?",
+    "hero.ctaAfterSales": "After-Sales Service",
     "hero.ctaSecondary": "View Companies & Experience",
     "hero.ctaDownload": "Download / Print CV",
 
@@ -84,6 +85,7 @@ const uiTranslations = {
 
     "hero.ctaPrimary": "تواصل معي الآن",
     "hero.ctaHelp": "كيف أساعدك؟",
+    "hero.ctaAfterSales": "خدمة ما بعد البيع",
     "hero.ctaSecondary": "أبرز الشركات وسنوات الخبرة",
     "hero.ctaDownload": "تحميل / طباعة الـ CV",
 
