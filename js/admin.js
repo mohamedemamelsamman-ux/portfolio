@@ -1223,7 +1223,7 @@ async function renderAnalyticsDashboard() {
             <span class="kpi-icon">👁️</span>
           </div>
           <div class="kpi-value">${Number(store.totalVisits || 0).toLocaleString()}</div>
-          <div class="kpi-trend">▲ +18% مقارنة بالأسبوع الماضي</div>
+          <div class="kpi-trend">زيارات فعلية منذ التصفير</div>
         </div>
 
         <div class="kpi-card kpi-emerald">
@@ -1232,7 +1232,7 @@ async function renderAnalyticsDashboard() {
             <span class="kpi-icon">👥</span>
           </div>
           <div class="kpi-value">${Number(store.uniqueVisitors || 0).toLocaleString()}</div>
-          <div class="kpi-trend">▲ زوار حقيقيين نشطين</div>
+          <div class="kpi-trend">أجهزة ومتصفحات حقيقية</div>
         </div>
 
         <div class="kpi-card kpi-indigo">
@@ -1250,7 +1250,7 @@ async function renderAnalyticsDashboard() {
             <span class="kpi-icon">🚀</span>
           </div>
           <div class="kpi-value">${Number(store.contactClicks || 0).toLocaleString()}</div>
-          <div class="kpi-trend">معدل التفاعل: ${engagementRate}% من الزوار</div>
+          <div class="kpi-trend">معدل التفاعل: ${store.totalVisits ? engagementRate : 0}% من الزوار</div>
         </div>
       `;
     }
@@ -1424,26 +1424,30 @@ async function renderAnalyticsDashboard() {
     // 6. Recent Activity Log Table
     const tbody = document.getElementById("recentActivityTableBody");
     if (tbody) {
-      tbody.innerHTML = (store.recentEvents || [])
-        .slice(0, 7)
-        .map(
-          (ev) => `
-        <tr>
-          <td style="font-weight:700; color:var(--text-muted);">${esc(ev.time)}</td>
-          <td style="font-weight:700;">${esc(ev.action)}</td>
-          <td>${esc(ev.device)}</td>
-          <td><span class="lang-chip">${esc(ev.lang)}</span></td>
-        </tr>
-      `
-        )
-        .join("");
+      const evList = (store.recentEvents || []).slice(0, 7);
+      if (evList.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="4" style="text-align:center; color:var(--text-muted); padding:18px;">لا توجد تفاعلات مسجلة بعد — افتح الموقع الرئيسي لتسجيل أول زيارة حقيقية!</td></tr>`;
+      } else {
+        tbody.innerHTML = evList
+          .map(
+            (ev) => `
+          <tr>
+            <td style="font-weight:700; color:var(--text-muted);">${esc(ev.time)}</td>
+            <td style="font-weight:700;">${esc(ev.action)}</td>
+            <td>${esc(ev.device)}</td>
+            <td><span class="lang-chip">${esc(ev.lang)}</span></td>
+          </tr>
+        `
+          )
+          .join("");
+      }
     }
 
     // 7. Populate Counter Settings Inputs
     const toggleSelect = document.getElementById("togglePublicCounterSelect");
     const manualInput = document.getElementById("manualVisitorCountInput");
     if (toggleSelect) toggleSelect.value = store.showPublicCounter !== false ? "true" : "false";
-    if (manualInput) manualInput.value = store.totalVisits || 200;
+    if (manualInput) manualInput.value = store.totalVisits || 0;
   } catch (err) {
     console.warn("Analytics render warning:", err);
   }
@@ -1598,6 +1602,18 @@ document.addEventListener("DOMContentLoaded", async () => {
     refreshAnalyticsBtn.addEventListener("click", async () => {
       await renderAnalyticsDashboard();
       showToast("📊 تم تحديث إحصائيات وتشارتات الزوار!");
+    });
+  }
+
+  const resetAnalyticsZeroBtn = document.getElementById("resetAnalyticsZeroBtn");
+  if (resetAnalyticsZeroBtn) {
+    resetAnalyticsZeroBtn.addEventListener("click", () => {
+      if (!confirm("هل تريد تصفير جميع العدادات والتشارتات للبدء من 0؟")) return;
+      if (window.PortfolioAnalytics) {
+        window.PortfolioAnalytics.resetToZero();
+        renderAnalyticsDashboard();
+        showToast("🗑️ تم تصفير جميع الإحصائيات والبدء من 0 حقيقي!");
+      }
     });
   }
 

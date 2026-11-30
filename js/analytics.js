@@ -1,11 +1,11 @@
 /**
- * Mohamed Emam Portfolio — Serverless Analytics & Visitor Counter Engine
- * Combines Global Cloud Counter API (CounterAPI.dev) for cross-device live visitor counting
- * with rich client/dashboard telemetry for interactive Charts in admin.html.
+ * Mohamed Emam Portfolio — Real Zero-Based Visitor & Event Analytics Engine
+ * Every counter starts at 0 (zero fake seed data) and increments strictly on real visitor actions,
+ * synced with Global Cloud Counter API (CounterAPI.dev) across devices.
  */
 
-const ANALYTICS_STORAGE_KEY = "me_portfolio_analytics_v1";
-const CLOUD_NAMESPACE = "mohamedemam_portfolio_2026";
+const ANALYTICS_STORAGE_KEY = "me_portfolio_analytics_real_v2";
+const CLOUD_NAMESPACE = "mohamedemam_live_v2";
 
 function getTodayIso() {
   return new Date().toISOString().split("T")[0];
@@ -30,55 +30,65 @@ function detectDeviceType() {
   return "desktop";
 }
 
-function createInitialAnalytics() {
+function createZeroAnalytics() {
   const days = getLast7DaysLabels();
-  const dailySeed = [18, 24, 21, 32, 29, 38, 45];
   const dailyVisits = {};
-  days.forEach((day, idx) => {
-    dailyVisits[day] = dailySeed[idx] || 20;
+  days.forEach((day) => {
+    dailyVisits[day] = 0;
   });
 
   return {
-    baseOffset: 185,
-    totalVisits: 207,
-    uniqueVisitors: 142,
-    cvPrints: 28,
-    timelineOpens: 64,
-    contactClicks: 39,
-    whatsappClicks: 24,
-    emailClicks: 11,
-    linkedinClicks: 19,
+    baseOffset: 0,
+    totalVisits: 0,
+    uniqueVisitors: 0,
+    cvPrints: 0,
+    timelineOpens: 0,
+    contactClicks: 0,
+    whatsappClicks: 0,
+    emailClicks: 0,
+    linkedinClicks: 0,
     showPublicCounter: true,
     dailyVisits,
     devices: {
-      desktop: 118,
-      mobile: 79,
-      tablet: 10
+      desktop: 0,
+      mobile: 0,
+      tablet: 0
     },
     languages: {
-      ar: 134,
-      en: 73
+      ar: 0,
+      en: 0
     },
     themes: {
-      light: 152,
-      dark: 55
+      light: 0,
+      dark: 0
     },
     sectionInteractions: {
-      erp: { labelAr: "أنظمة الـ ERP وإدارة الأعمال", labelEn: "ERP & Business Systems", count: 52 },
-      ui: { labelAr: "تصميم وتطوير الواجهات", labelEn: "Websites & UI Engineering", count: 44 },
-      rescue: { labelAr: "إنقاذ وتحديث الأنظمة", labelEn: "System Rescue & Refactoring", count: 37 },
-      db: { labelAr: "قواعد البيانات وتسريع الأداء", labelEn: "Database Optimization", count: 29 },
-      hosting: { labelAr: "سيرفر التجربة والاستضافة", labelEn: "Demo Server & Hosting", count: 48 },
-      warranty: { labelAr: "ضمان ما بعد البيع (+2 شهرين)", labelEn: "After-Sales Warranty", count: 61 }
+      erp: { labelAr: "أنظمة الـ ERP وإدارة الأعمال", labelEn: "ERP & Business Systems", count: 0 },
+      ui: { labelAr: "تصميم وتطوير الواجهات", labelEn: "Websites & UI Engineering", count: 0 },
+      rescue: { labelAr: "إنقاذ وتحديث الأنظمة", labelEn: "System Rescue & Refactoring", count: 0 },
+      db: { labelAr: "قواعد البيانات وتسريع الأداء", labelEn: "Database Optimization", count: 0 },
+      hosting: { labelAr: "سيرفر التجربة والاستضافة", labelEn: "Demo Server & Hosting", count: 0 },
+      warranty: { labelAr: "ضمان ما بعد البيع (+2 شهرين)", labelEn: "After-Sales Warranty", count: 0 }
     },
-    recentEvents: [
-      { time: "اليوم", action: "زيارة الصفحة الرئيسية", device: "Desktop", lang: "العربية" },
-      { time: "اليوم", action: "استعراض ضمان ما بعد البيع", device: "Mobile", lang: "العربية" },
-      { time: "اليوم", action: "فتح المخطط الزمني للخبرات", device: "Desktop", lang: "English" },
-      { time: "أمس", action: "تحميل / طباعة الـ CV", device: "Desktop", lang: "العربية" },
-      { time: "أمس", action: "ضغط على تواصل عبر واتساب", device: "Mobile", lang: "العربية" }
-    ]
+    recentEvents: []
   };
+}
+
+// Helper to increment or read a specific cloud counter key
+async function cloudCounterHit(key, increment = false) {
+  try {
+    const url = increment
+      ? `https://api.counterapi.dev/v1/${CLOUD_NAMESPACE}/${key}/up`
+      : `https://api.counterapi.dev/v1/${CLOUD_NAMESPACE}/${key}`;
+    const res = await fetch(url, { cache: "no-store" });
+    if (res.ok) {
+      const data = await res.json();
+      if (data && typeof data.count === "number") {
+        return data.count;
+      }
+    }
+  } catch (e) {}
+  return null;
 }
 
 window.PortfolioAnalytics = {
@@ -87,18 +97,17 @@ window.PortfolioAnalytics = {
       const raw = localStorage.getItem(ANALYTICS_STORAGE_KEY);
       if (raw) {
         const parsed = JSON.parse(raw);
-        // Ensure all last 7 days exist
         const days = getLast7DaysLabels();
         parsed.dailyVisits = parsed.dailyVisits || {};
         days.forEach((d) => {
           if (parsed.dailyVisits[d] === undefined) {
-            parsed.dailyVisits[d] = 12;
+            parsed.dailyVisits[d] = 0;
           }
         });
         return parsed;
       }
     } catch (e) {}
-    const init = createInitialAnalytics();
+    const init = createZeroAnalytics();
     this.saveStore(init);
     return init;
   },
@@ -109,27 +118,31 @@ window.PortfolioAnalytics = {
     } catch (e) {}
   },
 
-  // Hit global cloud counter API so visitor count increments across all visitors worldwide
+  resetToZero() {
+    localStorage.removeItem("me_portfolio_visited_before_v2");
+    sessionStorage.removeItem("me_portfolio_session_counted_v2");
+    const zeroed = createZeroAnalytics();
+    this.saveStore(zeroed);
+    return zeroed;
+  },
+
+  // Sync with cloud counters
   async syncCloudCounter(increment = false) {
     const store = this.getStore();
-    try {
-      const endpoint = increment
-        ? `https://api.counterapi.dev/v1/${CLOUD_NAMESPACE}/visits/up`
-        : `https://api.counterapi.dev/v1/${CLOUD_NAMESPACE}/visits`;
-      const res = await fetch(endpoint, { cache: "no-store" });
-      if (res.ok) {
-        const data = await res.json();
-        if (data && typeof data.count === "number") {
-          const globalTotal = (store.baseOffset || 185) + data.count;
-          if (globalTotal > store.totalVisits) {
-            store.totalVisits = globalTotal;
-            this.saveStore(store);
-          }
-        }
-      }
-    } catch (e) {
-      // Offline or ad-blocker fallback: local counter already incremented
+    const today = getTodayIso();
+
+    const cloudVisits = await cloudCounterHit("total_visits", increment);
+    if (typeof cloudVisits === "number") {
+      const total = Math.max(0, (store.baseOffset || 0) + cloudVisits);
+      store.totalVisits = Math.max(store.totalVisits, total);
     }
+
+    const cloudToday = await cloudCounterHit(`day_${today}`, increment);
+    if (typeof cloudToday === "number") {
+      store.dailyVisits[today] = Math.max(store.dailyVisits[today] || 0, cloudToday);
+    }
+
+    this.saveStore(store);
     return store.totalVisits;
   },
 
@@ -138,22 +151,23 @@ window.PortfolioAnalytics = {
     const today = getTodayIso();
     const device = detectDeviceType();
 
-    // Check if unique visitor in this browser
-    const isReturning = localStorage.getItem("me_portfolio_visited_before");
+    // Unique visitor check
+    const isReturning = localStorage.getItem("me_portfolio_visited_before_v2");
     if (!isReturning) {
-      store.uniqueVisitors = (store.uniqueVisitors || 140) + 1;
-      localStorage.setItem("me_portfolio_visited_before", "1");
+      store.uniqueVisitors = (store.uniqueVisitors || 0) + 1;
+      localStorage.setItem("me_portfolio_visited_before_v2", "1");
+      cloudCounterHit("unique_visitors", true);
     }
 
-    // Increment once per session so refreshing 10 times doesn't artificially inflate
-    const sessionHit = sessionStorage.getItem("me_portfolio_session_counted");
+    // Session visit check
+    const sessionHit = sessionStorage.getItem("me_portfolio_session_counted_v2");
     let shouldIncrementCloud = false;
 
     if (!sessionHit) {
-      sessionStorage.setItem("me_portfolio_session_counted", "1");
+      sessionStorage.setItem("me_portfolio_session_counted_v2", "1");
       shouldIncrementCloud = true;
-      store.totalVisits = (store.totalVisits || 200) + 1;
-      store.dailyVisits[today] = (store.dailyVisits[today] || 15) + 1;
+      store.totalVisits = (store.totalVisits || 0) + 1;
+      store.dailyVisits[today] = (store.dailyVisits[today] || 0) + 1;
       store.devices[device] = (store.devices[device] || 0) + 1;
 
       const langKey = currentLang === "en" ? "en" : "ar";
@@ -162,7 +176,10 @@ window.PortfolioAnalytics = {
       const themeKey = currentTheme === "dark" ? "dark" : "light";
       store.themes[themeKey] = (store.themes[themeKey] || 0) + 1;
 
-      this.pushEvent(store, "زيارة جديدة للموقع (Page Visit)", device, currentLang);
+      cloudCounterHit(`device_${device}`, true);
+      cloudCounterHit(`lang_${langKey}`, true);
+
+      this.pushEvent(store, "زيارة فعلية للموقع (Page Visit)", device, currentLang);
       this.saveStore(store);
     }
 
@@ -180,21 +197,26 @@ window.PortfolioAnalytics = {
 
     if (type === "cv_print") {
       store.cvPrints = (store.cvPrints || 0) + 1;
+      cloudCounterHit("cv_prints", true);
       this.pushEvent(store, "تحميل / طباعة الـ CV", device, lang);
     } else if (type === "timeline_open") {
       store.timelineOpens = (store.timelineOpens || 0) + 1;
+      cloudCounterHit("timeline_opens", true);
       this.pushEvent(store, "فتح المخطط الزمني للخبرات", device, lang);
     } else if (type === "whatsapp_click") {
       store.whatsappClicks = (store.whatsappClicks || 0) + 1;
       store.contactClicks = (store.contactClicks || 0) + 1;
+      cloudCounterHit("whatsapp_clicks", true);
       this.pushEvent(store, "تواصل عبر واتساب (WhatsApp)", device, lang);
     } else if (type === "email_click") {
       store.emailClicks = (store.emailClicks || 0) + 1;
       store.contactClicks = (store.contactClicks || 0) + 1;
+      cloudCounterHit("email_clicks", true);
       this.pushEvent(store, "تواصل عبر البريد الإلكتروني", device, lang);
     } else if (type === "linkedin_click") {
       store.linkedinClicks = (store.linkedinClicks || 0) + 1;
       store.contactClicks = (store.contactClicks || 0) + 1;
+      cloudCounterHit("linkedin_clicks", true);
       this.pushEvent(store, "زيارة حساب LinkedIn", device, lang);
     } else if (type === "service_click") {
       store.contactClicks = (store.contactClicks || 0) + 1;
@@ -204,6 +226,7 @@ window.PortfolioAnalytics = {
       if (store.sectionInteractions && store.sectionInteractions[key]) {
         store.sectionInteractions[key].count += 1;
       }
+      cloudCounterHit(`srv_${key}`, true);
       this.pushEvent(store, `طلب خدمة: ${meta.title || key}`, device, lang);
     }
 
