@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /admin.html
+Disallow: /data/
+Disallow: /versions/
+
+Sitemap: https://mohamedemamelsamman-ux.github.io/portfolio/sitemap.xml

@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" fill="none">
+  <rect width="1200" height="630" fill="#0F172A"/>
+  <circle cx="1050" cy="120" r="280" fill="#1D4ED8" fill-opacity="0.25"/>
+  <circle cx="150" cy="520" r="240" fill="#4F46E5" fill-opacity="0.2"/>
+  <rect x="60" y="60" width="1080" height="510" rx="28" fill="#161F33" stroke="#334155" stroke-width="2"/>
+  <rect x="110" y="115" width="84" height="84" rx="20" fill="url(#ogGrad)"/>
+  <text x="152" y="168" text-anchor="middle" fill="#FFFFFF" font-family="Arial, sans-serif" font-weight="800" font-size="34">ME</text>
+  <text x="110" y="275" fill="#F8FAFC" font-family="Arial, sans-serif" font-weight="800" font-size="52">Mohamed Emam Elsamman</text>
+  <text x="110" y="340" fill="#60A5FA" font-family="Arial, sans-serif" font-weight="700" font-size="34">Software Developer Specialist (.NET) &amp; Technical Consultant</text>
+  <text x="110" y="410" fill="#94A3B8" font-family="Arial, sans-serif" font-weight="500" font-size="24">+10 Years Experience • Enterprise ERP Systems • ASP.NET Core / MVC • Responsive UI Design</text>
+  <rect x="110" y="455" width="230" height="54" rx="12" fill="#1E293B" stroke="#3B82F6"/>
+  <text x="225" y="490" text-anchor="middle" fill="#60A5FA" font-family="Arial, sans-serif" font-weight="700" font-size="22">+10 Years Experience</text>
+  <rect x="360" y="455" width="230" height="54" rx="12" fill="#1E293B" stroke="#10B981"/>
+  <text x="475" y="490" text-anchor="middle" fill="#34D399" font-family="Arial, sans-serif" font-weight="700" font-size="22">ERP &amp; Web Systems</text>
+  <rect x="610" y="455" width="260" height="54" rx="12" fill="#1E293B" stroke="#818CF8"/>
+  <text x="740" y="490" text-anchor="middle" fill="#A5B4FC" font-family="Arial, sans-serif" font-weight="700" font-size="22">2+ Months Free Support</text>
+  <defs>
+    <linearGradient id="ogGrad" x1="110" y1="115" x2="194" y2="199" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#1D4ED8"/>
+      <stop offset="1" stop-color="#4F46E5"/>
+    </linearGradient>
+  </defs>
+</svg>
