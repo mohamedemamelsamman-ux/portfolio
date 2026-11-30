@@ -1617,6 +1617,19 @@ document.addEventListener("DOMContentLoaded", async () => {
     });
   }
 
+  // Auto-refresh Analytics Charts live whenever index.html records a visit/click in another tab or when switching back to admin tab
+  window.addEventListener("storage", (e) => {
+    if (e.key === "me_portfolio_analytics_real_v2") {
+      renderAnalyticsDashboard();
+    }
+  });
+
+  document.addEventListener("visibilitychange", () => {
+    if (!document.hidden) {
+      renderAnalyticsDashboard();
+    }
+  });
+
   const saveCounterSettingsBtn = document.getElementById("saveCounterSettingsBtn");
   if (saveCounterSettingsBtn) {
     saveCounterSettingsBtn.addEventListener("click", () => {

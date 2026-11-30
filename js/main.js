@@ -605,28 +605,61 @@ document.addEventListener("DOMContentLoaded", () => {
 
   renderAll(currentLang);
 
-  // Record Page Visit & Update Footer Visitor Counter
-  if (window.PortfolioAnalytics) {
-    window.PortfolioAnalytics.recordPageVisit(currentLang, savedTheme).then((info) => {
-      const pill = document.getElementById("visitorCounterPill");
-      const numEl = document.getElementById("visitorCountNumber");
-      if (numEl) numEl.textContent = Number(info.totalVisits).toLocaleString();
-      if (pill && !info.showPublicCounter) {
-        pill.style.display = "none";
-      }
-    });
+  // Record Page Visit Synchronously (0ms delay) & Update Footer Visitor Counter
+  function updateVisitorPillUI(count, showPublic) {
+    const pill = document.getElementById("visitorCounterPill");
+    const numEl = document.getElementById("visitorCountNumber");
+    if (numEl) numEl.textContent = Number(count || 0).toLocaleString();
+    if (pill) {
+      pill.style.display = showPublic === false ? "none" : "inline-flex";
+    }
   }
+
+  if (window.PortfolioAnalytics) {
+    const info = window.PortfolioAnalytics.recordPageVisit(currentLang, savedTheme, (cloudTotal) => {
+      updateVisitorPillUI(cloudTotal, true);
+    });
+    updateVisitorPillUI(info.totalVisits, info.showPublicCounter);
+  }
+
+  // Global Click Delegation for All Contact Links & Hero Buttons
+  document.addEventListener("click", (e) => {
+    if (!window.PortfolioAnalytics) return;
+    const link = e.target.closest("a");
+    if (!link) return;
+    const href = link.getAttribute("href") || "";
+
+    if (href.startsWith("mailto:")) {
+      window.PortfolioAnalytics.recordEvent("email_click");
+    } else if (href.includes("wa.me")) {
+      window.PortfolioAnalytics.recordEvent("whatsapp_click");
+    } else if (href.includes("linkedin.com")) {
+      window.PortfolioAnalytics.recordEvent("linkedin_click");
+    } else if (href.startsWith("tel:")) {
+      window.PortfolioAnalytics.recordEvent("phone_click");
+    } else if (link.closest(".hero-cta")) {
+      const label = link.textContent.trim();
+      const sectionKey = href === "#afterSalesGuarantee" ? "warranty" : href === "#about" ? "erp" : null;
+      window.PortfolioAnalytics.recordEvent("hero_cta", { label, sectionKey });
+    }
+  });
 
   langToggleBtn.addEventListener("click", () => {
     currentLang = currentLang === "en" ? "ar" : "en";
     renderAll(currentLang);
     localStorage.setItem("me_portfolio_lang", currentLang);
+    if (window.PortfolioAnalytics) {
+      window.PortfolioAnalytics.recordEvent("lang_switch", { lang: currentLang });
+    }
   });
 
-  // Live sync if edited in Admin Dashboard in another tab
+  // Live sync if edited or reset in Admin Dashboard in another tab
   window.addEventListener("storage", (e) => {
     if (e.key === "me_portfolio_cms_data") {
       renderAll(currentLang);
+    } else if (e.key === "me_portfolio_analytics_real_v2" && window.PortfolioAnalytics) {
+      const s = window.PortfolioAnalytics.getStore();
+      updateVisitorPillUI(s.totalVisits, s.showPublicCounter);
     }
   });
 

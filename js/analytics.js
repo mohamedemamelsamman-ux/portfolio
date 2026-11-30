@@ -1,7 +1,8 @@
 /**
- * Mohamed Emam Portfolio — Real Zero-Based Visitor & Event Analytics Engine
- * Every counter starts at 0 (zero fake seed data) and increments strictly on real visitor actions,
- * synced with Global Cloud Counter API (CounterAPI.dev) across devices.
+ * Mohamed Emam Portfolio — Real-Time Zero-Based Visitor & Event Analytics Engine
+ * - Instant synchronous updates (0ms delay) on every page visit/refresh & button click.
+ * - Live cross-tab sync with Admin Dashboard (`storage` & `visibilitychange` events).
+ * - Non-blocking background cloud counter sync.
  */
 
 const ANALYTICS_STORAGE_KEY = "me_portfolio_analytics_real_v2";
@@ -74,13 +75,16 @@ function createZeroAnalytics() {
   };
 }
 
-// Helper to increment or read a specific cloud counter key
+// Non-blocking cloud counter helper with 2.5s timeout
 async function cloudCounterHit(key, increment = false) {
   try {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 2500);
     const url = increment
       ? `https://api.counterapi.dev/v1/${CLOUD_NAMESPACE}/${key}/up`
       : `https://api.counterapi.dev/v1/${CLOUD_NAMESPACE}/${key}`;
-    const res = await fetch(url, { cache: "no-store" });
+    const res = await fetch(url, { cache: "no-store", signal: controller.signal });
+    clearTimeout(timer);
     if (res.ok) {
       const data = await res.json();
       if (data && typeof data.count === "number") {
@@ -104,6 +108,11 @@ window.PortfolioAnalytics = {
             parsed.dailyVisits[d] = 0;
           }
         });
+        parsed.devices = parsed.devices || { desktop: 0, mobile: 0, tablet: 0 };
+        parsed.languages = parsed.languages || { ar: 0, en: 0 };
+        parsed.themes = parsed.themes || { light: 0, dark: 0 };
+        parsed.sectionInteractions = parsed.sectionInteractions || createZeroAnalytics().sectionInteractions;
+        parsed.recentEvents = parsed.recentEvents || [];
         return parsed;
       }
     } catch (e) {}
@@ -114,6 +123,7 @@ window.PortfolioAnalytics = {
 
   saveStore(store) {
     try {
+      store._lastModified = Date.now();
       localStorage.setItem(ANALYTICS_STORAGE_KEY, JSON.stringify(store));
     } catch (e) {}
   },
@@ -122,36 +132,18 @@ window.PortfolioAnalytics = {
     localStorage.removeItem("me_portfolio_visited_before_v2");
     sessionStorage.removeItem("me_portfolio_session_counted_v2");
     const zeroed = createZeroAnalytics();
+    zeroed._resetTimestamp = Date.now();
     this.saveStore(zeroed);
     return zeroed;
   },
 
-  // Sync with cloud counters
-  async syncCloudCounter(increment = false) {
-    const store = this.getStore();
-    const today = getTodayIso();
-
-    const cloudVisits = await cloudCounterHit("total_visits", increment);
-    if (typeof cloudVisits === "number") {
-      const total = Math.max(0, (store.baseOffset || 0) + cloudVisits);
-      store.totalVisits = Math.max(store.totalVisits, total);
-    }
-
-    const cloudToday = await cloudCounterHit(`day_${today}`, increment);
-    if (typeof cloudToday === "number") {
-      store.dailyVisits[today] = Math.max(store.dailyVisits[today] || 0, cloudToday);
-    }
-
-    this.saveStore(store);
-    return store.totalVisits;
-  },
-
-  async recordPageVisit(currentLang, currentTheme) {
+  // Record page visit synchronously first so every refresh/visit updates 100% immediately
+  recordPageVisit(currentLang, currentTheme, onCloudUpdate) {
     const store = this.getStore();
     const today = getTodayIso();
     const device = detectDeviceType();
 
-    // Unique visitor check
+    // 1. Unique visitor check
     const isReturning = localStorage.getItem("me_portfolio_visited_before_v2");
     if (!isReturning) {
       store.uniqueVisitors = (store.uniqueVisitors || 0) + 1;
@@ -159,33 +151,36 @@ window.PortfolioAnalytics = {
       cloudCounterHit("unique_visitors", true);
     }
 
-    // Session visit check
-    const sessionHit = sessionStorage.getItem("me_portfolio_session_counted_v2");
-    let shouldIncrementCloud = false;
+    // 2. Always increment totalVisits & dailyVisits on page load/refresh
+    store.totalVisits = (store.totalVisits || 0) + 1;
+    store.dailyVisits[today] = (store.dailyVisits[today] || 0) + 1;
+    store.devices[device] = (store.devices[device] || 0) + 1;
 
-    if (!sessionHit) {
-      sessionStorage.setItem("me_portfolio_session_counted_v2", "1");
-      shouldIncrementCloud = true;
-      store.totalVisits = (store.totalVisits || 0) + 1;
-      store.dailyVisits[today] = (store.dailyVisits[today] || 0) + 1;
-      store.devices[device] = (store.devices[device] || 0) + 1;
+    const langKey = currentLang === "en" ? "en" : "ar";
+    store.languages[langKey] = (store.languages[langKey] || 0) + 1;
 
-      const langKey = currentLang === "en" ? "en" : "ar";
-      store.languages[langKey] = (store.languages[langKey] || 0) + 1;
+    const themeKey = currentTheme === "dark" ? "dark" : "light";
+    store.themes[themeKey] = (store.themes[themeKey] || 0) + 1;
 
-      const themeKey = currentTheme === "dark" ? "dark" : "light";
-      store.themes[themeKey] = (store.themes[themeKey] || 0) + 1;
+    this.pushEvent(store, "زيارة وتصفح الصفحة الرئيسية (Page Visit)", device, currentLang);
+    this.saveStore(store);
 
-      cloudCounterHit(`device_${device}`, true);
-      cloudCounterHit(`lang_${langKey}`, true);
+    // 3. Background non-blocking cloud sync
+    cloudCounterHit("total_visits", true).then((cloudCount) => {
+      if (typeof cloudCount === "number" && !store._resetTimestamp) {
+        const latestStore = this.getStore();
+        if (cloudCount > latestStore.totalVisits) {
+          latestStore.totalVisits = cloudCount;
+          this.saveStore(latestStore);
+          if (typeof onCloudUpdate === "function") {
+            onCloudUpdate(latestStore.totalVisits);
+          }
+        }
+      }
+    });
 
-      this.pushEvent(store, "زيارة فعلية للموقع (Page Visit)", device, currentLang);
-      this.saveStore(store);
-    }
-
-    const finalCount = await this.syncCloudCounter(shouldIncrementCloud);
     return {
-      totalVisits: finalCount,
+      totalVisits: store.totalVisits,
       showPublicCounter: store.showPublicCounter !== false
     };
   },
@@ -218,6 +213,15 @@ window.PortfolioAnalytics = {
       store.contactClicks = (store.contactClicks || 0) + 1;
       cloudCounterHit("linkedin_clicks", true);
       this.pushEvent(store, "زيارة حساب LinkedIn", device, lang);
+    } else if (type === "phone_click") {
+      store.contactClicks = (store.contactClicks || 0) + 1;
+      this.pushEvent(store, "اتصال هاتفي مباشر", device, lang);
+    } else if (type === "hero_cta") {
+      store.contactClicks = (store.contactClicks || 0) + 1;
+      if (meta.sectionKey && store.sectionInteractions && store.sectionInteractions[meta.sectionKey]) {
+        store.sectionInteractions[meta.sectionKey].count += 1;
+      }
+      this.pushEvent(store, `ضغط زر الواجهة: ${meta.label || ""}`, device, lang);
     } else if (type === "service_click") {
       store.contactClicks = (store.contactClicks || 0) + 1;
       const srvIdx = meta.index || 0;
@@ -228,6 +232,10 @@ window.PortfolioAnalytics = {
       }
       cloudCounterHit(`srv_${key}`, true);
       this.pushEvent(store, `طلب خدمة: ${meta.title || key}`, device, lang);
+    } else if (type === "lang_switch") {
+      const langKey = meta.lang === "en" ? "en" : "ar";
+      store.languages[langKey] = (store.languages[langKey] || 0) + 1;
+      this.pushEvent(store, `تغيير لغة الموقع إلى ${langKey === "en" ? "English" : "العربية"}`, device, meta.lang);
     }
 
     this.saveStore(store);
@@ -235,7 +243,7 @@ window.PortfolioAnalytics = {
 
   pushEvent(store, actionText, device, lang) {
     const now = new Date();
-    const timeStr = now.toLocaleTimeString("ar-EG", { hour: "2-digit", minute: "2-digit" });
+    const timeStr = now.toLocaleTimeString("ar-EG", { hour: "2-digit", minute: "2-digit", second: "2-digit" });
     store.recentEvents = store.recentEvents || [];
     store.recentEvents.unshift({
       time: timeStr,
