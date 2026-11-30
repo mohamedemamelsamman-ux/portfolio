@@ -14,6 +14,95 @@
       background: var(--bg-secondary);
     }
 
+    /* ==================== LOGIN GATE OVERLAY ==================== */
+    .login-gate {
+      position: fixed;
+      inset: 0;
+      z-index: 3000;
+      background: var(--bg-primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+
+    .login-gate.hidden {
+      display: none !important;
+    }
+
+    .login-card {
+      width: 100%;
+      max-width: 430px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 38px 32px;
+      box-shadow: var(--shadow-lg);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .login-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      inset-inline: 0;
+      height: 4px;
+      background: linear-gradient(90deg, var(--accent-primary), var(--indigo), var(--emerald));
+    }
+
+    .login-header {
+      text-align: center;
+      margin-bottom: 28px;
+    }
+
+    .login-badge {
+      width: 56px;
+      height: 56px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, var(--accent-primary), var(--indigo));
+      color: #ffffff;
+      font-size: 1.5rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 14px;
+      box-shadow: 0 10px 22px -6px rgba(29, 78, 216, 0.45);
+    }
+
+    .login-title {
+      font-size: 1.4rem;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+
+    .login-subtitle {
+      font-size: 0.86rem;
+      color: var(--text-secondary);
+    }
+
+    .login-error {
+      display: none;
+      background: rgba(239, 68, 68, 0.1);
+      border: 1px solid rgba(239, 68, 68, 0.3);
+      color: #ef4444;
+      padding: 10px 14px;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      margin-bottom: 16px;
+      text-align: center;
+    }
+
+    .login-error.show {
+      display: block;
+    }
+
+    /* ==================== ADMIN SHELL ==================== */
+    .admin-app.locked {
+      display: none !important;
+    }
+
     .admin-layout {
       display: grid;
       grid-template-columns: 270px 1fr;
@@ -310,12 +399,26 @@
       gap: 8px;
     }
 
+    .hash-preview-box {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      padding: 14px 16px;
+      font-family: monospace;
+      font-size: 0.78rem;
+      color: var(--text-secondary);
+      overflow-x: auto;
+      direction: ltr;
+      text-align: left;
+      margin-top: 12px;
+    }
+
     /* Toast Notification */
     .toast {
       position: fixed;
       bottom: 24px;
       inset-inline-end: 24px;
-      z-index: 2000;
+      z-index: 4000;
       background: #0f172a;
       color: #ffffff;
       padding: 14px 22px;
@@ -363,221 +466,316 @@
   </style>
 </head>
 <body>
-  <!-- ==================== TOP BAR ==================== -->
-  <header class="navbar">
-    <div class="container nav-container" style="max-width: 1440px;">
-      <div class="brand">
-        <span class="brand-badge">⚙️</span>
-        <div class="brand-text">
-          <span class="brand-name">لوحة تحكم البورتفوليو (Dashboard)</span>
-          <span class="brand-role">تحكم كامل بدون قاعدة بيانات أو سيرفر</span>
-        </div>
+  <!-- ==================== 1. SECURE LOGIN GATE ==================== -->
+  <div class="login-gate" id="loginGate">
+    <div class="login-card">
+      <div class="login-header">
+        <div class="login-badge">🔒</div>
+        <h1 class="login-title">تسجيل الدخول للداشبورد</h1>
+        <p class="login-subtitle">محمية بتشفير SHA-256 (ملف <code>data/auth.json</code>)</p>
       </div>
 
-      <div class="nav-actions">
-        <a href="index.html" target="_blank" class="btn btn-secondary btn-sm">
-          <span>👁️ معاينة الموقع (Live Preview)</span>
-        </a>
-        <button type="button" class="btn btn-outline btn-sm" id="exportDataBtn" title="تنزيل ملف البيانات يدوياً">
-          <span>📥 تنزيل ملف البيانات</span>
+      <div class="login-error" id="loginError">❌ اسم المستخدم أو كلمة المرور غير صحيحة</div>
+
+      <form id="loginForm">
+        <div class="field" style="margin-bottom: 16px;">
+          <label for="loginUsername">اسم المستخدم (Username)</label>
+          <input type="text" id="loginUsername" required autocomplete="username" placeholder="admin" dir="ltr" />
+        </div>
+
+        <div class="field" style="margin-bottom: 22px;">
+          <label for="loginPassword">كلمة المرور (Password)</label>
+          <input type="password" id="loginPassword" required autocomplete="current-password" placeholder="••••••••" dir="ltr" />
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-full">
+          <span>🔓 دخول للوحة التحكم</span>
         </button>
-        <button type="button" class="btn btn-primary btn-sm" id="saveAllBtn">
-          <span>💾 حفظ كافة التعديلات</span>
-        </button>
-        <button class="btn-icon theme-toggle" id="themeToggle" type="button" title="Light / Dark Mode">
-          <svg class="icon icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
-          </svg>
-          <svg class="icon icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-            <circle cx="12" cy="12" r="5"></circle>
-            <line x1="12" y1="1" x2="12" y2="3"></line>
-            <line x1="12" y1="21" x2="12" y2="23"></line>
-            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
-            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
-            <line x1="1" y1="12" x2="3" y2="12"></line>
-            <line x1="21" y1="12" x2="23" y2="12"></line>
-            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
-            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
-          </svg>
-        </button>
-      </div>
+      </form>
     </div>
-  </header>
+  </div>
 
-  <!-- ==================== ADMIN LAYOUT ==================== -->
-  <div class="admin-layout">
-    <!-- Sidebar Tabs -->
-    <aside class="admin-sidebar">
-      <span class="sidebar-section-label">أقسام الموقع</span>
-      <button type="button" class="tab-btn active" data-tab="tab-hero">
-        <span>🏠 الواجهة والعدادات</span>
-      </button>
-      <button type="button" class="tab-btn" data-tab="tab-companies">
-        <span>🏢 الشركات واللوجوهات</span>
-        <span class="tab-badge" id="badgeCompanies">7</span>
-      </button>
-      <button type="button" class="tab-btn" data-tab="tab-timeline">
-        <span>⏳ المخطط الزمني (Popup)</span>
-        <span class="tab-badge" id="badgeTimeline">8</span>
-      </button>
-      <button type="button" class="tab-btn" data-tab="tab-services">
-        <span>✨ الخبرات والخدمات</span>
-        <span class="tab-badge" id="badgeServices">4</span>
-      </button>
-      <button type="button" class="tab-btn" data-tab="tab-skills">
-        <span>🛠️ المهارات التقنية</span>
-        <span class="tab-badge" id="badgeSkills">4</span>
-      </button>
-      <button type="button" class="tab-btn" data-tab="tab-projects">
-        <span>🚀 الحلول البرمجية</span>
-        <span class="tab-badge" id="badgeProjects">3</span>
-      </button>
-      <button type="button" class="tab-btn" data-tab="tab-education">
-        <span>🎓 التعليم والشهادات</span>
-        <span class="tab-badge" id="badgeEducation">3</span>
-      </button>
-      <button type="button" class="tab-btn" data-tab="tab-contact">
-        <span>📞 بيانات التواصل</span>
-      </button>
+  <!-- ==================== 2. PROTECTED ADMIN APP ==================== -->
+  <div class="admin-app locked" id="adminApp">
+    <!-- TOP BAR -->
+    <header class="navbar">
+      <div class="container nav-container" style="max-width: 1440px;">
+        <div class="brand">
+          <span class="brand-badge">⚙️</span>
+          <div class="brand-text">
+            <span class="brand-name">لوحة تحكم البورتفوليو (Dashboard)</span>
+            <span class="brand-role">تحكم كامل بدون قاعدة بيانات أو سيرفر</span>
+          </div>
+        </div>
 
-      <div style="margin-top: auto; padding-top: 20px; border-top: 1px solid var(--border-color);">
-        <button type="button" class="btn btn-danger btn-sm btn-full" id="resetDefaultBtn">
-          <span>🔄 استعادة البيانات الأصلية</span>
-        </button>
+        <div class="nav-actions">
+          <a href="index.html" target="_blank" class="btn btn-secondary btn-sm">
+            <span>👁️ معاينة الموقع</span>
+          </a>
+          <button type="button" class="btn btn-outline btn-sm" id="exportDataBtn" title="تنزيل ملف البيانات يدوياً">
+            <span>📥 تنزيل البيانات</span>
+          </button>
+          <button type="button" class="btn btn-primary btn-sm" id="saveAllBtn">
+            <span>💾 حفظ كافة التعديلات</span>
+          </button>
+          <button type="button" class="btn btn-danger btn-sm" id="logoutBtn" title="تسجيل الخروج">
+            <span>🚪 خروج</span>
+          </button>
+          <button class="btn-icon theme-toggle" id="themeToggle" type="button" title="Light / Dark Mode">
+            <svg class="icon icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+            </svg>
+            <svg class="icon icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <circle cx="12" cy="12" r="5"></circle>
+              <line x1="12" y1="1" x2="12" y2="3"></line>
+              <line x1="12" y1="21" x2="12" y2="23"></line>
+              <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+              <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+              <line x1="1" y1="12" x2="3" y2="12"></line>
+              <line x1="21" y1="12" x2="23" y2="12"></line>
+              <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+              <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+            </svg>
+          </button>
+        </div>
       </div>
-    </aside>
+    </header>
 
-    <!-- Main Content Area -->
-    <main class="admin-main">
-      <!-- Direct Folder Sync Banner -->
-      <div class="folder-banner" id="folderBanner">
-        <div class="folder-info">
-          <span class="folder-status-dot"></span>
-          <div>
-            <h4 id="folderStatusTitle">الحفظ المباشر في فولدر المشروع (اختياري للملفات والصور)</h4>
-            <p id="folderStatusDesc">
-              أي تعديل بتعمله بيتحفظ فوراً في المتصفح للمعاينة، ولما تربط فولدر المشروع (<code>e:\portfolio</code>) هيحفظ الصور المرفوعة تلقائياً في فولدر <code>assets/companies/</code> ويحدث ملف <code>js/portfolio-data.js</code> مباشرة!
-            </p>
-          </div>
-        </div>
-        <button type="button" class="btn btn-primary btn-sm" id="connectFolderBtn">
-          <span>📂 ربط فولدر المشروع للحفظ المباشر</span>
+    <!-- ADMIN LAYOUT -->
+    <div class="admin-layout">
+      <!-- Sidebar Tabs -->
+      <aside class="admin-sidebar">
+        <span class="sidebar-section-label">أقسام الموقع</span>
+        <button type="button" class="tab-btn active" data-tab="tab-hero">
+          <span>🏠 الواجهة والعدادات</span>
         </button>
-      </div>
+        <button type="button" class="tab-btn" data-tab="tab-companies">
+          <span>🏢 الشركات واللوجوهات</span>
+          <span class="tab-badge" id="badgeCompanies">7</span>
+        </button>
+        <button type="button" class="tab-btn" data-tab="tab-timeline">
+          <span>⏳ المخطط الزمني (Popup)</span>
+          <span class="tab-badge" id="badgeTimeline">8</span>
+        </button>
+        <button type="button" class="tab-btn" data-tab="tab-services">
+          <span>✨ الخبرات والخدمات</span>
+          <span class="tab-badge" id="badgeServices">4</span>
+        </button>
+        <button type="button" class="tab-btn" data-tab="tab-skills">
+          <span>🛠️ المهارات التقنية</span>
+          <span class="tab-badge" id="badgeSkills">4</span>
+        </button>
+        <button type="button" class="tab-btn" data-tab="tab-projects">
+          <span>🚀 الحلول البرمجية</span>
+          <span class="tab-badge" id="badgeProjects">3</span>
+        </button>
+        <button type="button" class="tab-btn" data-tab="tab-education">
+          <span>🎓 التعليم والشهادات</span>
+          <span class="tab-badge" id="badgeEducation">3</span>
+        </button>
+        <button type="button" class="tab-btn" data-tab="tab-contact">
+          <span>📞 بيانات التواصل</span>
+        </button>
 
-      <!-- 1. TAB: HERO & COUNTERS -->
-      <section class="tab-panel active" id="tab-hero">
-        <div class="panel-header">
-          <div>
-            <h2 class="panel-title">🏠 الواجهة الرئيسية وبوكسات العدادات</h2>
-            <p class="panel-subtitle">عدل الاسم، المسمى الوظيفي، النبذة، والأرقام في البوكسات الأربعة بالعربي والإنجليزي.</p>
+        <span class="sidebar-section-label" style="margin-top: 12px;">الحماية والإعدادات</span>
+        <button type="button" class="tab-btn" data-tab="tab-security">
+          <span>🔐 الأمان وكلمة المرور</span>
+        </button>
+
+        <div style="margin-top: auto; padding-top: 20px; border-top: 1px solid var(--border-color);">
+          <button type="button" class="btn btn-danger btn-sm btn-full" id="resetDefaultBtn">
+            <span>🔄 استعادة البيانات الأصلية</span>
+          </button>
+        </div>
+      </aside>
+
+      <!-- Main Content Area -->
+      <main class="admin-main">
+        <!-- Direct Folder Sync Banner -->
+        <div class="folder-banner" id="folderBanner">
+          <div class="folder-info">
+            <span class="folder-status-dot"></span>
+            <div>
+              <h4 id="folderStatusTitle">الحفظ المباشر في فولدر المشروع (للملفات والصور وملف الباسورد المتهيش)</h4>
+              <p id="folderStatusDesc">
+                لما تربط فولدر المشروع (<code>e:\portfolio</code>) هيحفظ الصور المرفوعة في <code>assets/companies/</code>، ويحدث <code>js/portfolio-data.js</code> وملف الباسورد المتهيش <code>data/auth.json</code> مباشرة!
+              </p>
+            </div>
           </div>
+          <button type="button" class="btn btn-primary btn-sm" id="connectFolderBtn">
+            <span>📂 ربط فولدر المشروع للحفظ المباشر</span>
+          </button>
         </div>
 
-        <div class="admin-card">
-          <div class="admin-card-header">
-            <h3 class="admin-card-title">البيانات الأساسية (Hero Section)</h3>
+        <!-- 1. TAB: HERO & COUNTERS -->
+        <section class="tab-panel active" id="tab-hero">
+          <div class="panel-header">
+            <div>
+              <h2 class="panel-title">🏠 الواجهة الرئيسية وبوكسات العدادات</h2>
+              <p class="panel-subtitle">عدل الاسم، المسمى الوظيفي، النبذة، والأرقام في البوكسات الأربعة بالعربي والإنجليزي.</p>
+            </div>
           </div>
-          <div id="heroFormContainer"></div>
-        </div>
 
-        <div class="panel-header" style="margin-top: 32px;">
-          <div>
-            <h3 class="panel-title" style="font-size: 1.25rem;">📊 بوكسات العدادات والإحصائيات (4 بوكسات)</h3>
+          <div class="admin-card">
+            <div class="admin-card-header">
+              <h3 class="admin-card-title">البيانات الأساسية (Hero Section)</h3>
+            </div>
+            <div id="heroFormContainer"></div>
           </div>
-          <button type="button" class="btn btn-secondary btn-sm" id="addCounterBtn">➕ إضافة عداد جديد</button>
-        </div>
-        <div id="countersEditorList"></div>
-      </section>
 
-      <!-- 2. TAB: COMPANIES & LOGOS -->
-      <section class="tab-panel" id="tab-companies">
-        <div class="panel-header">
-          <div>
-            <h2 class="panel-title">🏢 أبرز الشركات واللوجوهات</h2>
-            <p class="panel-subtitle">ضف شركات جديدة، عدل عدد السنين أو المسمى، أو ارفع صورة لوجو أي شركة (تتحفظ أوتوماتيك في فولدر <code>assets/companies/</code>).</p>
+          <div class="panel-header" style="margin-top: 32px;">
+            <div>
+              <h3 class="panel-title" style="font-size: 1.25rem;">📊 بوكسات العدادات والإحصائيات</h3>
+            </div>
+            <button type="button" class="btn btn-secondary btn-sm" id="addCounterBtn">➕ إضافة عداد جديد</button>
           </div>
-          <button type="button" class="btn btn-primary btn-sm" id="addCompanyBtn">➕ إضافة شركة جديدة</button>
-        </div>
-        <div id="companiesEditorList"></div>
-      </section>
+          <div id="countersEditorList"></div>
+        </section>
 
-      <!-- 3. TAB: TIMELINE MODAL -->
-      <section class="tab-panel" id="tab-timeline">
-        <div class="panel-header">
-          <div>
-            <h2 class="panel-title">⏳ المخطط الزمني التفصيلي (Popup Modal)</h2>
-            <p class="panel-subtitle">تحكم في الوظائف والتواريخ والمهام اللي بتظهر لما الزائر يدوس على زرار "عرض المخطط الزمني".</p>
+        <!-- 2. TAB: COMPANIES & LOGOS -->
+        <section class="tab-panel" id="tab-companies">
+          <div class="panel-header">
+            <div>
+              <h2 class="panel-title">🏢 أبرز الشركات واللوجوهات</h2>
+              <p class="panel-subtitle">ضف شركات جديدة، عدل عدد السنين أو المسمى، أو ارفع صورة لوجو أي شركة (تتحفظ أوتوماتيك في فولدر <code>assets/companies/</code>).</p>
+            </div>
+            <button type="button" class="btn btn-primary btn-sm" id="addCompanyBtn">➕ إضافة شركة جديدة</button>
           </div>
-          <button type="button" class="btn btn-primary btn-sm" id="addTimelineBtn">➕ إضافة خبرة في المخطط الزمني</button>
-        </div>
-        <div id="timelineEditorList"></div>
-      </section>
+          <div id="companiesEditorList"></div>
+        </section>
 
-      <!-- 4. TAB: SERVICES / EXPERTISE -->
-      <section class="tab-panel" id="tab-services">
-        <div class="panel-header">
-          <div>
-            <h2 class="panel-title">✨ الخبرات والخدمات (ماذا أقدم)</h2>
-            <p class="panel-subtitle">تحكم في كروت الخدمات والنقاط المميزة لكل خدمة.</p>
+        <!-- 3. TAB: TIMELINE MODAL -->
+        <section class="tab-panel" id="tab-timeline">
+          <div class="panel-header">
+            <div>
+              <h2 class="panel-title">⏳ المخطط الزمني التفصيلي (Popup Modal)</h2>
+              <p class="panel-subtitle">تحكم في الوظائف والتواريخ والمهام اللي بتظهر لما الزائر يدوس على زرار "عرض المخطط الزمني".</p>
+            </div>
+            <button type="button" class="btn btn-primary btn-sm" id="addTimelineBtn">➕ إضافة خبرة في المخطط الزمني</button>
           </div>
-          <button type="button" class="btn btn-primary btn-sm" id="addServiceBtn">➕ إضافة خدمة جديدة</button>
-        </div>
-        <div id="servicesEditorList"></div>
-      </section>
+          <div id="timelineEditorList"></div>
+        </section>
 
-      <!-- 5. TAB: SKILLS -->
-      <section class="tab-panel" id="tab-skills">
-        <div class="panel-header">
-          <div>
-            <h2 class="panel-title">🛠️ المهارات التقنية (Technical Skills)</h2>
-            <p class="panel-subtitle">عدل أقسام المهارات أو ضف مهارات جديدة (افصل بين المهارات بفاصلة <code>,</code> وحط نجمة <code>*</code> قبل المهارة اللي عايزها مميزة باللون الأزرق).</p>
+        <!-- 4. TAB: SERVICES / EXPERTISE -->
+        <section class="tab-panel" id="tab-services">
+          <div class="panel-header">
+            <div>
+              <h2 class="panel-title">✨ الخبرات والخدمات (ماذا أقدم)</h2>
+              <p class="panel-subtitle">تحكم في كروت الخدمات والنقاط المميزة لكل خدمة.</p>
+            </div>
+            <button type="button" class="btn btn-primary btn-sm" id="addServiceBtn">➕ إضافة خدمة جديدة</button>
           </div>
-          <button type="button" class="btn btn-primary btn-sm" id="addSkillCatBtn">➕ إضافة قسم مهارات</button>
-        </div>
-        <div id="skillsEditorList"></div>
-      </section>
+          <div id="servicesEditorList"></div>
+        </section>
 
-      <!-- 6. TAB: PROJECTS / SOLUTIONS -->
-      <section class="tab-panel" id="tab-projects">
-        <div class="panel-header">
-          <div>
-            <h2 class="panel-title">🚀 الحلول البرمجية ودراسات الحالة</h2>
-            <p class="panel-subtitle">ضف أو عدل المشاريع والحلول البرمجية المعروضة في الموقع.</p>
+        <!-- 5. TAB: SKILLS -->
+        <section class="tab-panel" id="tab-skills">
+          <div class="panel-header">
+            <div>
+              <h2 class="panel-title">🛠️ المهارات التقنية (Technical Skills)</h2>
+              <p class="panel-subtitle">عدل أقسام المهارات أو ضف مهارات جديدة (افصل بين المهارات بفاصلة <code>,</code> وحط نجمة <code>*</code> قبل المهارة اللي عايزها مميزة باللون الأزرق).</p>
+            </div>
+            <button type="button" class="btn btn-primary btn-sm" id="addSkillCatBtn">➕ إضافة قسم مهارات</button>
           </div>
-          <button type="button" class="btn btn-primary btn-sm" id="addProjectBtn">➕ إضافة مشروع / دراسة حالة</button>
-        </div>
-        <div id="projectsEditorList"></div>
-      </section>
+          <div id="skillsEditorList"></div>
+        </section>
 
-      <!-- 7. TAB: EDUCATION -->
-      <section class="tab-panel" id="tab-education">
-        <div class="panel-header">
-          <div>
-            <h2 class="panel-title">🎓 التعليم والشهادات والتدريب</h2>
-            <p class="panel-subtitle">عدل المؤهل الدراسي أو ضف شهادات وكورسات جديدة.</p>
+        <!-- 6. TAB: PROJECTS / SOLUTIONS -->
+        <section class="tab-panel" id="tab-projects">
+          <div class="panel-header">
+            <div>
+              <h2 class="panel-title">🚀 الحلول البرمجية ودراسات الحالة</h2>
+              <p class="panel-subtitle">ضف أو عدل المشاريع والحلول البرمجية المعروضة في الموقع.</p>
+            </div>
+            <button type="button" class="btn btn-primary btn-sm" id="addProjectBtn">➕ إضافة مشروع / دراسة حالة</button>
           </div>
-          <button type="button" class="btn btn-primary btn-sm" id="addEducationBtn">➕ إضافة مؤهل أو شهادة</button>
-        </div>
-        <div id="educationEditorList"></div>
-      </section>
+          <div id="projectsEditorList"></div>
+        </section>
 
-      <!-- 8. TAB: CONTACT -->
-      <section class="tab-panel" id="tab-contact">
-        <div class="panel-header">
-          <div>
-            <h2 class="panel-title">📞 بيانات التواصل المباشر</h2>
-            <p class="panel-subtitle">تعديل الإيميل، رقم التليفون والواتساب، ورابط LinkedIn في الموقع بالكامل.</p>
+        <!-- 7. TAB: EDUCATION -->
+        <section class="tab-panel" id="tab-education">
+          <div class="panel-header">
+            <div>
+              <h2 class="panel-title">🎓 التعليم والشهادات والتدريب</h2>
+              <p class="panel-subtitle">عدل المؤهل الدراسي أو ضف شهادات وكورسات جديدة.</p>
+            </div>
+            <button type="button" class="btn btn-primary btn-sm" id="addEducationBtn">➕ إضافة مؤهل أو شهادة</button>
           </div>
-        </div>
-        <div class="admin-card" id="contactFormContainer"></div>
-      </section>
-    </main>
+          <div id="educationEditorList"></div>
+        </section>
+
+        <!-- 8. TAB: CONTACT -->
+        <section class="tab-panel" id="tab-contact">
+          <div class="panel-header">
+            <div>
+              <h2 class="panel-title">📞 بيانات التواصل المباشر</h2>
+              <p class="panel-subtitle">تعديل الإيميل، رقم التليفون والواتساب، ورابط LinkedIn في الموقع بالكامل.</p>
+            </div>
+          </div>
+          <div class="admin-card" id="contactFormContainer"></div>
+        </section>
+
+        <!-- 9. TAB: SECURITY & HASHED CREDENTIALS -->
+        <section class="tab-panel" id="tab-security">
+          <div class="panel-header">
+            <div>
+              <h2 class="panel-title">🔐 الأمان وتغيير اسم المستخدم وكلمة المرور</h2>
+              <p class="panel-subtitle">يتم تشفير اليوزر نيم والباسورد بخوارزمية <code>SHA-256 + Salt</code> وحفظهما في ملف <code>data/auth.json</code> بدون حفظ أي نص صريح (Plain Text).</p>
+            </div>
+          </div>
+
+          <div class="admin-card">
+            <div class="admin-card-header">
+              <h3 class="admin-card-title">تحديث بيانات الدخول (Hashed JSON Credentials)</h3>
+            </div>
+
+            <form id="changeCredentialsForm">
+              <div class="bilingual-grid">
+                <div class="field">
+                  <label for="currentPassInput">كلمة المرور الحالية (للتأكيد)</label>
+                  <input type="password" id="currentPassInput" required placeholder="أدخل كلمة المرور الحالية" dir="ltr" />
+                </div>
+                <div class="field">
+                  <label for="newUsernameInput">اسم المستخدم الجديد (New Username)</label>
+                  <input type="text" id="newUsernameInput" required placeholder="admin" dir="ltr" />
+                </div>
+              </div>
+
+              <div class="bilingual-grid">
+                <div class="field">
+                  <label for="newPassInput">كلمة المرور الجديدة (New Password)</label>
+                  <input type="password" id="newPassInput" required placeholder="أدخل كلمة مرور قوية" dir="ltr" />
+                </div>
+                <div class="field">
+                  <label for="confirmNewPassInput">تأكيد كلمة المرور الجديدة</label>
+                  <input type="password" id="confirmNewPassInput" required placeholder="أعد إدخال كلمة المرور الجديدة" dir="ltr" />
+                </div>
+              </div>
+
+              <div style="display: flex; flex-wrap: wrap; gap: 12px; margin-top: 16px;">
+                <button type="submit" class="btn btn-primary btn-sm">
+                  <span>🔐 تشفير وحفظ اليوزر والباسورد الجديد</span>
+                </button>
+                <button type="button" class="btn btn-outline btn-sm" id="downloadAuthJsonBtn">
+                  <span>📥 تنزيل ملف auth.json المتهيش</span>
+                </button>
+              </div>
+            </form>
+
+            <div style="margin-top: 24px;">
+              <label style="font-size: 0.82rem; font-weight: 700; color: var(--text-secondary);">محتوى ملف <code>data/auth.json</code> المشفر حالياً (SHA-256):</label>
+              <pre class="hash-preview-box" id="authJsonPreview"></pre>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
   </div>
 
   <!-- Toast Notification -->
   <div class="toast success" id="toastMsg">✅ تم حفظ التعديلات بنجاح!</div>
 
+  <script src="js/auth-config.js"></script>
   <script src="js/portfolio-data.js"></script>
   <script src="js/admin.js"></script>
 </body>

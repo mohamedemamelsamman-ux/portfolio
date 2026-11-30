@@ -1,17 +1,170 @@
 /**
  * Mohamed Emam Portfolio — Serverless Admin Dashboard Controller
  * Features:
- * 1. Full CRUD for Hero, Counters, Companies (with Logo upload), Timeline, Services, Skills, Projects, Education, and Contact.
- * 2. Instant Live Preview via localStorage sync across tabs.
- * 3. Direct Folder Saving via Browser File System Access API:
+ * 1. SHA-256 Hashed Login Gate reading/writing `data/auth.json` & `js/auth-config.js`.
+ * 2. Full CRUD for Hero, Counters, Companies (with Logo upload), Timeline, Services, Skills, Projects, Education, and Contact.
+ * 3. Instant Live Preview via localStorage sync across tabs.
+ * 4. Direct Folder Saving via Browser File System Access API:
  *    - Saves uploaded company logos directly into `assets/companies/<filename>`
  *    - Writes updated data directly to `js/portfolio-data.js`
- * 4. Fallback 1-click download of `portfolio-data.js` for any browser.
+ *    - Writes updated hashed credentials directly to `data/auth.json` and `js/auth-config.js`
  */
 
 let state = window.getPortfolioData();
 let rootDirHandle = null;
 
+/* ==========================================================================
+   SHA-256 CRYPTO & AUTHENTICATION HELPERS
+   ========================================================================== */
+async function sha256Hex(text) {
+  if (window.crypto && window.crypto.subtle) {
+    const buf = new TextEncoder().encode(text);
+    const hashBuffer = await window.crypto.subtle.digest("SHA-256", buf);
+    const hashArray = Array.from(new Uint8Array(hashBuffer));
+    return hashArray.map((b) => b.toString(16).padStart(2, "0")).join("");
+  }
+  // Pure JS SHA-256 fallback for environments where subtle crypto is restricted
+  function rightRotate(value, amount) {
+    return (value >>> amount) | (value << (32 - amount));
+  }
+  const mathPow = Math.pow;
+  const maxWord = mathPow(2, 32);
+  let result = "";
+  const words = [];
+  const asciiBitLength = text.length * 8;
+  let hash = [];
+  const k = [];
+  let primeCounter = 0;
+  const isComposite = {};
+  for (let candidate = 2; primeCounter < 64; candidate++) {
+    if (!isComposite[candidate]) {
+      for (let i = 0; i < 313; i += candidate) {
+        isComposite[i] = candidate;
+      }
+      hash[primeCounter] = (mathPow(candidate, 0.5) * maxWord) | 0;
+      k[primeCounter++] = (mathPow(candidate, 1 / 3) * maxWord) | 0;
+    }
+  }
+  text += "\x80";
+  while ((text.length % 64) - 56) text += "\x00";
+  for (let i = 0; i < text.length; i++) {
+    const j = text.charCodeAt(i);
+    words[i >> 2] |= j << (((3 - i) % 4) * 8);
+  }
+  words[words.length] = (asciiBitLength / maxWord) | 0;
+  words[words.length] = asciiBitLength;
+  for (let j = 0; j < words.length; ) {
+    const w = words.slice(j, (j += 16));
+    const oldHash = hash;
+    hash = hash.slice(0, 8);
+    for (let i = 0; i < 64; i++) {
+      const w15 = w[i - 15],
+        w2 = w[i - 2];
+      const a = hash[0],
+        e = hash[4];
+      const temp1 =
+        hash[7] +
+        (rightRotate(e, 6) ^ rightRotate(e, 11) ^ rightRotate(e, 25)) +
+        ((e & hash[5]) ^ (~e & hash[6])) +
+        k[i] +
+        (w[i] =
+          i < 16
+            ? w[i]
+            : (w[i - 16] +
+                (rightRotate(w15, 7) ^ rightRotate(w15, 18) ^ (w15 >>> 3)) +
+                w[i - 7] +
+                (rightRotate(w2, 17) ^ rightRotate(w2, 19) ^ (w2 >>> 10))) |
+              0);
+      const temp2 =
+        (rightRotate(a, 2) ^ rightRotate(a, 13) ^ rightRotate(a, 22)) +
+        ((a & hash[1]) ^ (a & hash[2]) ^ (hash[1] & hash[2]));
+      hash = [(temp1 + temp2) | 0].concat(hash);
+      hash[4] = (hash[4] + temp1) | 0;
+    }
+    for (let i = 0; i < 8; i++) {
+      hash[i] = (hash[i] + oldHash[i]) | 0;
+    }
+  }
+  for (let i = 0; i < 8; i++) {
+    for (let j = 3; j + 1; j--) {
+      const b = (hash[i] >> (j * 8)) & 255;
+      result += (b < 16 ? 0 : "") + b.toString(16);
+    }
+  }
+  return result;
+}
+
+async function loadAuthConfig() {
+  // 1. Check localStorage override if changed in browser
+  try {
+    const localAuth = localStorage.getItem("me_portfolio_admin_auth");
+    if (localAuth) {
+      return JSON.parse(localAuth);
+    }
+  } catch (e) {}
+
+  // 2. Try fetching data/auth.json if served over HTTP/HTTPS
+  try {
+    const res = await fetch("data/auth.json", { cache: "no-store" });
+    if (res.ok) {
+      return await res.json();
+    }
+  } catch (e) {}
+
+  // 3. Fallback to js/auth-config.js (works on file:// offline protocol)
+  return window.DEFAULT_ADMIN_AUTH || {
+    algorithm: "SHA-256",
+    salt: "ME_PORTFOLIO_SALT_2026",
+    usernameHash: "8c6976e5b5410415bde908bd4dee15dfb167a9c873fc4bb8a81f6f2ab448a918",
+    passwordHash: "815de5d09f96a3ea4c7bef7d59bcc1e9271456b70b9f767267b7225ee72bca17",
+    updatedAt: "2026-11-30"
+  };
+}
+
+async function saveAuthConfigToFolder(authObj) {
+  localStorage.setItem("me_portfolio_admin_auth", JSON.stringify(authObj));
+  window.DEFAULT_ADMIN_AUTH = authObj;
+  updateAuthPreviewBox(authObj);
+
+  if (!rootDirHandle) {
+    showToast("🔐 تم تشفير وحفظ اليوزر والباسورد الجديد! (اربط الفولدر لتحديث data/auth.json تلقائياً)");
+    return;
+  }
+
+  try {
+    // 1. Write data/auth.json
+    const dataDir = await rootDirHandle.getDirectoryHandle("data", { create: true });
+    const authJsonHandle = await dataDir.getFileHandle("auth.json", { create: true });
+    const w1 = await authJsonHandle.createWritable();
+    await w1.write(JSON.stringify(authObj, null, 2) + "\n");
+    await w1.close();
+
+    // 2. Write js/auth-config.js so offline file:// also stays in sync
+    const jsDir = await rootDirHandle.getDirectoryHandle("js", { create: true });
+    const authJsHandle = await jsDir.getFileHandle("auth-config.js", { create: true });
+    const w2 = await authJsHandle.createWritable();
+    await w2.write(
+      `/**\n * Hashed Admin Credentials Loader (SHA-256 + Salt)\n * Synchronized with data/auth.json\n */\nwindow.DEFAULT_ADMIN_AUTH = ${JSON.stringify(authObj, null, 2)};\n`
+    );
+    await w2.close();
+
+    showToast("🔐 تم تحديث ملف data/auth.json المتهيش مباشرة في الفولدر!");
+  } catch (err) {
+    console.error("Failed to write auth.json to folder:", err);
+    showToast("⚠️ تم حفظ الباسورد المشفر في المتصفح، تعذر الكتابة في الفولدر.");
+  }
+}
+
+function updateAuthPreviewBox(authObj) {
+  const box = document.getElementById("authJsonPreview");
+  if (box && authObj) {
+    box.textContent = JSON.stringify(authObj, null, 2);
+  }
+}
+
+/* ==========================================================================
+   GENERAL HELPERS
+   ========================================================================== */
 function esc(val) {
   if (val === undefined || val === null) return "";
   return String(val)
@@ -38,7 +191,6 @@ function updateBadges() {
   document.getElementById("badgeEducation").textContent = (state.education || []).length;
 }
 
-// Save immediately to localStorage for instant live preview on index.html
 function syncLivePreview() {
   state.meta = state.meta || {};
   state.meta.lastUpdated = new Date().toISOString().split("T")[0];
@@ -46,7 +198,6 @@ function syncLivePreview() {
   updateBadges();
 }
 
-// Generate the exact JS file content for js/portfolio-data.js
 function buildPortfolioDataJsContent() {
   return `/**
  * Central Bilingual Portfolio Data Store
@@ -70,7 +221,6 @@ window.getPortfolioData = function () {
 `;
 }
 
-// Write updated portfolio-data.js directly into e:\portfolio\js\portfolio-data.js if folder is connected
 async function saveToConnectedFolder() {
   syncLivePreview();
 
@@ -86,20 +236,24 @@ async function saveToConnectedFolder() {
     await writable.write(buildPortfolioDataJsContent());
     await writable.close();
 
-    // Clear localStorage override or keep it identical so file & local match 100%
+    // Also sync data/auth.json if modified
+    const activeAuth = await loadAuthConfig();
+    const dataDir = await rootDirHandle.getDirectoryHandle("data", { create: true });
+    const authJsonHandle = await dataDir.getFileHandle("auth.json", { create: true });
+    const wAuth = await authJsonHandle.createWritable();
+    await wAuth.write(JSON.stringify(activeAuth, null, 2) + "\n");
+    await wAuth.close();
+
     localStorage.setItem("me_portfolio_cms_data", JSON.stringify(state));
-    showToast("💾 تم حفظ التعديلات مباشرة في ملف js/portfolio-data.js جوه الفولدر!");
+    showToast("💾 تم حفظ التعديلات مباشرة في ملفات الفولدر!");
   } catch (err) {
     console.error("Error writing to folder:", err);
     showToast("⚠️ تم الحفظ في المتصفح، تعذر الكتابة في الفولدر: " + err.message);
   }
 }
 
-// Save an uploaded company logo image file to `assets/companies/` if folder is connected, or fallback to Base64 Data URL
 async function handleCompanyLogoUpload(index, file) {
   if (!file) return;
-
-  // Clean filename
   const safeName = file.name.replace(/[^a-zA-Z0-9._-]/g, "_").toLowerCase();
 
   if (rootDirHandle) {
@@ -121,7 +275,6 @@ async function handleCompanyLogoUpload(index, file) {
     }
   }
 
-  // Fallback when folder isn't linked yet: store as Base64 DataURL so it still displays immediately
   const reader = new FileReader();
   reader.onload = (e) => {
     state.companies[index].logo = e.target.result;
@@ -136,7 +289,6 @@ async function handleCompanyLogoUpload(index, file) {
    RENDERERS FOR EACH DASHBOARD SECTION
    ========================================================================== */
 
-// 1. HERO & COUNTERS
 function renderHeroEditor() {
   const h = state.hero;
   const container = document.getElementById("heroFormContainer");
@@ -283,7 +435,6 @@ window.removeCounter = function (idx) {
   renderCountersEditor();
 };
 
-// 2. COMPANIES & LOGOS
 function renderCompaniesEditor() {
   const list = document.getElementById("companiesEditorList");
   list.innerHTML = (state.companies || [])
@@ -299,7 +450,6 @@ function renderCompaniesEditor() {
         </div>
       </div>
 
-      <!-- Logo Upload & Path Row -->
       <div class="logo-upload-row">
         <img src="${esc(comp.logo)}" alt="Logo" class="logo-preview" onerror="this.src='assets/companies/fridal.svg'" />
         <div class="logo-upload-actions">
@@ -405,7 +555,6 @@ window.removeCompany = function (idx) {
   renderCompaniesEditor();
 };
 
-// 3. TIMELINE MODAL
 function renderTimelineEditor() {
   const list = document.getElementById("timelineEditorList");
   list.innerHTML = (state.timeline || [])
@@ -536,7 +685,6 @@ window.removeTimeline = function (idx) {
   renderTimelineEditor();
 };
 
-// 4. SERVICES / EXPERTISE
 function renderServicesEditor() {
   const list = document.getElementById("servicesEditorList");
   list.innerHTML = (state.services || [])
@@ -627,7 +775,6 @@ window.removeService = function (idx) {
   renderServicesEditor();
 };
 
-// 5. SKILLS
 function renderSkillsEditor() {
   const list = document.getElementById("skillsEditorList");
   list.innerHTML = (state.skills || [])
@@ -689,7 +836,6 @@ window.removeSkillCat = function (idx) {
   renderSkillsEditor();
 };
 
-// 6. PROJECTS / CASE STUDIES
 function renderProjectsEditor() {
   const list = document.getElementById("projectsEditorList");
   list.innerHTML = (state.projects || [])
@@ -764,7 +910,6 @@ window.removeProject = function (idx) {
   renderProjectsEditor();
 };
 
-// 7. EDUCATION
 function renderEducationEditor() {
   const list = document.getElementById("educationEditorList");
   list.innerHTML = (state.education || [])
@@ -825,7 +970,6 @@ window.removeEducation = function (idx) {
   renderEducationEditor();
 };
 
-// 8. CONTACT
 function renderContactEditor() {
   const c = state.contact;
   const container = document.getElementById("contactFormContainer");
@@ -862,11 +1006,16 @@ window.updateContact = function (field, val) {
 /* ==========================================================================
    INITIALIZATION & EVENT LISTENERS
    ========================================================================== */
-document.addEventListener("DOMContentLoaded", () => {
+document.addEventListener("DOMContentLoaded", async () => {
   const htmlEl = document.documentElement;
   const themeToggle = document.getElementById("themeToggle");
+  const loginGate = document.getElementById("loginGate");
+  const adminApp = document.getElementById("adminApp");
+  const loginForm = document.getElementById("loginForm");
+  const loginError = document.getElementById("loginError");
+  const logoutBtn = document.getElementById("logoutBtn");
 
-  // Theme
+  // 1. Theme
   const savedTheme = localStorage.getItem("me_portfolio_theme") || "light";
   htmlEl.setAttribute("data-theme", savedTheme);
   themeToggle.addEventListener("click", () => {
@@ -875,7 +1024,102 @@ document.addEventListener("DOMContentLoaded", () => {
     localStorage.setItem("me_portfolio_theme", next);
   });
 
-  // Tabs switching
+  // 2. Authentication Gate Check
+  const currentAuth = await loadAuthConfig();
+  updateAuthPreviewBox(currentAuth);
+
+  function unlockDashboard() {
+    loginGate.classList.add("hidden");
+    adminApp.classList.remove("locked");
+  }
+
+  function lockDashboard() {
+    sessionStorage.removeItem("me_portfolio_auth_token");
+    adminApp.classList.add("locked");
+    loginGate.classList.remove("hidden");
+    document.getElementById("loginPassword").value = "";
+  }
+
+  if (sessionStorage.getItem("me_portfolio_auth_token") === currentAuth.passwordHash) {
+    unlockDashboard();
+  }
+
+  loginForm.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const activeAuth = await loadAuthConfig();
+    const userRaw = document.getElementById("loginUsername").value.trim();
+    const passRaw = document.getElementById("loginPassword").value;
+
+    const inputUserHash = await sha256Hex(userRaw);
+    const inputPassHash = await sha256Hex(`${activeAuth.salt}:${passRaw}`);
+
+    if (inputUserHash === activeAuth.usernameHash && inputPassHash === activeAuth.passwordHash) {
+      loginError.classList.remove("show");
+      sessionStorage.setItem("me_portfolio_auth_token", activeAuth.passwordHash);
+      unlockDashboard();
+      showToast("🔓 مرحباً بك يا باشمهندس محمد!");
+    } else {
+      loginError.classList.add("show");
+    }
+  });
+
+  logoutBtn.addEventListener("click", () => {
+    lockDashboard();
+  });
+
+  // 3. Change Hashed Username & Password Form
+  const changeCredentialsForm = document.getElementById("changeCredentialsForm");
+  changeCredentialsForm.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const activeAuth = await loadAuthConfig();
+    const currentPass = document.getElementById("currentPassInput").value;
+    const newUsername = document.getElementById("newUsernameInput").value.trim();
+    const newPass = document.getElementById("newPassInput").value;
+    const confirmPass = document.getElementById("confirmNewPassInput").value;
+
+    const currentPassHash = await sha256Hex(`${activeAuth.salt}:${currentPass}`);
+    if (currentPassHash !== activeAuth.passwordHash) {
+      alert("❌ كلمة المرور الحالية غير صحيحة!");
+      return;
+    }
+
+    if (newPass.length < 4) {
+      alert("⚠️ كلمة المرور الجديدة يجب أن تكون 4 أحرف أو أرقام على الأقل.");
+      return;
+    }
+
+    if (newPass !== confirmPass) {
+      alert("⚠️ كلمة المرور الجديدة وتأكيدها غير متطابقين!");
+      return;
+    }
+
+    const salt = activeAuth.salt || "ME_PORTFOLIO_SALT_2026";
+    const newAuthObj = {
+      algorithm: "SHA-256",
+      salt,
+      usernameHash: await sha256Hex(newUsername),
+      passwordHash: await sha256Hex(`${salt}:${newPass}`),
+      updatedAt: new Date().toISOString().split("T")[0]
+    };
+
+    sessionStorage.setItem("me_portfolio_auth_token", newAuthObj.passwordHash);
+    await saveAuthConfigToFolder(newAuthObj);
+    changeCredentialsForm.reset();
+  });
+
+  document.getElementById("downloadAuthJsonBtn").addEventListener("click", async () => {
+    const activeAuth = await loadAuthConfig();
+    const blob = new Blob([JSON.stringify(activeAuth, null, 2) + "\n"], { type: "application/json;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = "auth.json";
+    a.click();
+    URL.revokeObjectURL(url);
+    showToast("📥 تم تنزيل ملف auth.json المتهيش (ضعه داخل فولدر data)");
+  });
+
+  // 4. Tabs switching
   document.querySelectorAll(".tab-btn").forEach((btn) => {
     btn.addEventListener("click", () => {
       document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
@@ -886,7 +1130,7 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 
-  // Render all editors
+  // 5. Render all editors
   function renderEverything() {
     renderHeroEditor();
     renderCountersEditor();
@@ -902,7 +1146,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   renderEverything();
 
-  // Connect Project Folder via File System Access API
+  // 6. Connect Project Folder via File System Access API
   const connectFolderBtn = document.getElementById("connectFolderBtn");
   const folderBanner = document.getElementById("folderBanner");
   const folderStatusTitle = document.getElementById("folderStatusTitle");
@@ -910,14 +1154,14 @@ document.addEventListener("DOMContentLoaded", () => {
 
   connectFolderBtn.addEventListener("click", async () => {
     if (!window.showDirectoryPicker) {
-      alert("متصفحك الحالي لا يدعم File System Access API. استخدم Chrome أو Edge، أو اضغط على 'تنزيل ملف البيانات'.");
+      alert("متصفحك الحالي لا يدعم File System Access API. استخدم Chrome أو Edge، أو اضغط على 'تنزيل البيانات'.");
       return;
     }
     try {
       rootDirHandle = await window.showDirectoryPicker({ mode: "readwrite" });
       folderBanner.classList.add("connected");
       folderStatusTitle.textContent = `✅ متصل بفولدر المشروع: (${rootDirHandle.name})`;
-      folderStatusDesc.textContent = "أي حفظ أو رفع صورة لوجو شركة هيتسجل مباشرة جوه الفولدر بتاعك أوتوماتيك!";
+      folderStatusDesc.textContent = "أي حفظ أو رفع صورة أو تغيير باسورد هيتسجل مباشرة جوه الفولدر بتاعك أوتوماتيك!";
       connectFolderBtn.textContent = "🔄 تغيير الفولدر";
       await saveToConnectedFolder();
     } catch (err) {
