@@ -7,7 +7,8 @@
 window.DEFAULT_PORTFOLIO_DATA = {
   "meta": {
     "version": "1.4.0",
-    "lastUpdated": "2026-11-30"
+    "lastUpdated": "2026-11-30",
+    "timestamp": 1796040188542
   },
   "hero": {
     "badge": {
