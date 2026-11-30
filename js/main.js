@@ -70,6 +70,7 @@ const uiTranslations = {
     "contact.formSubmit": "Send via Email",
     "contact.formWhatsapp": "Send via WhatsApp",
 
+    "footer.visitorsLabel": "Total Visitors:",
     "footer.copy": "© 2026 Mohamed Emam Elsamman. All rights reserved."
   },
 
@@ -138,6 +139,7 @@ const uiTranslations = {
     "contact.formSubmit": "إرسال عبر الإيميل",
     "contact.formWhatsapp": "إرسال عبر واتساب",
 
+    "footer.visitorsLabel": "إجمالي الزوار:",
     "footer.copy": "© 2026 محمد إمام السمان. جميع الحقوق محفوظة."
   }
 };
@@ -328,10 +330,13 @@ document.addEventListener("DOMContentLoaded", () => {
       )
       .join("");
 
-    // Bind Service CTA buttons -> scroll to Contact Form and prefill Subject
-    document.querySelectorAll(".service-cta-btn").forEach((btn) => {
+    // Bind Service CTA buttons -> scroll to Contact Form, prefill Subject & record Analytics event
+    document.querySelectorAll(".service-cta-btn").forEach((btn, srvIdx) => {
       btn.addEventListener("click", () => {
         const subjectTitle = btn.getAttribute("data-service-subject") || "";
+        if (window.PortfolioAnalytics) {
+          window.PortfolioAnalytics.recordEvent("service_click", { index: srvIdx, title: subjectTitle });
+        }
         const subjectInput = document.getElementById("senderSubject");
         const contactSection = document.getElementById("contact");
         if (subjectInput) {
@@ -600,6 +605,18 @@ document.addEventListener("DOMContentLoaded", () => {
 
   renderAll(currentLang);
 
+  // Record Page Visit & Update Footer Visitor Counter
+  if (window.PortfolioAnalytics) {
+    window.PortfolioAnalytics.recordPageVisit(currentLang, savedTheme).then((info) => {
+      const pill = document.getElementById("visitorCounterPill");
+      const numEl = document.getElementById("visitorCountNumber");
+      if (numEl) numEl.textContent = Number(info.totalVisits).toLocaleString();
+      if (pill && !info.showPublicCounter) {
+        pill.style.display = "none";
+      }
+    });
+  }
+
   langToggleBtn.addEventListener("click", () => {
     currentLang = currentLang === "en" ? "ar" : "en";
     renderAll(currentLang);
@@ -616,6 +633,9 @@ document.addEventListener("DOMContentLoaded", () => {
   // 3. Timeline Popup Modal Logic
   function openModal() {
     if (!timelineModal) return;
+    if (window.PortfolioAnalytics) {
+      window.PortfolioAnalytics.recordEvent("timeline_open");
+    }
     timelineModal.classList.add("open");
     timelineModal.setAttribute("aria-hidden", "false");
     document.body.style.overflow = "hidden";
@@ -692,6 +712,9 @@ document.addEventListener("DOMContentLoaded", () => {
   // 7. Print / Download CV Button
   if (printCvBtn) {
     printCvBtn.addEventListener("click", () => {
+      if (window.PortfolioAnalytics) {
+        window.PortfolioAnalytics.recordEvent("cv_print");
+      }
       window.print();
     });
   }
@@ -700,6 +723,9 @@ document.addEventListener("DOMContentLoaded", () => {
   if (contactForm) {
     contactForm.addEventListener("submit", (e) => {
       e.preventDefault();
+      if (window.PortfolioAnalytics) {
+        window.PortfolioAnalytics.recordEvent("email_click");
+      }
       const c = window.getPortfolioData().contact;
       const name = document.getElementById("senderName").value.trim();
       const email = document.getElementById("senderEmail").value.trim();
@@ -713,6 +739,9 @@ document.addEventListener("DOMContentLoaded", () => {
 
   if (sendWhatsappBtn) {
     sendWhatsappBtn.addEventListener("click", () => {
+      if (window.PortfolioAnalytics) {
+        window.PortfolioAnalytics.recordEvent("whatsapp_click");
+      }
       const c = window.getPortfolioData().contact;
       const name = document.getElementById("senderName").value.trim() || "Client";
       const subject = document.getElementById("senderSubject").value.trim() || "Portfolio Inquiry";

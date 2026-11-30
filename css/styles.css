@@ -1679,6 +1679,34 @@ html[dir="rtl"] .contact-item:hover {
   color: var(--accent-primary);
 }
 
+.visitor-counter-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  border-radius: var(--radius-pill);
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--text-secondary);
+}
+
+.visitor-counter-pill strong {
+  color: var(--accent-primary);
+  font-size: 0.9rem;
+  font-weight: 800;
+}
+
+.visitor-pulse {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--emerald);
+  box-shadow: 0 0 0 3px var(--emerald-soft);
+  animation: pulseDot 2s infinite;
+}
+
 /* ==================== SCROLL REVEAL ANIMATION ==================== */
 .reveal {
   opacity: 0;

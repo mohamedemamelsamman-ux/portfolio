@@ -468,6 +468,18 @@
         <span class="brand-badge">ME</span>
         <span data-i18n="footer.copy">© 2026 محمد إمام السمان. جميع الحقوق محفوظة.</span>
       </div>
+
+      <!-- Live Visitor Counter Pill -->
+      <div class="visitor-counter-pill" id="visitorCounterPill" title="Total Website Visits">
+        <span class="visitor-pulse"></span>
+        <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+          <circle cx="12" cy="12" r="3"></circle>
+        </svg>
+        <span data-i18n="footer.visitorsLabel">إجمالي الزوار:</span>
+        <strong id="visitorCountNumber">...</strong>
+      </div>
+
       <div class="footer-links">
         <a href="mailto:Dev.Mohamed.Emam@gmail.com" id="footerEmailLink">Email</a>
         <a href="https://www.linkedin.com/in/dev-mhamed-emam" id="footerLinkedinLink" target="_blank" rel="noopener noreferrer">LinkedIn</a>
@@ -476,8 +488,9 @@
     </div>
   </footer>
 
-  <!-- Central Data Store + Main Renderer Script -->
+  <!-- Central Data Store + Analytics + Main Renderer Script -->
   <script src="js/portfolio-data.js"></script>
+  <script src="js/analytics.js"></script>
   <script src="js/main.js"></script>
 </body>
 </html>

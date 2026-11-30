@@ -1324,8 +1324,9 @@ document.addEventListener("DOMContentLoaded", async () => {
     });
   });
 
-  // 5. Render all editors
+  // 5. Render all editors & Analytics Charts
   function renderEverything() {
+    renderAnalyticsDashboard();
     renderHeroEditor();
     renderCountersEditor();
     renderCompaniesEditor();
@@ -1339,6 +1340,32 @@ document.addEventListener("DOMContentLoaded", async () => {
   }
 
   renderEverything();
+
+  const refreshAnalyticsBtn = document.getElementById("refreshAnalyticsBtn");
+  if (refreshAnalyticsBtn) {
+    refreshAnalyticsBtn.addEventListener("click", async () => {
+      await renderAnalyticsDashboard();
+      showToast("📊 تم تحديث إحصائيات وتشارتات الزوار!");
+    });
+  }
+
+  const saveCounterSettingsBtn = document.getElementById("saveCounterSettingsBtn");
+  if (saveCounterSettingsBtn) {
+    saveCounterSettingsBtn.addEventListener("click", () => {
+      if (!window.PortfolioAnalytics) return;
+      const store = window.PortfolioAnalytics.getStore();
+      const showPublic = document.getElementById("togglePublicCounterSelect").value === "true";
+      const manualTotal = parseInt(document.getElementById("manualVisitorCountInput").value, 10);
+
+      store.showPublicCounter = showPublic;
+      if (!isNaN(manualTotal) && manualTotal >= 0) {
+        store.totalVisits = manualTotal;
+      }
+      window.PortfolioAnalytics.saveStore(store);
+      renderAnalyticsDashboard();
+      showToast("✅ تم حفظ إعدادات عداد الزوار بنجاح!");
+    });
+  }
 
   // 6. GitHub Direct Cloud Sync & Local Folder Setup
   const connectFolderBtn = document.getElementById("connectFolderBtn");
