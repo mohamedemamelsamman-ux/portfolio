@@ -889,9 +889,12 @@ html[dir="rtl"] .icon-arrow {
   transform: scale(1.06);
 }
 
-.company-logo-box svg {
+.company-logo-box svg,
+.company-logo-box img {
   width: 72px;
   height: 72px;
+  object-fit: contain;
+  border-radius: 18px;
 }
 
 .company-name {

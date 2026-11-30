@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80" fill="none">
+  <rect width="80" height="80" rx="18" fill="url(#gradEgy)"/>
+  <path d="M26 22H55V30H35V36H52V44H35V50H56V58H26V22Z" fill="white"/>
+  <defs>
+    <linearGradient id="gradEgy" x1="0" y1="0" x2="80" y2="80" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#047857"/>
+      <stop offset="1" stop-color="#10B981"/>
+    </linearGradient>
+  </defs>
+</svg>

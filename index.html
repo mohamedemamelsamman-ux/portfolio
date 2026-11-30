@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" dir="ltr" data-theme="light">
+<html lang="ar" dir="rtl" data-theme="light">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -26,18 +26,18 @@
       <a href="#hero" class="brand" aria-label="Mohamed Emam Elsamman">
         <span class="brand-badge">ME</span>
         <div class="brand-text">
-          <span class="brand-name" data-i18n="brand.name">Mohamed Emam</span>
-          <span class="brand-role" data-i18n="brand.role">Software Developer Specialist</span>
+          <span class="brand-name" id="navBrandName" data-i18n="brand.name">محمد إمام السمان</span>
+          <span class="brand-role" id="navBrandRole" data-i18n="brand.role">أخصائي تطوير برمجيات</span>
         </div>
       </a>
 
       <nav class="nav-links" id="navLinks" aria-label="Primary Navigation">
-        <a href="#about" class="nav-link" data-i18n="nav.about">What I Do</a>
-        <a href="#skills" class="nav-link" data-i18n="nav.skills">Skills</a>
-        <a href="#experience" class="nav-link" data-i18n="nav.experience">Companies</a>
-        <a href="#projects" class="nav-link" data-i18n="nav.projects">Solutions</a>
-        <a href="#education" class="nav-link" data-i18n="nav.education">Education</a>
-        <a href="#contact" class="nav-link" data-i18n="nav.contact">Contact</a>
+        <a href="#about" class="nav-link" data-i18n="nav.about">ماذا أقدم</a>
+        <a href="#skills" class="nav-link" data-i18n="nav.skills">المهارات</a>
+        <a href="#experience" class="nav-link" data-i18n="nav.experience">الشركات</a>
+        <a href="#projects" class="nav-link" data-i18n="nav.projects">الحلول البرمجية</a>
+        <a href="#education" class="nav-link" data-i18n="nav.education">التعليم</a>
+        <a href="#contact" class="nav-link" data-i18n="nav.contact">تواصل معي</a>
       </nav>
 
       <div class="nav-actions">
@@ -47,7 +47,7 @@
             <circle cx="12" cy="12" r="10"></circle>
             <path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
           </svg>
-          <span id="langLabel">العربية</span>
+          <span id="langLabel">English</span>
         </button>
 
         <!-- Theme Switcher (Light default -> Dark) -->
@@ -81,36 +81,34 @@
   </header>
 
   <main>
-    <!-- ==================== HERO SECTION (12-COLUMN FULL WIDTH + 4 STAT BOXES BELOW) ==================== -->
+    <!-- ==================== HERO SECTION (12-COLUMN FULL WIDTH + COUNTER BOXES BELOW) ==================== -->
     <section class="hero" id="hero">
       <div class="container">
         <div class="hero-full reveal">
           <div class="status-pill">
             <span class="status-dot"></span>
-            <span data-i18n="hero.badge">Available for New Projects, Consulting &amp; Enterprise Roles</span>
+            <span id="heroBadge"></span>
           </div>
 
-          <p class="hero-greeting" data-i18n="hero.greeting">Hello, I'm</p>
-          <h1 class="hero-title" data-i18n="hero.name">Mohamed Emam Elsamman</h1>
+          <p class="hero-greeting" id="heroGreeting"></p>
+          <h1 class="hero-title" id="heroName"></h1>
           <h2 class="hero-subtitle">
-            <span class="gradient-text" data-i18n="hero.title">Software Developer Specialist</span>
-            <span class="hero-subtitle-secondary" data-i18n="hero.subtitle2">&amp; Technical Consultant</span>
+            <span class="gradient-text" id="heroTitle"></span>
+            <span class="hero-subtitle-secondary" id="heroSubtitle2"></span>
           </h2>
 
-          <p class="hero-description" data-i18n="hero.desc">
-            Over 10 years of experience turning complex business needs into fast, reliable, and easy-to-use digital systems — from complete company management platforms (ERP) and custom websites to modern user interfaces and system upgrades.
-          </p>
+          <p class="hero-description" id="heroDesc"></p>
 
           <div class="hero-cta">
             <a href="#contact" class="btn btn-primary">
-              <span data-i18n="hero.ctaPrimary">Start a Conversation</span>
+              <span data-i18n="hero.ctaPrimary">تواصل معي الآن</span>
               <svg class="icon icon-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                 <line x1="5" y1="12" x2="19" y2="12"></line>
                 <polyline points="12 5 19 12 12 19"></polyline>
               </svg>
             </a>
             <a href="#experience" class="btn btn-secondary">
-              <span data-i18n="hero.ctaSecondary">View Companies &amp; Experience</span>
+              <span data-i18n="hero.ctaSecondary">أبرز الشركات وسنوات الخبرة</span>
             </a>
             <button type="button" class="btn btn-outline" id="printCvBtn">
               <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -118,284 +116,46 @@
                 <polyline points="7 10 12 15 17 10"></polyline>
                 <line x1="12" y1="15" x2="12" y2="3"></line>
               </svg>
-              <span data-i18n="hero.ctaDownload">Download / Print CV</span>
+              <span data-i18n="hero.ctaDownload">تحميل / طباعة الـ CV</span>
             </button>
           </div>
 
           <!-- Quick Contact Strip -->
-          <div class="hero-quick-links">
-            <a href="mailto:Dev.Mohamed.Emam@gmail.com" class="quick-link">
-              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
-                <polyline points="22,6 12,13 2,6"></polyline>
-              </svg>
-              <span>Dev.Mohamed.Emam@gmail.com</span>
-            </a>
-            <a href="tel:+201110306860" class="quick-link">
-              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
-              </svg>
-              <span dir="ltr">+20 111 030 6860</span>
-            </a>
-            <a href="https://www.linkedin.com/in/dev-mhamed-emam" target="_blank" rel="noopener noreferrer" class="quick-link">
-              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-                <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
-                <rect x="2" y="9" width="4" height="12"></rect>
-                <circle cx="4" cy="4" r="2"></circle>
-              </svg>
-              <span>LinkedIn</span>
-            </a>
-          </div>
+          <div class="hero-quick-links" id="heroQuickLinks"></div>
         </div>
 
-        <!-- 4 Counter Stat Boxes Below Hero -->
-        <div class="hero-counters reveal">
-          <div class="counter-card">
-            <div class="counter-icon counter-icon-blue">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <circle cx="12" cy="12" r="10"></circle>
-                <polyline points="12 6 12 12 16 14"></polyline>
-              </svg>
-            </div>
-            <div class="counter-body">
-              <span class="counter-number">+10</span>
-              <span class="counter-title" data-i18n="stats.years">Years of Experience</span>
-              <span class="counter-sub" data-i18n="stats.yearsSub">Continuous delivery since 2015</span>
-            </div>
-          </div>
-
-          <div class="counter-card">
-            <div class="counter-icon counter-icon-indigo">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <path d="M3 21h18"></path>
-                <path d="M5 21V7l8-4v18"></path>
-                <path d="M19 21V11l-6-4"></path>
-              </svg>
-            </div>
-            <div class="counter-body">
-              <span class="counter-number">+7</span>
-              <span class="counter-title" data-i18n="stats.companies">Leading Companies</span>
-              <span class="counter-sub" data-i18n="stats.companiesSub">Specialist &amp; leadership roles</span>
-            </div>
-          </div>
-
-          <div class="counter-card">
-            <div class="counter-icon counter-icon-emerald">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
-                <line x1="8" y1="21" x2="16" y2="21"></line>
-                <line x1="12" y1="17" x2="12" y2="21"></line>
-              </svg>
-            </div>
-            <div class="counter-body">
-              <span class="counter-number">ERP &amp; Web</span>
-              <span class="counter-title" data-i18n="stats.erp">Integrated Systems</span>
-              <span class="counter-sub" data-i18n="stats.erpSub">From design to database</span>
-            </div>
-          </div>
-
-          <div class="counter-card">
-            <div class="counter-icon counter-icon-amber">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
-                <polyline points="22 4 12 14.01 9 11.01"></polyline>
-              </svg>
-            </div>
-            <div class="counter-body">
-              <span class="counter-number">A+</span>
-              <span class="counter-title" data-i18n="stats.degree">B.Sc. MIS Honors</span>
-              <span class="counter-sub" data-i18n="stats.degreeSub">+ Microsoft MTA Certified</span>
-            </div>
-          </div>
-        </div>
+        <!-- Dynamic Counter Stat Boxes Below Hero -->
+        <div class="hero-counters reveal" id="countersGrid"></div>
       </div>
     </section>
 
-    <!-- ==================== WHAT I DO / EXPERTISE (PREMIUM CLIENT-FRIENDLY SHOWCASE) ==================== -->
+    <!-- ==================== WHAT I DO / EXPERTISE ==================== -->
     <section class="section" id="about">
       <div class="container">
         <div class="section-header reveal">
-          <span class="section-tag" data-i18n="about.tag">What I Offer</span>
-          <h2 class="section-title" data-i18n="about.title">How I Help Businesses &amp; Clients Succeed</h2>
+          <span class="section-tag" data-i18n="about.tag">الخبرات والخدمات</span>
+          <h2 class="section-title" data-i18n="about.title">كيف أساعد الشركات والعملاء على النجاح؟</h2>
           <p class="section-subtitle" data-i18n="about.subtitle">
-            Complete software solutions built for clarity, speed, and real business impact — combining strong system engineering with attractive, easy-to-use interfaces.
+            حلول برمجية متكاملة تجمع بين قوة الأداء وسهولة الاستخدام، مصممة خصيصاً لتسهيل إدارة أعمالك وتقديم تجربة مميزة للمستخدمين.
           </p>
         </div>
 
-        <div class="services-bento">
-          <!-- Service 1 -->
-          <article class="service-card service-blue reveal">
-            <div class="service-top">
-              <div class="service-icon-wrap">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-                  <rect x="2" y="3" width="20" height="14" rx="2"></rect>
-                  <path d="M8 21h8M12 17v4"></path>
-                  <path d="M6 8h4M6 12h8"></path>
-                </svg>
-              </div>
-              <span class="service-num">01</span>
-            </div>
-            <span class="service-pill" data-i18n="about.card1.pill">Business &amp; Enterprise</span>
-            <h3 class="service-title" data-i18n="about.card1.title">Integrated Business &amp; ERP Systems</h3>
-            <p class="service-desc" data-i18n="about.card1.desc">
-              Building complete platforms that connect and manage your daily company operations, workflows, reports, and administrative dashboards in one reliable system.
-            </p>
-            <ul class="service-highlights">
-              <li data-i18n="about.card1.b1">Custom ERP &amp; management systems tailored to your workflow</li>
-              <li data-i18n="about.card1.b2">High security, multi-user permissions &amp; accurate reporting</li>
-            </ul>
-          </article>
-
-          <!-- Service 2 -->
-          <article class="service-card service-indigo reveal">
-            <div class="service-top">
-              <div class="service-icon-wrap">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-                  <path d="M12 20h9"></path>
-                  <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path>
-                </svg>
-              </div>
-              <span class="service-num">02</span>
-            </div>
-            <span class="service-pill" data-i18n="about.card2.pill">Design &amp; User Experience</span>
-            <h3 class="service-title" data-i18n="about.card2.title">Modern Websites &amp; Interface Design</h3>
-            <p class="service-desc" data-i18n="about.card2.desc">
-              Designing and coding attractive, responsive websites and dashboards that look great on phones, tablets, and desktops — making complex tasks simple for any user.
-            </p>
-            <ul class="service-highlights">
-              <li data-i18n="about.card2.b1">Clean visual design backed by Photoshop &amp; Illustrator expertise</li>
-              <li data-i18n="about.card2.b2">100% responsive across mobile, tablet, and desktop screens</li>
-            </ul>
-          </article>
-
-          <!-- Service 3 -->
-          <article class="service-card service-emerald reveal">
-            <div class="service-top">
-              <div class="service-icon-wrap">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-                  <polyline points="23 6 13.5 15.5 8.5 10.5 1 18"></polyline>
-                  <polyline points="17 6 23 6 23 12"></polyline>
-                </svg>
-              </div>
-              <span class="service-num">03</span>
-            </div>
-            <span class="service-pill" data-i18n="about.card3.pill">Technical Rescue &amp; Upgrades</span>
-            <h3 class="service-title" data-i18n="about.card3.title">Upgrading &amp; Fixing Existing Systems</h3>
-            <p class="service-desc" data-i18n="about.card3.desc">
-              Have a slow, unstable, or stalled software project? I step in as a Technical Consultant to reorganize, speed up, and secure your system without starting over from scratch.
-            </p>
-            <ul class="service-highlights">
-              <li data-i18n="about.card3.b1">Solve architectural bottlenecks while keeping your business rules intact</li>
-              <li data-i18n="about.card3.b2">Prepare stalled projects for a smooth, successful launch</li>
-            </ul>
-          </article>
-
-          <!-- Service 4 -->
-          <article class="service-card service-amber reveal">
-            <div class="service-top">
-              <div class="service-icon-wrap">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-                  <ellipse cx="12" cy="5" rx="9" ry="3"></ellipse>
-                  <path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"></path>
-                  <path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"></path>
-                </svg>
-              </div>
-              <span class="service-num">04</span>
-            </div>
-            <span class="service-pill" data-i18n="about.card4.pill">Speed &amp; Data Reliability</span>
-            <h3 class="service-title" data-i18n="about.card4.title">Database Management &amp; Performance</h3>
-            <p class="service-desc" data-i18n="about.card4.desc">
-              Structuring and optimizing company databases so your reports, searches, and daily transactions run smoothly and reliably even as your data grows over the years.
-            </p>
-            <ul class="service-highlights">
-              <li data-i18n="about.card4.b1">Fast data retrieval &amp; query optimization in SQL Server</li>
-              <li data-i18n="about.card4.b2">Safe, well-structured data architecture built for growth</li>
-            </ul>
-          </article>
-        </div>
+        <div class="services-bento" id="servicesGrid"></div>
       </div>
     </section>
 
-    <!-- ==================== TECHNICAL SKILLS (KEPT AS LIKED) ==================== -->
+    <!-- ==================== TECHNICAL SKILLS ==================== -->
     <section class="section section-alt" id="skills">
       <div class="container">
         <div class="section-header reveal">
-          <span class="section-tag" data-i18n="skills.tag">Technical Arsenal</span>
-          <h2 class="section-title" data-i18n="skills.title">Technologies, Patterns &amp; Tools</h2>
+          <span class="section-tag" data-i18n="skills.tag">الترسانة التقنية</span>
+          <h2 class="section-title" data-i18n="skills.title">التقنيات والأنماط البرمجية والأدوات</h2>
           <p class="section-subtitle" data-i18n="skills.subtitle">
-            A comprehensive full-stack .NET and frontend toolkit refined over a decade of production delivery.
+            منظومة متكاملة من أدوات تطوير الـ Full-Stack .NET وتصميم الواجهات صُقلت على مدار أكثر من عقد من العمل الفعلي.
           </p>
         </div>
 
-        <div class="skills-grid">
-          <!-- Backend & Frameworks -->
-          <div class="card skill-category reveal">
-            <div class="skill-cat-header">
-              <span class="skill-dot dot-blue"></span>
-              <h3 data-i18n="skills.cat1">Backend &amp; .NET Ecosystem</h3>
-            </div>
-            <div class="skill-tags">
-              <span class="skill-tag highlight">C#</span>
-              <span class="skill-tag highlight">ASP.NET Core</span>
-              <span class="skill-tag highlight">ASP.NET MVC</span>
-              <span class="skill-tag">ASP.NET Web Forms</span>
-              <span class="skill-tag">VB.NET</span>
-              <span class="skill-tag">RESTful APIs</span>
-              <span class="skill-tag">Authentication &amp; Security</span>
-            </div>
-          </div>
-
-          <!-- Architecture & Patterns -->
-          <div class="card skill-category reveal">
-            <div class="skill-cat-header">
-              <span class="skill-dot dot-indigo"></span>
-              <h3 data-i18n="skills.cat2">Architecture &amp; Engineering</h3>
-            </div>
-            <div class="skill-tags">
-              <span class="skill-tag highlight">Clean Architecture</span>
-              <span class="skill-tag highlight">Repository Pattern</span>
-              <span class="skill-tag highlight">Unit of Work (UoW)</span>
-              <span class="skill-tag">OOP Principles</span>
-              <span class="skill-tag">Legacy Code Refactoring</span>
-              <span class="skill-tag">Performance Tuning</span>
-              <span class="skill-tag">Technical Leadership</span>
-            </div>
-          </div>
-
-          <!-- Database & Data Access -->
-          <div class="card skill-category reveal">
-            <div class="skill-cat-header">
-              <span class="skill-dot dot-emerald"></span>
-              <h3 data-i18n="skills.cat3">Database &amp; Data Access</h3>
-            </div>
-            <div class="skill-tags">
-              <span class="skill-tag highlight">SQL Server (2008–2022)</span>
-              <span class="skill-tag highlight">T-SQL</span>
-              <span class="skill-tag highlight">Entity Framework</span>
-              <span class="skill-tag">LINQ</span>
-              <span class="skill-tag">Database Optimization</span>
-              <span class="skill-tag">Schema Design</span>
-            </div>
-          </div>
-
-          <!-- Frontend, UI & Tools -->
-          <div class="card skill-category reveal">
-            <div class="skill-cat-header">
-              <span class="skill-dot dot-amber"></span>
-              <h3 data-i18n="skills.cat4">Frontend, UI Design &amp; Tools</h3>
-            </div>
-            <div class="skill-tags">
-              <span class="skill-tag highlight">HTML5 &amp; CSS3</span>
-              <span class="skill-tag highlight">JavaScript &amp; jQuery</span>
-              <span class="skill-tag highlight">Bootstrap &amp; Media Queries</span>
-              <span class="skill-tag">Adobe Photoshop</span>
-              <span class="skill-tag">Adobe Illustrator</span>
-              <span class="skill-tag">Visual Studio (2010–2022)</span>
-              <span class="skill-tag">Git &amp; TFS</span>
-              <span class="skill-tag">FileZilla</span>
-            </div>
-          </div>
-        </div>
+        <div class="skills-grid" id="skillsGrid"></div>
       </div>
     </section>
 
@@ -403,219 +163,15 @@
     <section class="section" id="experience">
       <div class="container">
         <div class="section-header reveal">
-          <span class="section-tag" data-i18n="comp.tag">Work History &amp; Partners</span>
-          <h2 class="section-title" data-i18n="comp.title">Prominent Companies I've Worked With</h2>
+          <span class="section-tag" data-i18n="comp.tag">سجل الخبرات والشركات</span>
+          <h2 class="section-title" data-i18n="comp.title">أبرز الشركات التي عملت معها</h2>
           <p class="section-subtitle" data-i18n="comp.subtitle">
-            Over 10 years of trusted collaboration with software houses, enterprise companies, and direct clients.
+            أكثر من 10 سنوات من التعاون المثمر مع شركات البرمجيات والمؤسسات والعملاء المباشرين.
           </p>
         </div>
 
-        <!-- 4 Boxes Per Row Grid -->
-        <div class="companies-grid">
-          <!-- 1. Fridal -->
-          <article class="card company-card reveal">
-            <span class="company-status status-active" data-i18n="comp.currentBadge">Current</span>
-            <div class="company-logo-box logo-fridal" aria-label="Fridal Logo">
-              <svg viewBox="0 0 80 80" fill="none">
-                <rect width="80" height="80" rx="18" fill="url(#gradFridal)"/>
-                <path d="M26 22H56V30H35V37H52V45H35V58H26V22Z" fill="white"/>
-                <circle cx="53" cy="53" r="5" fill="#60A5FA"/>
-                <defs>
-                  <linearGradient id="gradFridal" x1="0" y1="0" x2="80" y2="80" gradientUnits="userSpaceOnUse">
-                    <stop stop-color="#1E40AF"/>
-                    <stop offset="1" stop-color="#3B82F6"/>
-                  </linearGradient>
-                </defs>
-              </svg>
-            </div>
-            <h3 class="company-name" data-i18n="comp.c1.name">Fridal</h3>
-            <p class="company-role" data-i18n="comp.c1.role">Software Developer Specialist</p>
-            <div class="company-duration">
-              <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <circle cx="12" cy="12" r="10"></circle>
-                <polyline points="12 6 12 12 16 14"></polyline>
-              </svg>
-              <span data-i18n="comp.c1.years">+4 Years (2021 – Present)</span>
-            </div>
-          </article>
-
-          <!-- 2. KITS Technology Co. -->
-          <article class="card company-card reveal">
-            <span class="company-status status-lead" data-i18n="comp.leadBadge">Consultant</span>
-            <div class="company-logo-box logo-kits" aria-label="KITS Technology Logo">
-              <svg viewBox="0 0 80 80" fill="none">
-                <rect width="80" height="80" rx="18" fill="url(#gradKits)"/>
-                <path d="M25 22H34V37L48 22H59L43 39L60 58H48L36 44L34 46V58H25V22Z" fill="white"/>
-                <defs>
-                  <linearGradient id="gradKits" x1="0" y1="0" x2="80" y2="80" gradientUnits="userSpaceOnUse">
-                    <stop stop-color="#4338CA"/>
-                    <stop offset="1" stop-color="#6366F1"/>
-                  </linearGradient>
-                </defs>
-              </svg>
-            </div>
-            <h3 class="company-name" data-i18n="comp.c2.name">KITS Technology Co.</h3>
-            <p class="company-role" data-i18n="comp.c2.role">Technical Team Lead &amp; Consultant</p>
-            <div class="company-duration">
-              <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <circle cx="12" cy="12" r="10"></circle>
-                <polyline points="12 6 12 12 16 14"></polyline>
-              </svg>
-              <span data-i18n="comp.c2.years">2024 – 2025 (Consultation)</span>
-            </div>
-          </article>
-
-          <!-- 3. Egyblanco (Combined 2 Periods: 2015-2017 & 2019-2021 = ~5 Years) -->
-          <article class="card company-card reveal">
-            <span class="company-status status-multi" data-i18n="comp.multiBadge">2 Tenures</span>
-            <div class="company-logo-box logo-egyblanco" aria-label="Egyblanco Logo">
-              <svg viewBox="0 0 80 80" fill="none">
-                <rect width="80" height="80" rx="18" fill="url(#gradEgy)"/>
-                <path d="M26 22H55V30H35V36H52V44H35V50H56V58H26V22Z" fill="white"/>
-                <defs>
-                  <linearGradient id="gradEgy" x1="0" y1="0" x2="80" y2="80" gradientUnits="userSpaceOnUse">
-                    <stop stop-color="#047857"/>
-                    <stop offset="1" stop-color="#10B981"/>
-                  </linearGradient>
-                </defs>
-              </svg>
-            </div>
-            <h3 class="company-name" data-i18n="comp.c3.name">Egyblanco</h3>
-            <p class="company-role" data-i18n="comp.c3.role">ASP.NET Web Developer &amp; Designer</p>
-            <div class="company-duration">
-              <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <circle cx="12" cy="12" r="10"></circle>
-                <polyline points="12 6 12 12 16 14"></polyline>
-              </svg>
-              <span data-i18n="comp.c3.years">~5 Years (2015–17 &amp; 2019–21)</span>
-            </div>
-          </article>
-
-          <!-- 4. VOC APPS -->
-          <article class="card company-card reveal">
-            <div class="company-logo-box logo-voc" aria-label="VOC APPS Logo">
-              <svg viewBox="0 0 80 80" fill="none">
-                <rect width="80" height="80" rx="18" fill="url(#gradVoc)"/>
-                <path d="M23 23H33L40 46L47 23H57L45 58H35L23 23Z" fill="white"/>
-                <defs>
-                  <linearGradient id="gradVoc" x1="0" y1="0" x2="80" y2="80" gradientUnits="userSpaceOnUse">
-                    <stop stop-color="#0369A1"/>
-                    <stop offset="1" stop-color="#0EA5E9"/>
-                  </linearGradient>
-                </defs>
-              </svg>
-            </div>
-            <h3 class="company-name" data-i18n="comp.c4.name">VOC APPS</h3>
-            <p class="company-role" data-i18n="comp.c4.role">ASP.NET ERP Developer &amp; Designer</p>
-            <div class="company-duration">
-              <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <circle cx="12" cy="12" r="10"></circle>
-                <polyline points="12 6 12 12 16 14"></polyline>
-              </svg>
-              <span data-i18n="comp.c4.years">2019 (ERP Full-Stack)</span>
-            </div>
-          </article>
-
-          <!-- 5. True Soft -->
-          <article class="card company-card reveal">
-            <div class="company-logo-box logo-truesoft" aria-label="True Soft Logo">
-              <svg viewBox="0 0 80 80" fill="none">
-                <rect width="80" height="80" rx="18" fill="url(#gradTrue)"/>
-                <path d="M24 23H56V31H44.5V58H35.5V31H24V23Z" fill="white"/>
-                <defs>
-                  <linearGradient id="gradTrue" x1="0" y1="0" x2="80" y2="80" gradientUnits="userSpaceOnUse">
-                    <stop stop-color="#7E22CE"/>
-                    <stop offset="1" stop-color="#A855F7"/>
-                  </linearGradient>
-                </defs>
-              </svg>
-            </div>
-            <h3 class="company-name" data-i18n="comp.c5.name">True Soft</h3>
-            <p class="company-role" data-i18n="comp.c5.role">ASP.NET Web Developer &amp; Designer</p>
-            <div class="company-duration">
-              <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <circle cx="12" cy="12" r="10"></circle>
-                <polyline points="12 6 12 12 16 14"></polyline>
-              </svg>
-              <span data-i18n="comp.c5.years">2018 (Web Forms &amp; UI)</span>
-            </div>
-          </article>
-
-          <!-- 6. GSS -->
-          <article class="card company-card reveal">
-            <div class="company-logo-box logo-gss" aria-label="GSS Logo">
-              <svg viewBox="0 0 80 80" fill="none">
-                <rect width="80" height="80" rx="18" fill="url(#gradGss)"/>
-                <path d="M40 21C49 21 55 26 56 32H47C46 29 43.5 28 40 28C34 28 30 33 30 40C30 47 34 52 40 52C45 52 48 49 48.5 45H40V38H57V58H50L49 54C46.5 57 43 59 38.5 59C28.5 59 21 51.5 21 40C21 28.5 29 21 40 21Z" fill="white"/>
-                <defs>
-                  <linearGradient id="gradGss" x1="0" y1="0" x2="80" y2="80" gradientUnits="userSpaceOnUse">
-                    <stop stop-color="#B45309"/>
-                    <stop offset="1" stop-color="#F59E0B"/>
-                  </linearGradient>
-                </defs>
-              </svg>
-            </div>
-            <h3 class="company-name" data-i18n="comp.c6.name">GSS</h3>
-            <p class="company-role" data-i18n="comp.c6.role">ASP.NET Web Developer &amp; Designer</p>
-            <div class="company-duration">
-              <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <circle cx="12" cy="12" r="10"></circle>
-                <polyline points="12 6 12 12 16 14"></polyline>
-              </svg>
-              <span data-i18n="comp.c6.years">1 Year (2017 – 2018)</span>
-            </div>
-          </article>
-
-          <!-- 7. Freelance & Direct Clients -->
-          <article class="card company-card reveal">
-            <span class="company-status status-active" data-i18n="comp.currentBadge">Current</span>
-            <div class="company-logo-box logo-freelance" aria-label="Freelance Logo">
-              <svg viewBox="0 0 80 80" fill="none">
-                <rect width="80" height="80" rx="18" fill="url(#gradFree)"/>
-                <path d="M40 20L58 30V50L40 60L22 50V30L40 20Z" stroke="white" stroke-width="4" stroke-linejoin="round"/>
-                <circle cx="40" cy="40" r="7" fill="white"/>
-                <defs>
-                  <linearGradient id="gradFree" x1="0" y1="0" x2="80" y2="80" gradientUnits="userSpaceOnUse">
-                    <stop stop-color="#0F172A"/>
-                    <stop offset="1" stop-color="#334155"/>
-                  </linearGradient>
-                </defs>
-              </svg>
-            </div>
-            <h3 class="company-name" data-i18n="comp.c7.name">Freelance &amp; Direct Clients</h3>
-            <p class="company-role" data-i18n="comp.c7.role">Full-Stack Developer &amp; Architect</p>
-            <div class="company-duration">
-              <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <circle cx="12" cy="12" r="10"></circle>
-                <polyline points="12 6 12 12 16 14"></polyline>
-              </svg>
-              <span data-i18n="comp.c7.years">+10 Years (2015 – Present)</span>
-            </div>
-          </article>
-
-          <!-- 8. Interactive Action Box: Open Full Career Timeline Modal -->
-          <article class="card company-card company-cta-card reveal" id="openTimelineCard" role="button" tabindex="0">
-            <div class="company-cta-icon">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <line x1="8" y1="6" x2="21" y2="6"></line>
-                <line x1="8" y1="12" x2="21" y2="12"></line>
-                <line x1="8" y1="18" x2="21" y2="18"></line>
-                <line x1="3" y1="6" x2="3.01" y2="6"></line>
-                <line x1="3" y1="12" x2="3.01" y2="12"></line>
-                <line x1="3" y1="18" x2="3.01" y2="18"></line>
-              </svg>
-            </div>
-            <h3 class="company-name" data-i18n="comp.ctaCard.title">Full Career Timeline</h3>
-            <p class="company-role" data-i18n="comp.ctaCard.desc">Explore detailed achievements &amp; dates across all 8 roles</p>
-            <span class="company-cta-btn">
-              <span data-i18n="comp.ctaCard.btn">Open Timeline Popup</span>
-              <svg class="icon icon-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <line x1="5" y1="12" x2="19" y2="12"></line>
-                <polyline points="12 5 19 12 12 19"></polyline>
-              </svg>
-            </span>
-          </article>
-        </div>
+        <!-- 4 Boxes Per Row Grid (Dynamically rendered from portfolio-data.js) -->
+        <div class="companies-grid" id="companiesGrid"></div>
 
         <!-- Centered Trigger Button for Timeline Modal -->
         <div class="timeline-trigger-wrap reveal">
@@ -624,109 +180,24 @@
               <circle cx="12" cy="12" r="10"></circle>
               <polyline points="12 6 12 12 16 14"></polyline>
             </svg>
-            <span data-i18n="comp.openModalBtn">View Detailed Career Timeline (2015 – Present)</span>
+            <span data-i18n="comp.openModalBtn">عرض المخطط الزمني التفصيلي للخبرات (2015 – الآن)</span>
           </button>
         </div>
       </div>
     </section>
 
-    <!-- ==================== FEATURED CASE STUDIES / SOLUTIONS (KEPT AS LIKED) ==================== -->
+    <!-- ==================== FEATURED CASE STUDIES / SOLUTIONS ==================== -->
     <section class="section section-alt" id="projects">
       <div class="container">
         <div class="section-header reveal">
-          <span class="section-tag" data-i18n="projects.tag">Highlighted Deliveries</span>
-          <h2 class="section-title" data-i18n="projects.title">Enterprise Case Studies &amp; Solutions</h2>
+          <span class="section-tag" data-i18n="projects.tag">نماذج من الإنجازات</span>
+          <h2 class="section-title" data-i18n="projects.title">دراسات حالة وحلول برمجية (Case Studies)</h2>
           <p class="section-subtitle" data-i18n="projects.subtitle">
-            Representative real-world engineering challenges solved across ERP systems, architectural consulting, and full-stack platforms.
+            نماذج حقيقية للتحديات الهندسية التي تم إنجازها في أنظمة الـ ERP، والاستشارات المعمارية، وتطوير الأنظمة المتكاملة.
           </p>
         </div>
 
-        <div class="projects-grid">
-          <!-- Case Study 1 -->
-          <article class="card project-card reveal">
-            <div class="project-top">
-              <span class="project-category" data-i18n="projects.p1.cat">Enterprise ERP • Fridal</span>
-              <div class="project-icon">01</div>
-            </div>
-            <h3 class="project-title" data-i18n="projects.p1.title">Enterprise ERP Platform &amp; Legacy Optimization</h3>
-            <p class="project-desc" data-i18n="projects.p1.desc">
-              Architected and maintained core business modules in ASP.NET Core &amp; MVC using Repository and Unit of Work patterns. Tuned complex SQL Server queries and refactored legacy bottlenecks for faster daily operations.
-            </p>
-            <div class="project-metrics">
-              <div class="metric">
-                <strong data-i18n="projects.p1.m1Val">Clean Arch</strong>
-                <span data-i18n="projects.p1.m1Lbl">Repository &amp; UoW</span>
-              </div>
-              <div class="metric">
-                <strong data-i18n="projects.p1.m2Val">High Speed</strong>
-                <span data-i18n="projects.p1.m2Lbl">SQL &amp; Legacy Tuning</span>
-              </div>
-            </div>
-            <div class="project-stack">
-              <span>ASP.NET Core</span>
-              <span>ASP.NET MVC</span>
-              <span>C#</span>
-              <span>SQL Server</span>
-              <span>Bootstrap</span>
-            </div>
-          </article>
-
-          <!-- Case Study 2 -->
-          <article class="card project-card reveal">
-            <div class="project-top">
-              <span class="project-category" data-i18n="projects.p2.cat">Architectural Rescue • KITS Technology</span>
-              <div class="project-icon">02</div>
-            </div>
-            <h3 class="project-title" data-i18n="projects.p2.title">In-Place Backend Refactoring &amp; Auth Overhaul</h3>
-            <p class="project-desc" data-i18n="projects.p2.desc">
-              Led technical consultation to rescue a stalled enterprise project. Restructured the backend architecture, hardened the authentication workflow, and elevated code readability without losing existing business logic.
-            </p>
-            <div class="project-metrics">
-              <div class="metric">
-                <strong data-i18n="projects.p2.m1Val">Zero Rebuild</strong>
-                <span data-i18n="projects.p2.m1Lbl">Preserved Business Logic</span>
-              </div>
-              <div class="metric">
-                <strong data-i18n="projects.p2.m2Val">Production</strong>
-                <span data-i18n="projects.p2.m2Lbl">Launch-Ready Delivery</span>
-              </div>
-            </div>
-            <div class="project-stack">
-              <span>System Architecture</span>
-              <span>Authentication</span>
-              <span>Code Refactoring</span>
-              <span>.NET Backend</span>
-            </div>
-          </article>
-
-          <!-- Case Study 3 -->
-          <article class="card project-card reveal">
-            <div class="project-top">
-              <span class="project-category" data-i18n="projects.p3.cat">Full-Stack &amp; UI Systems • Multi-Client</span>
-              <div class="project-icon">03</div>
-            </div>
-            <h3 class="project-title" data-i18n="projects.p3.title">Custom Web Portals &amp; Responsive ERP Dashboards</h3>
-            <p class="project-desc" data-i18n="projects.p3.desc">
-              Designed and developed dozens of full-stack web applications and administrative dashboards combining Photoshop/Illustrator visual precision with responsive HTML5, CSS3, Bootstrap, and ASP.NET backends.
-            </p>
-            <div class="project-metrics">
-              <div class="metric">
-                <strong data-i18n="projects.p3.m1Val">100%</strong>
-                <span data-i18n="projects.p3.m1Lbl">Responsive UI Layouts</span>
-              </div>
-              <div class="metric">
-                <strong data-i18n="projects.p3.m2Val">End-to-End</strong>
-                <span data-i18n="projects.p3.m2Lbl">DB + Backend + UI</span>
-              </div>
-            </div>
-            <div class="project-stack">
-              <span>HTML5 / CSS3</span>
-              <span>JavaScript / jQuery</span>
-              <span>Bootstrap</span>
-              <span>Entity Framework</span>
-            </div>
-          </article>
-        </div>
+        <div class="projects-grid" id="projectsGrid"></div>
       </div>
     </section>
 
@@ -734,40 +205,11 @@
     <section class="section" id="education">
       <div class="container">
         <div class="section-header reveal">
-          <span class="section-tag" data-i18n="edu.tag">Academic &amp; Credentials</span>
-          <h2 class="section-title" data-i18n="edu.title">Education, Certifications &amp; Training</h2>
+          <span class="section-tag" data-i18n="edu.tag">المؤهلات العلمية والشهادات</span>
+          <h2 class="section-title" data-i18n="edu.title">التعليم، الشهادات المعتمدة والتدريب</h2>
         </div>
 
-        <div class="edu-grid">
-          <article class="card edu-card reveal">
-            <div class="edu-badge" data-i18n="edu.deg.year">2013 – 2017</div>
-            <h3 class="edu-title" data-i18n="edu.deg.title">B.Sc. in Management Information Systems (MIS)</h3>
-            <p class="edu-inst" data-i18n="edu.deg.inst">Madina Academy</p>
-            <div class="edu-highlight">
-              <span class="grade-pill" data-i18n="edu.deg.grade">Cumulative Grade: A+ (Honors)</span>
-            </div>
-          </article>
-
-          <article class="card edu-card reveal">
-            <div class="edu-badge" data-i18n="edu.cert.year">March 2015</div>
-            <h3 class="edu-title" data-i18n="edu.cert.title">Microsoft Technology Associate (MTA)</h3>
-            <p class="edu-inst" data-i18n="edu.cert.inst">Microsoft Certified Credential</p>
-            <p class="edu-desc" data-i18n="edu.cert.desc">
-              Validated foundational expertise in software development and Microsoft .NET enterprise technologies.
-            </p>
-          </article>
-
-          <article class="card edu-card reveal">
-            <div class="edu-badge" data-i18n="edu.train.year">April 2014</div>
-            <h3 class="edu-title" data-i18n="edu.train.title">Professional .NET Engineering Track</h3>
-            <p class="edu-inst" data-i18n="edu.train.inst">Cairo University</p>
-            <ul class="edu-list">
-              <li data-i18n="edu.train.c1">C# Programming &amp; Object-Oriented Design</li>
-              <li data-i18n="edu.train.c2">ASP.NET Web Application Development</li>
-              <li data-i18n="edu.train.c3">Microsoft SQL Server Database Implementation</li>
-            </ul>
-          </article>
-        </div>
+        <div class="edu-grid" id="educationGrid"></div>
       </div>
     </section>
 
@@ -776,83 +218,44 @@
       <div class="container">
         <div class="contact-wrapper">
           <div class="contact-info reveal">
-            <span class="section-tag" data-i18n="contact.tag">Get In Touch</span>
-            <h2 class="section-title" data-i18n="contact.title">Let's Build or Scale Your Next System</h2>
+            <span class="section-tag" data-i18n="contact.tag">تواصل مباشر</span>
+            <h2 class="section-title" data-i18n="contact.title">لنبدأ العمل على مشروعك أو نظامك القادم</h2>
             <p class="contact-text" data-i18n="contact.desc">
-              Whether you need a senior specialist for an enterprise ERP system, a technical consultant to upgrade an existing project, or a custom website — feel free to reach out directly.
+              سواء كنت تبحث عن أخصائي خبير لتطوير نظام ERP، أو استشاري تقني لتحديث مشروع قائم، أو بناء موقع وتطبيق ويب متكامل — يسعدني تواصلك المباشر.
             </p>
 
-            <div class="contact-cards">
-              <a href="mailto:Dev.Mohamed.Emam@gmail.com" class="contact-item">
-                <div class="contact-icon">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-                    <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
-                    <polyline points="22,6 12,13 2,6"></polyline>
-                  </svg>
-                </div>
-                <div>
-                  <span class="contact-label" data-i18n="contact.emailLabel">Email Address</span>
-                  <strong class="contact-value">Dev.Mohamed.Emam@gmail.com</strong>
-                </div>
-              </a>
-
-              <a href="https://wa.me/201110306860" target="_blank" rel="noopener noreferrer" class="contact-item">
-                <div class="contact-icon">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-                    <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
-                  </svg>
-                </div>
-                <div>
-                  <span class="contact-label" data-i18n="contact.phoneLabel">Phone / WhatsApp</span>
-                  <strong class="contact-value" dir="ltr">+20 111 030 6860</strong>
-                </div>
-              </a>
-
-              <a href="https://www.linkedin.com/in/dev-mhamed-emam" target="_blank" rel="noopener noreferrer" class="contact-item">
-                <div class="contact-icon">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-                    <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
-                    <rect x="2" y="9" width="4" height="12"></rect>
-                    <circle cx="4" cy="4" r="2"></circle>
-                  </svg>
-                </div>
-                <div>
-                  <span class="contact-label" data-i18n="contact.linkedinLabel">LinkedIn Profile</span>
-                  <strong class="contact-value">linkedin.com/in/dev-mhamed-emam</strong>
-                </div>
-              </a>
-            </div>
+            <div class="contact-cards" id="contactCards"></div>
           </div>
 
           <form class="card contact-form reveal" id="contactForm">
-            <h3 class="form-title" data-i18n="contact.formTitle">Send a Direct Message</h3>
+            <h3 class="form-title" data-i18n="contact.formTitle">أرسل رسالة مباشرة</h3>
             
             <div class="form-group">
-              <label for="senderName" data-i18n="contact.formName">Your Name</label>
-              <input type="text" id="senderName" name="name" required placeholder="Ahmed / John..." />
+              <label for="senderName" data-i18n="contact.formName">الاسم بالكامل</label>
+              <input type="text" id="senderName" name="name" required placeholder="أحمد محمد..." />
             </div>
 
             <div class="form-group">
-              <label for="senderEmail" data-i18n="contact.formEmail">Your Email</label>
+              <label for="senderEmail" data-i18n="contact.formEmail">البريد الإلكتروني</label>
               <input type="email" id="senderEmail" name="email" required placeholder="name@company.com" />
             </div>
 
             <div class="form-group">
-              <label for="senderSubject" data-i18n="contact.formSubject">Subject / Project Type</label>
-              <input type="text" id="senderSubject" name="subject" required placeholder="ERP Project / Technical Consultation / Job Opportunity" />
+              <label for="senderSubject" data-i18n="contact.formSubject">الموضوع / نوع المشروع</label>
+              <input type="text" id="senderSubject" name="subject" required placeholder="مشروع ERP / استشارة تقنية / تصميم موقع" />
             </div>
 
             <div class="form-group">
-              <label for="senderMessage" data-i18n="contact.formMessage">Message Details</label>
-              <textarea id="senderMessage" name="message" rows="4" required placeholder="Tell me briefly about your project or role..."></textarea>
+              <label for="senderMessage" data-i18n="contact.formMessage">تفاصيل الرسالة</label>
+              <textarea id="senderMessage" name="message" rows="4" required placeholder="اكتب نبذة مختصرة عن المشروع أو المطلوب..."></textarea>
             </div>
 
             <div class="form-actions">
               <button type="submit" class="btn btn-primary btn-full">
-                <span data-i18n="contact.formSubmit">Send via Email</span>
+                <span data-i18n="contact.formSubmit">إرسال عبر الإيميل</span>
               </button>
               <button type="button" class="btn btn-secondary btn-full" id="sendWhatsappBtn">
-                <span data-i18n="contact.formWhatsapp">Send via WhatsApp</span>
+                <span data-i18n="contact.formWhatsapp">إرسال عبر واتساب</span>
               </button>
             </div>
           </form>
@@ -866,8 +269,8 @@
     <div class="modal-container">
       <div class="modal-header">
         <div>
-          <span class="section-tag" data-i18n="exp.tag">Career Journey (2015 – Present)</span>
-          <h2 class="modal-title" id="modalTitle" data-i18n="exp.title">Full Chronological Work History</h2>
+          <span class="section-tag" data-i18n="exp.tag">المسيرة المهنية (2015 – الآن)</span>
+          <h2 class="modal-title" id="modalTitle" data-i18n="exp.title">المخطط الزمني الكامل للخبرات والشركات</h2>
         </div>
         <button type="button" class="modal-close-btn" id="closeTimelineBtn" aria-label="Close Modal">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
@@ -878,186 +281,7 @@
       </div>
 
       <div class="modal-body">
-        <div class="timeline">
-          <!-- 1. Fridal -->
-          <article class="timeline-item">
-            <div class="timeline-marker active-marker"></div>
-            <div class="card timeline-card">
-              <div class="timeline-header">
-                <div>
-                  <span class="timeline-badge current-badge" data-i18n="exp.current">Current Role • Full-time</span>
-                  <h3 class="timeline-role" data-i18n="exp.role1.title">Software Developer Specialist</h3>
-                  <p class="timeline-company" data-i18n="exp.role1.company">Fridal</p>
-                </div>
-                <span class="timeline-date" data-i18n="exp.role1.date">Nov 2021 – Present</span>
-              </div>
-              <ul class="timeline-list">
-                <li data-i18n="exp.role1.b1">Developed and maintained enterprise ERP systems and internal web applications using ASP.NET MVC &amp; .NET Core.</li>
-                <li data-i18n="exp.role1.b2">Applied Repository &amp; Unit of Work patterns to enforce clean, modular, and testable architecture.</li>
-                <li data-i18n="exp.role1.b3">Designed responsive user interfaces with HTML5, CSS3, JavaScript, Bootstrap, and custom media queries.</li>
-                <li data-i18n="exp.role1.b4">Improved execution performance of legacy modules and participated in SQL Server database query optimization.</li>
-              </ul>
-              <div class="timeline-tags">
-                <span>ASP.NET Core</span>
-                <span>ASP.NET MVC</span>
-                <span>ERP Systems</span>
-                <span>Repository &amp; UoW</span>
-                <span>SQL Optimization</span>
-              </div>
-            </div>
-          </article>
-
-          <!-- 2. KITS Technology Co. -->
-          <article class="timeline-item">
-            <div class="timeline-marker"></div>
-            <div class="card timeline-card">
-              <div class="timeline-header">
-                <div>
-                  <span class="timeline-badge consultant-badge" data-i18n="exp.consultant">Leadership • Part-time (Freelance)</span>
-                  <h3 class="timeline-role" data-i18n="exp.role2.title">Technical Team Lead &amp; Consultant</h3>
-                  <p class="timeline-company" data-i18n="exp.role2.company">KITS Technology Co.</p>
-                </div>
-                <span class="timeline-date" data-i18n="exp.role2.date">Nov 2024 – Mar 2025</span>
-              </div>
-              <ul class="timeline-list">
-                <li data-i18n="exp.role2.b1">Recruited specifically to diagnose and resolve critical architectural bottlenecks in an ongoing project.</li>
-                <li data-i18n="exp.role2.b2">Improved overall system structure, authentication flow, and code readability without costly ground-up rewrites.</li>
-                <li data-i18n="exp.role2.b3">Refactored the backend for higher performance and long-term maintainability while preserving 100% of business logic.</li>
-                <li data-i18n="exp.role2.b4">Successfully concluded the engagement after stabilizing and preparing the platform for production launch.</li>
-              </ul>
-              <div class="timeline-tags">
-                <span>Technical Leadership</span>
-                <span>System Architecture</span>
-                <span>Authentication Flow</span>
-                <span>Backend Refactoring</span>
-              </div>
-            </div>
-          </article>
-
-          <!-- 3. Egyblanco (2019 - 2021) -->
-          <article class="timeline-item">
-            <div class="timeline-marker"></div>
-            <div class="card timeline-card">
-              <div class="timeline-header">
-                <div>
-                  <span class="timeline-badge" data-i18n="exp.parttime">Part-time</span>
-                  <h3 class="timeline-role" data-i18n="exp.role3.title">ASP.NET Web Developer &amp; Web Designer</h3>
-                  <p class="timeline-company" data-i18n="exp.role3.company">Egyblanco</p>
-                </div>
-                <span class="timeline-date" data-i18n="exp.role3.date">Jun 2019 – Nov 2021</span>
-              </div>
-              <ul class="timeline-list">
-                <li data-i18n="exp.role3.b1">Architected and delivered responsive websites and custom web applications using ASP.NET MVC, HTML5, CSS3, JavaScript, and Bootstrap.</li>
-              </ul>
-              <div class="timeline-tags">
-                <span>ASP.NET MVC</span>
-                <span>UI/UX Design</span>
-                <span>Bootstrap</span>
-                <span>JavaScript</span>
-              </div>
-            </div>
-          </article>
-
-          <!-- 4. VOC APPS -->
-          <article class="timeline-item">
-            <div class="timeline-marker"></div>
-            <div class="card timeline-card">
-              <div class="timeline-header">
-                <div>
-                  <span class="timeline-badge" data-i18n="exp.fulltime">Full-time</span>
-                  <h3 class="timeline-role" data-i18n="exp.role4.title">ASP.NET Web Developer &amp; Web Designer</h3>
-                  <p class="timeline-company" data-i18n="exp.role4.company">VOC APPS</p>
-                </div>
-                <span class="timeline-date" data-i18n="exp.role4.date">Jun 2019 – Aug 2019</span>
-              </div>
-              <ul class="timeline-list">
-                <li data-i18n="exp.role4.b1">Developed full-stack ERP system frontends and backends utilizing ASP.NET MVC and responsive Bootstrap-based UI components.</li>
-              </ul>
-              <div class="timeline-tags">
-                <span>ERP Modules</span>
-                <span>ASP.NET MVC</span>
-                <span>Full-Stack</span>
-              </div>
-            </div>
-          </article>
-
-          <!-- 5. True Soft -->
-          <article class="timeline-item">
-            <div class="timeline-marker"></div>
-            <div class="card timeline-card">
-              <div class="timeline-header">
-                <div>
-                  <span class="timeline-badge" data-i18n="exp.parttime">Part-time</span>
-                  <h3 class="timeline-role" data-i18n="exp.role5.title">ASP.NET Web Developer &amp; Web Designer</h3>
-                  <p class="timeline-company" data-i18n="exp.role5.company">True Soft</p>
-                </div>
-                <span class="timeline-date" data-i18n="exp.role5.date">Feb 2018 – Aug 2018</span>
-              </div>
-              <ul class="timeline-list">
-                <li data-i18n="exp.role5.b1">Built and styled ASP.NET Web Forms applications with modern frontend layouts using HTML, CSS, JavaScript, and Bootstrap.</li>
-              </ul>
-              <div class="timeline-tags">
-                <span>ASP.NET Web Forms</span>
-                <span>UI Design</span>
-                <span>Bootstrap</span>
-              </div>
-            </div>
-          </article>
-
-          <!-- 6. GSS -->
-          <article class="timeline-item">
-            <div class="timeline-marker"></div>
-            <div class="card timeline-card">
-              <div class="timeline-header">
-                <div>
-                  <span class="timeline-badge" data-i18n="exp.parttime">Part-time</span>
-                  <h3 class="timeline-role" data-i18n="exp.role6.title">Junior ASP.NET Web Developer &amp; Web Designer</h3>
-                  <p class="timeline-company" data-i18n="exp.role6.company">GSS</p>
-                </div>
-                <span class="timeline-date" data-i18n="exp.role6.date">Apr 2017 – Feb 2018</span>
-              </div>
-              <ul class="timeline-list">
-                <li data-i18n="exp.role6.b1">Developed and maintained client web applications using ASP.NET Web Forms and responsive Bootstrap interfaces.</li>
-              </ul>
-            </div>
-          </article>
-
-          <!-- 7. Egyblanco (2015 - 2017) -->
-          <article class="timeline-item">
-            <div class="timeline-marker"></div>
-            <div class="card timeline-card">
-              <div class="timeline-header">
-                <div>
-                  <span class="timeline-badge" data-i18n="exp.fulltime">Full-time</span>
-                  <h3 class="timeline-role" data-i18n="exp.role7.title">Junior ASP.NET Web Developer &amp; Web Designer</h3>
-                  <p class="timeline-company" data-i18n="exp.role7.company">Egyblanco</p>
-                </div>
-                <span class="timeline-date" data-i18n="exp.role7.date">Jan 2015 – Sep 2017</span>
-              </div>
-              <ul class="timeline-list">
-                <li data-i18n="exp.role7.b1">Contributed to multiple ASP.NET Web Forms projects with a strong focus on clean, user-friendly frontend designs using HTML, CSS, and JS.</li>
-              </ul>
-            </div>
-          </article>
-
-          <!-- 8. Freelance Full Stack -->
-          <article class="timeline-item">
-            <div class="timeline-marker"></div>
-            <div class="card timeline-card">
-              <div class="timeline-header">
-                <div>
-                  <span class="timeline-badge current-badge" data-i18n="exp.independent">Independent • Full-Stack</span>
-                  <h3 class="timeline-role" data-i18n="exp.role8.title">Freelance Full Stack Developer</h3>
-                  <p class="timeline-company" data-i18n="exp.role8.company">Self-Employed / Direct Clients</p>
-                </div>
-                <span class="timeline-date" data-i18n="exp.role8.date">Jan 2015 – Present</span>
-              </div>
-              <ul class="timeline-list">
-                <li data-i18n="exp.role8.b1">Delivered complete turnkey web systems to diverse clients covering database architecture, .NET backend engineering, and custom frontend design.</li>
-              </ul>
-            </div>
-          </article>
-        </div>
+        <div class="timeline" id="timelineList"></div>
       </div>
     </div>
   </div>
@@ -1067,17 +291,19 @@
     <div class="container footer-content">
       <div class="footer-brand">
         <span class="brand-badge">ME</span>
-        <span data-i18n="footer.copy">© 2026 Mohamed Emam Elsamman. All rights reserved.</span>
+        <span data-i18n="footer.copy">© 2026 محمد إمام السمان. جميع الحقوق محفوظة.</span>
       </div>
       <div class="footer-links">
-        <a href="mailto:Dev.Mohamed.Emam@gmail.com">Email</a>
-        <a href="https://www.linkedin.com/in/dev-mhamed-emam" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-        <a href="https://wa.me/201110306860" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+        <a href="admin.html" class="admin-footer-link" title="Open Control Dashboard">⚙️ لوحة التحكم (Dashboard)</a>
+        <a href="mailto:Dev.Mohamed.Emam@gmail.com" id="footerEmailLink">Email</a>
+        <a href="https://www.linkedin.com/in/dev-mhamed-emam" id="footerLinkedinLink" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a href="https://wa.me/201110306860" id="footerWhatsappLink" target="_blank" rel="noopener noreferrer">WhatsApp</a>
       </div>
     </div>
   </footer>
 
-  <!-- Main Script -->
+  <!-- Central Data Store + Main Renderer Script -->
+  <script src="js/portfolio-data.js"></script>
   <script src="js/main.js"></script>
 </body>
 </html>

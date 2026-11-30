@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80" fill="none">
+  <rect width="80" height="80" rx="18" fill="url(#gradGss)"/>
+  <path d="M40 21C49 21 55 26 56 32H47C46 29 43.5 28 40 28C34 28 30 33 30 40C30 47 34 52 40 52C45 52 48 49 48.5 45H40V38H57V58H50L49 54C46.5 57 43 59 38.5 59C28.5 59 21 51.5 21 40C21 28.5 29 21 40 21Z" fill="white"/>
+  <defs>
+    <linearGradient id="gradGss" x1="0" y1="0" x2="80" y2="80" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#B45309"/>
+      <stop offset="1" stop-color="#F59E0B"/>
+    </linearGradient>
+  </defs>
+</svg>
