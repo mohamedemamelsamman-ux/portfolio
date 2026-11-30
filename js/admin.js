@@ -14,6 +14,98 @@ let state = window.getPortfolioData();
 let rootDirHandle = null;
 
 /* ==========================================================================
+   GITHUB REST API DIRECT CLOUD SYNC HELPERS
+   ========================================================================== */
+function getGithubConfig() {
+  try {
+    const raw = localStorage.getItem("me_portfolio_gh_config");
+    if (raw) {
+      const cfg = JSON.parse(raw);
+      if (cfg && cfg.token && cfg.owner && cfg.repo) {
+        return cfg;
+      }
+    }
+  } catch (e) {}
+  return null;
+}
+
+function utf8ToBase64(str) {
+  const bytes = new TextEncoder().encode(str);
+  let binary = "";
+  for (let i = 0; i < bytes.length; i++) {
+    binary += String.fromCharCode(bytes[i]);
+  }
+  return btoa(binary);
+}
+
+function arrayBufferToBase64(buffer) {
+  const bytes = new Uint8Array(buffer);
+  let binary = "";
+  for (let i = 0; i < bytes.length; i++) {
+    binary += String.fromCharCode(bytes[i]);
+  }
+  return btoa(binary);
+}
+
+async function githubPutFile(path, base64Content, commitMessage) {
+  const cfg = getGithubConfig();
+  if (!cfg) throw new Error("GitHub token not configured");
+
+  const apiUrl = `https://api.github.com/repos/${cfg.owner}/${cfg.repo}/contents/${path}`;
+  const headers = {
+    Authorization: `Bearer ${cfg.token}`,
+    Accept: "application/vnd.github+json",
+    "Content-Type": "application/json"
+  };
+
+  // 1. Check if file already exists to get its current SHA
+  let sha = null;
+  const getRes = await fetch(`${apiUrl}?ref=${encodeURIComponent(cfg.branch || "main")}`, {
+    headers,
+    cache: "no-store"
+  });
+  if (getRes.ok) {
+    const existing = await getRes.json();
+    sha = existing.sha;
+  }
+
+  // 2. PUT updated or new file to GitHub
+  const body = {
+    message: commitMessage || `Dashboard update: ${path}`,
+    content: base64Content,
+    branch: cfg.branch || "main"
+  };
+  if (sha) body.sha = sha;
+
+  const putRes = await fetch(apiUrl, {
+    method: "PUT",
+    headers,
+    body: JSON.stringify(body)
+  });
+
+  if (!putRes.ok) {
+    const errData = await putRes.json().catch(() => ({}));
+    throw new Error(errData.message || `GitHub API Error (${putRes.status})`);
+  }
+  return await putRes.json();
+}
+
+async function pushAllToGithub() {
+  const cfg = getGithubConfig();
+  if (!cfg) return false;
+
+  showToast("⏳ جاري رفع ونشر التعديلات مباشرة إلى GitHub...");
+  const jsContent = buildPortfolioDataJsContent();
+  await githubPutFile(
+    "js/portfolio-data.js",
+    utf8ToBase64(jsContent),
+    "Dashboard Live Publish: update portfolio-data.js"
+  );
+  showToast("☁️ تم النشر مباشرة على GitHub! خلال دقيقة سيظهر التحديث لكل زوار الموقع.");
+  return true;
+}
+
+/* ==========================================================================
    SHA-256 CRYPTO & AUTHENTICATION HELPERS
    ========================================================================== */
 async function sha256Hex(text) {
@@ -126,26 +218,40 @@ async function saveAuthConfigToFolder(authObj) {
   window.DEFAULT_ADMIN_AUTH = authObj;
   updateAuthPreviewBox(authObj);
 
+  const authJsonText = JSON.stringify(authObj, null, 2) + "\n";
+  const authJsText = `/**\n * Hashed Admin Credentials Loader (SHA-256 + Salt)\n * Synchronized with data/auth.json\n */\nwindow.DEFAULT_ADMIN_AUTH = ${JSON.stringify(authObj, null, 2)};\n`;
+
+  // 1. Push directly to GitHub if connected
+  const ghCfg = getGithubConfig();
+  if (ghCfg) {
+    try {
+      showToast("⏳ جاري تشفير ورفع بيانات الدخول الجديدة إلى GitHub...");
+      await githubPutFile("data/auth.json", utf8ToBase64(authJsonText), "Dashboard: update hashed data/auth.json");
+      await githubPutFile("js/auth-config.js", utf8ToBase64(authJsText), "Dashboard: sync js/auth-config.js");
+      showToast("☁️ تم تحديث اليوزر والباسورد المشفر مباشرة على GitHub!");
+      if (!rootDirHandle) return;
+    } catch (err) {
+      console.error("GitHub auth push error:", err);
+      showToast("⚠️ تعذر رفع الباسورد لـ GitHub: " + err.message);
+    }
+  }
+
   if (!rootDirHandle) {
-    showToast("🔐 تم تشفير وحفظ اليوزر والباسورد الجديد! (اربط الفولدر لتحديث data/auth.json تلقائياً)");
+    showToast("🔐 تم تشفير وحفظ اليوزر والباسورد الجديد! (اربط GitHub أو الفولدر لتحديث الملفات تلقائياً)");
     return;
   }
 
   try {
-    // 1. Write data/auth.json
     const dataDir = await rootDirHandle.getDirectoryHandle("data", { create: true });
     const authJsonHandle = await dataDir.getFileHandle("auth.json", { create: true });
     const w1 = await authJsonHandle.createWritable();
-    await w1.write(JSON.stringify(authObj, null, 2) + "\n");
+    await w1.write(authJsonText);
     await w1.close();
 
-    // 2. Write js/auth-config.js so offline file:// also stays in sync
     const jsDir = await rootDirHandle.getDirectoryHandle("js", { create: true });
     const authJsHandle = await jsDir.getFileHandle("auth-config.js", { create: true });
     const w2 = await authJsHandle.createWritable();
-    await w2.write(
-      `/**\n * Hashed Admin Credentials Loader (SHA-256 + Salt)\n * Synchronized with data/auth.json\n */\nwindow.DEFAULT_ADMIN_AUTH = ${JSON.stringify(authObj, null, 2)};\n`
-    );
+    await w2.write(authJsText);
     await w2.close();
 
     showToast("🔐 تم تحديث ملف data/auth.json المتهيش مباشرة في الفولدر!");
@@ -194,6 +300,7 @@ function updateBadges() {
 function syncLivePreview() {
   state.meta = state.meta || {};
   state.meta.lastUpdated = new Date().toISOString().split("T")[0];
+  state.meta.timestamp = Date.now();
   localStorage.setItem("me_portfolio_cms_data", JSON.stringify(state));
   updateBadges();
 }
@@ -208,15 +315,23 @@ function buildPortfolioDataJsContent() {
 window.DEFAULT_PORTFOLIO_DATA = ${JSON.stringify(state, null, 2)};
 
 window.getPortfolioData = function () {
+  const defaults = JSON.parse(JSON.stringify(window.DEFAULT_PORTFOLIO_DATA));
   try {
     const localOverride = localStorage.getItem("me_portfolio_cms_data");
     if (localOverride) {
-      return JSON.parse(localOverride);
+      const parsed = JSON.parse(localOverride);
+      const fileTs = (defaults.meta && defaults.meta.timestamp) || 0;
+      const localTs = (parsed.meta && parsed.meta.timestamp) || 0;
+      if (fileTs > localTs) {
+        localStorage.removeItem("me_portfolio_cms_data");
+        return defaults;
+      }
+      return parsed;
     }
   } catch (e) {
     console.warn("Could not read localStorage override, using file data.", e);
   }
-  return JSON.parse(JSON.stringify(window.DEFAULT_PORTFOLIO_DATA));
+  return defaults;
 };
 `;
 }
@@ -224,8 +339,20 @@ window.getPortfolioData = function () {
 async function saveToConnectedFolder() {
   syncLivePreview();
 
+  // 1. If GitHub Cloud Sync is configured, push directly to GitHub repo!
+  const ghCfg = getGithubConfig();
+  if (ghCfg) {
+    try {
+      await pushAllToGithub();
+      if (!rootDirHandle) return;
+    } catch (err) {
+      console.error("GitHub push error:", err);
+      showToast("⚠️ تعذر النشر التلقائي على GitHub: " + err.message);
+    }
+  }
+
   if (!rootDirHandle) {
-    showToast("✅ تم الحفظ في المتصفح للمعاينة الفورية! (اربط الفولدر لحفظ الملفات مباشرة)");
+    showToast("✅ تم الحفظ في المتصفح! (اضغط '☁️ إعداد النشر التلقائي على GitHub' للنشر لايف لكل الزوار)");
     return;
   }
 
@@ -236,7 +363,6 @@ async function saveToConnectedFolder() {
     await writable.write(buildPortfolioDataJsContent());
     await writable.close();
 
-    // Also sync data/auth.json if modified
     const activeAuth = await loadAuthConfig();
     const dataDir = await rootDirHandle.getDirectoryHandle("data", { create: true });
     const authJsonHandle = await dataDir.getFileHandle("auth.json", { create: true });
@@ -256,6 +382,28 @@ async function handleCompanyLogoUpload(index, file) {
   if (!file) return;
   const safeName = file.name.replace(/[^a-zA-Z0-9._-]/g, "_").toLowerCase();
 
+  // 1. If GitHub Cloud Sync is active, upload image binary directly to `assets/companies/<safeName>` on GitHub!
+  const ghCfg = getGithubConfig();
+  if (ghCfg) {
+    try {
+      showToast(`⏳ جاري رفع صورة ${safeName} مباشرة إلى فولدر assets/companies على GitHub...`);
+      const arrayBuf = await file.arrayBuffer();
+      const base64Img = arrayBufferToBase64(arrayBuf);
+      const repoPath = `assets/companies/${safeName}`;
+      await githubPutFile(repoPath, base64Img, `Dashboard: upload company logo ${safeName}`);
+
+      state.companies[index].logo = repoPath;
+      await pushAllToGithub();
+      renderCompaniesEditor();
+      showToast(`☁️ تم رفع اللوجو في ${repoPath} ونشره على GitHub بنجاح!`);
+      return;
+    } catch (err) {
+      console.warn("GitHub image upload failed, falling back:", err);
+      showToast("⚠️ تعذر رفع الصورة كملف على GitHub، سيتم حفظها مدمجة: " + err.message);
+    }
+  }
+
+  // 2. If Local Folder is connected, write image file to `assets/companies/` on disk
   if (rootDirHandle) {
     try {
       const assetsDir = await rootDirHandle.getDirectoryHandle("assets", { create: true });
@@ -275,12 +423,17 @@ async function handleCompanyLogoUpload(index, file) {
     }
   }
 
+  // 3. Fallback: Base64 DataURL (and if GitHub is connected, push portfolio-data.js)
   const reader = new FileReader();
-  reader.onload = (e) => {
+  reader.onload = async (e) => {
     state.companies[index].logo = e.target.result;
     syncLivePreview();
     renderCompaniesEditor();
-    showToast("🖼️ تم تحديث لوجو الشركة للمعاينة الفورية! (اربط الفولدر لحفظ الصورة كملف)");
+    if (getGithubConfig()) {
+      await pushAllToGithub();
+    } else {
+      showToast("🖼️ تم تحديث لوجو الشركة! (اربط GitHub Token لنشرها أونلاين تلقائياً)");
+    }
   };
   reader.readAsDataURL(file);
 }
@@ -1187,11 +1340,85 @@ document.addEventListener("DOMContentLoaded", async () => {
 
   renderEverything();
 
-  // 6. Connect Project Folder via File System Access API
+  // 6. GitHub Direct Cloud Sync & Local Folder Setup
   const connectFolderBtn = document.getElementById("connectFolderBtn");
+  const openGithubSetupBtn = document.getElementById("openGithubSetupBtn");
   const folderBanner = document.getElementById("folderBanner");
   const folderStatusTitle = document.getElementById("folderStatusTitle");
   const folderStatusDesc = document.getElementById("folderStatusDesc");
+  const githubConfigForm = document.getElementById("githubConfigForm");
+  const testGithubPushBtn = document.getElementById("testGithubPushBtn");
+  const disconnectGithubBtn = document.getElementById("disconnectGithubBtn");
+
+  function refreshSyncBannerUI() {
+    const ghCfg = getGithubConfig();
+    if (ghCfg) {
+      folderBanner.classList.add("connected");
+      folderStatusTitle.textContent = `☁️ متصل مباشرة بمستودع GitHub: (${ghCfg.owner}/${ghCfg.repo})`;
+      folderStatusDesc.textContent =
+        "أي صورة شركة ترفعها أو تعديل تحفظه من هنا (حتى من الموبايل أو اللينك الأونلاين) بيتنشر أوتوماتيك على الموقع اللايف بدون git push!";
+      document.getElementById("ghOwnerInput").value = ghCfg.owner;
+      document.getElementById("ghRepoInput").value = ghCfg.repo;
+      document.getElementById("ghBranchInput").value = ghCfg.branch || "main";
+      document.getElementById("ghTokenInput").value = ghCfg.token;
+    } else if (!rootDirHandle) {
+      folderBanner.classList.remove("connected");
+    }
+  }
+
+  refreshSyncBannerUI();
+
+  if (openGithubSetupBtn) {
+    openGithubSetupBtn.addEventListener("click", () => {
+      document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
+      document.querySelectorAll(".tab-panel").forEach((p) => p.classList.remove("active"));
+      const ghTabBtn = document.querySelector('.tab-btn[data-tab="tab-github"]');
+      if (ghTabBtn) ghTabBtn.classList.add("active");
+      document.getElementById("tab-github").classList.add("active");
+    });
+  }
+
+  if (githubConfigForm) {
+    githubConfigForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const cfg = {
+        owner: document.getElementById("ghOwnerInput").value.trim(),
+        repo: document.getElementById("ghRepoInput").value.trim(),
+        branch: document.getElementById("ghBranchInput").value.trim() || "main",
+        token: document.getElementById("ghTokenInput").value.trim()
+      };
+      localStorage.setItem("me_portfolio_gh_config", JSON.stringify(cfg));
+      refreshSyncBannerUI();
+      try {
+        await pushAllToGithub();
+      } catch (err) {
+        alert("⚠️ تأكد من صحة الكود (GitHub Token) وصلاحية repo: " + err.message);
+      }
+    });
+  }
+
+  if (testGithubPushBtn) {
+    testGithubPushBtn.addEventListener("click", async () => {
+      if (!getGithubConfig()) {
+        alert("أدخل كود GitHub Token واضغط حفظ أولاً.");
+        return;
+      }
+      try {
+        await pushAllToGithub();
+      } catch (err) {
+        alert("⚠️ خطأ أثناء النشر على GitHub: " + err.message);
+      }
+    });
+  }
+
+  if (disconnectGithubBtn) {
+    disconnectGithubBtn.addEventListener("click", () => {
+      localStorage.removeItem("me_portfolio_gh_config");
+      document.getElementById("ghTokenInput").value = "";
+      refreshSyncBannerUI();
+      showToast("❌ تم إلغاء ربط كود GitHub من هذا المتصفح.");
+    });
+  }
 
   connectFolderBtn.addEventListener("click", async () => {
     if (!window.showDirectoryPicker) {

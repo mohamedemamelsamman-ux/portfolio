@@ -1134,13 +1134,21 @@ window.DEFAULT_PORTFOLIO_DATA = {
 };
 
 window.getPortfolioData = function () {
+  const defaults = JSON.parse(JSON.stringify(window.DEFAULT_PORTFOLIO_DATA));
   try {
     const localOverride = localStorage.getItem("me_portfolio_cms_data");
     if (localOverride) {
-      return JSON.parse(localOverride);
+      const parsed = JSON.parse(localOverride);
+      const fileTs = (defaults.meta && defaults.meta.timestamp) || 0;
+      const localTs = (parsed.meta && parsed.meta.timestamp) || 0;
+      if (fileTs > localTs) {
+        localStorage.removeItem("me_portfolio_cms_data");
+        return defaults;
+      }
+      return parsed;
     }
   } catch (e) {
     console.warn("Could not read localStorage override, using file data.", e);
   }
-  return JSON.parse(JSON.stringify(window.DEFAULT_PORTFOLIO_DATA));
+  return defaults;
 };

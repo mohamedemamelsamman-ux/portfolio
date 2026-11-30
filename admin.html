@@ -577,7 +577,10 @@
           <span>📞 بيانات التواصل</span>
         </button>
 
-        <span class="sidebar-section-label" style="margin-top: 12px;">الحماية والإعدادات</span>
+        <span class="sidebar-section-label" style="margin-top: 12px;">الحماية والنشر السحابي</span>
+        <button type="button" class="tab-btn" data-tab="tab-github">
+          <span>☁️ الربط المباشر مع GitHub</span>
+        </button>
         <button type="button" class="tab-btn" data-tab="tab-security">
           <span>🔐 الأمان وكلمة المرور</span>
         </button>
@@ -591,20 +594,25 @@
 
       <!-- Main Content Area -->
       <main class="admin-main">
-        <!-- Direct Folder Sync Banner -->
+        <!-- Cloud & Folder Sync Banner -->
         <div class="folder-banner" id="folderBanner">
           <div class="folder-info">
-            <span class="folder-status-dot"></span>
+            <span class="folder-status-dot" id="syncStatusDot"></span>
             <div>
-              <h4 id="folderStatusTitle">الحفظ المباشر في فولدر المشروع (للملفات والصور وملف الباسورد المتهيش)</h4>
+              <h4 id="folderStatusTitle">☁️ النشر المباشر أونلاين (GitHub Live Sync) أو الحفظ على الجهاز</h4>
               <p id="folderStatusDesc">
-                لما تربط فولدر المشروع (<code>e:\portfolio</code>) هيحفظ الصور المرفوعة في <code>assets/companies/</code>، ويحدث <code>js/portfolio-data.js</code> وملف الباسورد المتهيش <code>data/auth.json</code> مباشرة!
+                اربط كود GitHub Token مرة واحدة عشان لما تفتح الداشبورد من اللينك الأونلاين (أو الموبايل) وترفع صور أو تعدل بيانات، تتنشر لايف لكل الناس بضغطة زرار بدون <code>git push</code>!
               </p>
             </div>
           </div>
-          <button type="button" class="btn btn-primary btn-sm" id="connectFolderBtn">
-            <span>📂 ربط فولدر المشروع للحفظ المباشر</span>
-          </button>
+          <div style="display:flex; flex-wrap:wrap; gap:10px;">
+            <button type="button" class="btn btn-primary btn-sm" id="openGithubSetupBtn">
+              <span>☁️ إعداد النشر التلقائي على GitHub</span>
+            </button>
+            <button type="button" class="btn btn-secondary btn-sm" id="connectFolderBtn">
+              <span>📂 ربط فولدر الجهاز</span>
+            </button>
+          </div>
         </div>
 
         <!-- 1. TAB: HERO & COUNTERS -->
@@ -713,6 +721,70 @@
             </div>
           </div>
           <div class="admin-card" id="contactFormContainer"></div>
+        </section>
+
+        <!-- 8.5 TAB: GITHUB DIRECT CLOUD SYNC -->
+        <section class="tab-panel" id="tab-github">
+          <div class="panel-header">
+            <div>
+              <h2 class="panel-title">☁️ النشر المباشر التلقائي على GitHub Pages</h2>
+              <p class="panel-subtitle">عدل وارفع صور الشركات من اللينك الأونلاين مباشرة (من أي كمبيوتر أو موبايل) وهيتعمل لها Push أوتوماتيك للموقع اللايف!</p>
+            </div>
+          </div>
+
+          <div class="admin-card">
+            <div class="admin-card-header">
+              <h3 class="admin-card-title">إعدادات الاتصال بـ GitHub API (تُحفظ في متصفحك بأمان)</h3>
+            </div>
+
+            <div style="background: var(--accent-soft); border: 1px solid var(--accent-border); border-radius: 10px; padding: 16px; margin-bottom: 20px;">
+              <h4 style="font-size: 0.95rem; font-weight: 800; color: var(--accent-primary); margin-bottom: 8px;">⚡ كيف تحصل على كود الربط (GitHub Token) في 15 ثانية؟</h4>
+              <ol style="padding-inline-start: 20px; font-size: 0.88rem; color: var(--text-primary); line-height: 1.8;">
+                <li>
+                  اضغط على هذا الرابط الجاهز:
+                  <a href="https://github.com/settings/tokens/new?scopes=repo&description=Mohamed+Emam+Portfolio+Dashboard" target="_blank" rel="noopener noreferrer" style="color: var(--accent-primary); font-weight: 800; text-decoration: underline;">
+                    👉 فتح صفحة استخراج كود GitHub Token جاهزة الصلاحيات
+                  </a>
+                </li>
+                <li>انزل لآخر الصفحة على GitHub واضغط الزر الأخضر <strong>Generate token</strong>.</li>
+                <li>انسخ الكود الذي يبدأ بـ <code>ghp_...</code> والصقه في الخانة بالأسفل ثم اضغط <strong>حفظ وتفعيل الربط</strong>.</li>
+              </ol>
+            </div>
+
+            <form id="githubConfigForm">
+              <div class="three-col-grid">
+                <div class="field">
+                  <label for="ghOwnerInput">اسم حساب GitHub (Owner)</label>
+                  <input type="text" id="ghOwnerInput" required value="mohamedemamelsamman-ux" dir="ltr" />
+                </div>
+                <div class="field">
+                  <label for="ghRepoInput">اسم المستودع (Repository)</label>
+                  <input type="text" id="ghRepoInput" required value="portfolio" dir="ltr" />
+                </div>
+                <div class="field">
+                  <label for="ghBranchInput">الفرع (Branch)</label>
+                  <input type="text" id="ghBranchInput" required value="main" dir="ltr" />
+                </div>
+              </div>
+
+              <div class="field" style="margin-bottom: 18px;">
+                <label for="ghTokenInput">كود الصلاحية الشخصي (GitHub Personal Access Token - <code>ghp_...</code>)</label>
+                <input type="password" id="ghTokenInput" required placeholder="ghp_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx" dir="ltr" />
+              </div>
+
+              <div style="display: flex; flex-wrap: wrap; gap: 12px;">
+                <button type="submit" class="btn btn-primary btn-sm">
+                  <span>☁️ حفظ وتفعيل النشر التلقائي على GitHub</span>
+                </button>
+                <button type="button" class="btn btn-secondary btn-sm" id="testGithubPushBtn">
+                  <span>🚀 نشر جميع البيانات الحالية إلى GitHub الآن</span>
+                </button>
+                <button type="button" class="btn btn-danger btn-sm" id="disconnectGithubBtn">
+                  <span>❌ إلغاء ربط الكود من هذا المتصفح</span>
+                </button>
+              </div>
+            </form>
+          </div>
         </section>
 
         <!-- 9. TAB: SECURITY & HASHED CREDENTIALS -->
