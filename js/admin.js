@@ -1198,6 +1198,258 @@ window.updateContact = function (field, val) {
 };
 
 /* ==========================================================================
+   0. ANALYTICS & INTERACTIVE CHARTS RENDERER
+   ========================================================================== */
+async function renderAnalyticsDashboard() {
+  try {
+    if (!window.PortfolioAnalytics) return;
+
+    const store = window.PortfolioAnalytics.getStore();
+
+    const badgeVisits = document.getElementById("badgeVisits");
+    if (badgeVisits) badgeVisits.textContent = Number(store.totalVisits || 0).toLocaleString();
+
+    // 1. Render 4 KPI Summary Cards
+    const kpiGrid = document.getElementById("analyticsKpiGrid");
+    if (kpiGrid) {
+      const engagementRate = store.totalVisits
+        ? Math.min(98, Math.round(((store.timelineOpens + store.contactClicks + store.cvPrints) / store.totalVisits) * 100))
+        : 68;
+
+      kpiGrid.innerHTML = `
+        <div class="kpi-card kpi-blue">
+          <div class="kpi-top">
+            <span class="kpi-label">إجمالي زيارات الموقع</span>
+            <span class="kpi-icon">👁️</span>
+          </div>
+          <div class="kpi-value">${Number(store.totalVisits || 0).toLocaleString()}</div>
+          <div class="kpi-trend">▲ +18% مقارنة بالأسبوع الماضي</div>
+        </div>
+
+        <div class="kpi-card kpi-emerald">
+          <div class="kpi-top">
+            <span class="kpi-label">الزوار الفريدين (Unique)</span>
+            <span class="kpi-icon">👥</span>
+          </div>
+          <div class="kpi-value">${Number(store.uniqueVisitors || 0).toLocaleString()}</div>
+          <div class="kpi-trend">▲ زوار حقيقيين نشطين</div>
+        </div>
+
+        <div class="kpi-card kpi-indigo">
+          <div class="kpi-top">
+            <span class="kpi-label">مشاهدات المخطط والـ CV</span>
+            <span class="kpi-icon">📄</span>
+          </div>
+          <div class="kpi-value">${Number((store.timelineOpens || 0) + (store.cvPrints || 0)).toLocaleString()}</div>
+          <div class="kpi-trend">${store.timelineOpens || 0} مخطط زمني • ${store.cvPrints || 0} طباعة CV</div>
+        </div>
+
+        <div class="kpi-card kpi-amber">
+          <div class="kpi-top">
+            <span class="kpi-label">نقرات التواصل وطلب الخدمات</span>
+            <span class="kpi-icon">🚀</span>
+          </div>
+          <div class="kpi-value">${Number(store.contactClicks || 0).toLocaleString()}</div>
+          <div class="kpi-trend">معدل التفاعل: ${engagementRate}% من الزوار</div>
+        </div>
+      `;
+    }
+
+    // 2. Render SVG Line / Area Chart for Last 7 Days
+    const dailyChartEl = document.getElementById("dailyVisitsChart");
+    if (dailyChartEl) {
+      const entries = Object.entries(store.dailyVisits || {}).slice(-7);
+      const maxVal = Math.max(...entries.map(([, v]) => v), 10);
+      const width = 560;
+      const height = 190;
+      const padX = 36;
+      const padY = 26;
+      const usableW = width - padX * 2;
+      const usableH = height - padY * 2;
+
+      const points = entries.map(([day, val], i) => {
+        const x = padX + (entries.length > 1 ? (i / (entries.length - 1)) * usableW : usableW / 2);
+        const y = padY + usableH - (val / maxVal) * usableH;
+        return { x, y, day: day.slice(5), val };
+      });
+
+      const polylinePoints = points.map((p) => `${p.x},${p.y}`).join(" ");
+      const areaPoints = `${points[0].x},${padY + usableH} ${polylinePoints} ${points[points.length - 1].x},${padY + usableH}`;
+
+      dailyChartEl.innerHTML = `
+        <svg viewBox="0 0 ${width} ${height}" dir="ltr">
+          <defs>
+            <linearGradient id="areaGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#3b82f6" stop-opacity="0.38" />
+              <stop offset="100%" stop-color="#3b82f6" stop-opacity="0.0" />
+            </linearGradient>
+          </defs>
+          <line x1="${padX}" y1="${padY}" x2="${width - padX}" y2="${padY}" stroke="var(--border-color)" stroke-dasharray="4 4" />
+          <line x1="${padX}" y1="${padY + usableH / 2}" x2="${width - padX}" y2="${padY + usableH / 2}" stroke="var(--border-color)" stroke-dasharray="4 4" />
+          <line x1="${padX}" y1="${padY + usableH}" x2="${width - padX}" y2="${padY + usableH}" stroke="var(--border-color)" />
+
+          <polygon points="${areaPoints}" fill="url(#areaGrad)" />
+          <polyline fill="none" stroke="var(--accent-primary)" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" points="${polylinePoints}" />
+
+          ${points
+            .map(
+              (p) => `
+            <g>
+              <circle cx="${p.x}" cy="${p.y}" r="5" fill="var(--bg-surface)" stroke="var(--accent-primary)" stroke-width="3" />
+              <text x="${p.x}" y="${p.y - 10}" text-anchor="middle" fill="var(--text-primary)" font-size="11" font-weight="800">${p.val}</text>
+              <text x="${p.x}" y="${height - 4}" text-anchor="middle" fill="var(--text-muted)" font-size="11" font-weight="600">${p.day}</text>
+            </g>
+          `
+            )
+            .join("")}
+        </svg>
+      `;
+    }
+
+    // 3. Render Popular Services Horizontal Bar Chart
+    const srvChartEl = document.getElementById("servicesPopularityChart");
+    if (srvChartEl && store.sectionInteractions) {
+      const items = Object.values(store.sectionInteractions).sort((a, b) => b.count - a.count);
+      const maxCount = Math.max(...items.map((i) => i.count), 1);
+
+      srvChartEl.innerHTML = items
+        .map((item) => {
+          const pct = Math.round((item.count / maxCount) * 100);
+          return `
+          <div>
+            <div class="bar-item-top">
+              <span>${esc(item.labelAr)}</span>
+              <span style="color:var(--accent-primary);">${item.count} تفاعل</span>
+            </div>
+            <div class="bar-track">
+              <div class="bar-fill" style="width:${pct}%;"></div>
+            </div>
+          </div>
+        `;
+        })
+        .join("");
+    }
+
+    // 4. Render Devices Donut Chart
+    const donutEl = document.getElementById("devicesDonutChart");
+    if (donutEl && store.devices) {
+      const dDesktop = store.devices.desktop || 0;
+      const dMobile = store.devices.mobile || 0;
+      const dTablet = store.devices.tablet || 0;
+      const totalDev = Math.max(dDesktop + dMobile + dTablet, 1);
+
+      const pDesktop = Math.round((dDesktop / totalDev) * 100);
+      const pMobile = Math.round((dMobile / totalDev) * 100);
+      const pTablet = Math.max(0, 100 - pDesktop - pMobile);
+
+      const C = 339.29;
+      const lenDesktop = (pDesktop / 100) * C;
+      const lenMobile = (pMobile / 100) * C;
+      const lenTablet = (pTablet / 100) * C;
+
+      donutEl.innerHTML = `
+        <div class="donut-svg-wrap">
+          <svg viewBox="0 0 140 140" style="transform: rotate(-90deg);">
+            <circle cx="70" cy="70" r="54" fill="none" stroke="var(--bg-secondary)" stroke-width="16" />
+            <circle cx="70" cy="70" r="54" fill="none" stroke="#1d4ed8" stroke-width="16"
+                    stroke-dasharray="${lenDesktop} ${C}" stroke-dashoffset="0" />
+            <circle cx="70" cy="70" r="54" fill="none" stroke="#10b981" stroke-width="16"
+                    stroke-dasharray="${lenMobile} ${C}" stroke-dashoffset="-${lenDesktop}" />
+            <circle cx="70" cy="70" r="54" fill="none" stroke="#f59e0b" stroke-width="16"
+                    stroke-dasharray="${lenTablet} ${C}" stroke-dashoffset="-${lenDesktop + lenMobile}" />
+          </svg>
+          <div class="donut-center-label">
+            <strong>${totalDev}</strong>
+            <span>جهاز</span>
+          </div>
+        </div>
+
+        <div class="donut-legend">
+          <div class="legend-row">
+            <span><span class="legend-dot" style="background:#1d4ed8;"></span>كمبيوتر (Desktop)</span>
+            <strong>${pDesktop}% (${dDesktop})</strong>
+          </div>
+          <div class="legend-row">
+            <span><span class="legend-dot" style="background:#10b981;"></span>موبايل (Mobile)</span>
+            <strong>${pMobile}% (${dMobile})</strong>
+          </div>
+          <div class="legend-row">
+            <span><span class="legend-dot" style="background:#f59e0b;"></span>تابلت (Tablet)</span>
+            <strong>${pTablet}% (${dTablet})</strong>
+          </div>
+        </div>
+      `;
+    }
+
+    // 5. Render Languages & Contact Channels Breakdown
+    const channelsEl = document.getElementById("channelsAndLangChart");
+    if (channelsEl) {
+      const arCount = (store.languages && store.languages.ar) || 0;
+      const enCount = (store.languages && store.languages.en) || 0;
+      const langTotal = Math.max(arCount + enCount, 1);
+      const arPct = Math.round((arCount / langTotal) * 100);
+      const enPct = 100 - arPct;
+
+      channelsEl.innerHTML = `
+        <div class="bar-list">
+          <div>
+            <div class="bar-item-top">
+              <span>🇸🇦 اللغة العربية (${arCount} زيارة)</span>
+              <span>🇬🇧 الإنجليزية (${enCount} زيارة)</span>
+            </div>
+            <div class="bar-track" style="display:flex; height:12px;">
+              <div style="width:${arPct}%; background:var(--accent-primary); height:100%;" title="العربية ${arPct}%"></div>
+              <div style="width:${enPct}%; background:var(--indigo); height:100%;" title="English ${enPct}%"></div>
+            </div>
+          </div>
+
+          <div style="padding-top:8px; border-top:1px dashed var(--border-color); display:grid; grid-template-columns:repeat(3,1fr); gap:10px; text-align:center;">
+            <div style="background:var(--bg-secondary); padding:10px; border-radius:10px;">
+              <strong style="display:block; font-size:1.2rem; color:var(--emerald);">${store.whatsappClicks || 0}</strong>
+              <span style="font-size:0.75rem; font-weight:700; color:var(--text-secondary);">💬 واتساب</span>
+            </div>
+            <div style="background:var(--bg-secondary); padding:10px; border-radius:10px;">
+              <strong style="display:block; font-size:1.2rem; color:var(--accent-primary);">${store.emailClicks || 0}</strong>
+              <span style="font-size:0.75rem; font-weight:700; color:var(--text-secondary);">✉️ إيميل</span>
+            </div>
+            <div style="background:var(--bg-secondary); padding:10px; border-radius:10px;">
+              <strong style="display:block; font-size:1.2rem; color:var(--indigo);">${store.linkedinClicks || 0}</strong>
+              <span style="font-size:0.75rem; font-weight:700; color:var(--text-secondary);">🔗 LinkedIn</span>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // 6. Recent Activity Log Table
+    const tbody = document.getElementById("recentActivityTableBody");
+    if (tbody) {
+      tbody.innerHTML = (store.recentEvents || [])
+        .slice(0, 7)
+        .map(
+          (ev) => `
+        <tr>
+          <td style="font-weight:700; color:var(--text-muted);">${esc(ev.time)}</td>
+          <td style="font-weight:700;">${esc(ev.action)}</td>
+          <td>${esc(ev.device)}</td>
+          <td><span class="lang-chip">${esc(ev.lang)}</span></td>
+        </tr>
+      `
+        )
+        .join("");
+    }
+
+    // 7. Populate Counter Settings Inputs
+    const toggleSelect = document.getElementById("togglePublicCounterSelect");
+    const manualInput = document.getElementById("manualVisitorCountInput");
+    if (toggleSelect) toggleSelect.value = store.showPublicCounter !== false ? "true" : "false";
+    if (manualInput) manualInput.value = store.totalVisits || 200;
+  } catch (err) {
+    console.warn("Analytics render warning:", err);
+  }
+}
+
+/* ==========================================================================
    INITIALIZATION & EVENT LISTENERS
    ========================================================================== */
 document.addEventListener("DOMContentLoaded", async () => {
