@@ -6,7 +6,7 @@
 
 window.DEFAULT_PORTFOLIO_DATA = {
   meta: {
-    version: "1.1.0",
+    version: "1.4.0",
     lastUpdated: "2026-11-30"
   },
   hero: {
@@ -149,6 +149,48 @@ window.DEFAULT_PORTFOLIO_DATA = {
       },
       tech: ["SQL Server", "T-SQL Optimization", "Entity Framework", "LINQ", "Schema Architecture"],
       cta: { ar: "اطلب تسريع وتطوير قاعدة بياناتك", en: "Request Database Optimization" }
+    },
+    {
+      id: "srv-5",
+      num: "05",
+      color: "blue",
+      pill: { ar: "استضافة، دومين، وتجربة حية", en: "Hosting, Domain & Live Demo" },
+      title: { ar: "تجربة المشروع على سيرفري الخاص + تجهيز الاستضافة والدومين", en: "Live Testing on My Private Server + Full Hosting & Domain Setup" },
+      desc: {
+        ar: "معندكش استضافة أو مش عارف تبدأ منين؟ برفعلك مشروعك على السيرفر الخاص بيا الأول عشان تجربه وتشوفه شغال لايف بنفسك قبل الإطلاق، وبعدها بتكفل بمساعدتك في اختيار وحجز أفضل استضافة ودومين رسمي لشركتك.",
+        en: "Don't have hosting yet? I deploy your project on my private staging server first so you can test and experience it live, then guide and handle your official domain and production server setup."
+      },
+      highlights: [
+        { ar: "نشر نسخة تجريبية كاملة على سيرفري الخاص لتجربة كل تفاصيل المشروع قبل الاستلام", en: "Free live deployment on my private server to test every feature before final launch" },
+        { ar: "مساعدة كاملة في حجز الدومين والاستضافة، إعدادات الـ SSL، والرفع النهائي بدون أي تعقيد تقني عليك", en: "End-to-end assistance with domain registration, server hosting, SSL security & production deployment" }
+      ],
+      impact: {
+        ar: "🎯 النتيجة لشركتك: تجرب نظامك لايف وتطمن 100% قبل ما تدفع مليم في استضافة خارجية.",
+        en: "🎯 Business Result: Test your live system risk-free with zero server headaches on your end."
+      },
+      tech: ["Private Demo Server", "Cloud & Windows Hosting", "Domain & DNS Setup", "SSL Security", "IIS / Deployment"],
+      cta: { ar: "اطلب تجربة مشروعك ومساعدة الاستضافة", en: "Request a Project with Hosting Setup" }
+    },
+    {
+      id: "srv-6",
+      num: "06",
+      color: "emerald",
+      pill: { ar: "ضمان ودعم ما بعد البيع", en: "Post-Launch Warranty & Support" },
+      title: { ar: "خدمات ما بعد البيع: تعديلات مجانية + صيانة مجانية لا تقل عن شهرين", en: "After-Sales Guarantee: Free Revisions + 2+ Months Free Maintenance" },
+      desc: {
+        ar: "شغلي معاك مبينتهيش لحظة تسليم المشروع! بقدم لك خدمة ما بعد البيع تشمل تعديلات مجانية حسب الاتفاق، بالإضافة لفترة صيانة ومتابعة فنية مجانية لا تقل عن شهرين كاملين طوال فترة التشغيل.",
+        en: "My commitment doesn't end at delivery! Enjoy dedicated after-sales care including agreed free revisions plus at least 2 full months of free technical maintenance during live operation."
+      },
+      highlights: [
+        { ar: "تعديلات وتحسينات مجانية حسب الاتفاق لضمان مطابقة النظام لاحتياجاتك 100%", en: "Free revisions as agreed to ensure the platform fits your real-world workflow 100%" },
+        { ar: "صيانة ومتابعة فنية مجانية لا تقل عن شهرين كاملين أثناء التشغيل الفعلي لضمان الاستقرار التام", en: "Minimum 2 months of free active maintenance & technical support during live operation" }
+      ],
+      impact: {
+        ar: "🎯 النتيجة لشركتك: راحة بال وأمان تام لأن معاك شريك تقني في ضهرك حتى بعد استلام وتشغيل المشروع.",
+        en: "🎯 Business Result: Complete peace of mind knowing a senior technical partner backs your launch."
+      },
+      tech: ["+2 Months Free Maintenance", "Free Agreed Revisions", "Live Operation Support", "Bug-Free Warranty", "Long-Term Partnership"],
+      cta: { ar: "ابدأ مشروعك بضمان ما بعد البيع", en: "Start Your Project with Full Warranty" }
     }
   ],
   skills: [
@@ -478,15 +520,23 @@ window.DEFAULT_PORTFOLIO_DATA = {
   }
 };
 
-// Helper to get active portfolio data (checks localStorage override first for instant live preview, otherwise uses file data)
+// Helper to get active portfolio data (Smart Merge: preserves user's custom companies/logos in localStorage while applying code updates)
 window.getPortfolioData = function () {
+  const defaults = JSON.parse(JSON.stringify(window.DEFAULT_PORTFOLIO_DATA));
   try {
     const localOverride = localStorage.getItem("me_portfolio_cms_data");
     if (localOverride) {
-      return JSON.parse(localOverride);
+      const parsed = JSON.parse(localOverride);
+      // Always upgrade services to the newly enhanced v1.4.0 6-card services while keeping user's custom companies, logos, hero, etc.
+      if (!parsed.services || parsed.services.length < 6) {
+        parsed.services = defaults.services;
+        parsed.meta = defaults.meta;
+        localStorage.setItem("me_portfolio_cms_data", JSON.stringify(parsed));
+      }
+      return parsed;
     }
   } catch (e) {
     console.warn("Could not read localStorage override, using file data.", e);
   }
-  return JSON.parse(JSON.stringify(window.DEFAULT_PORTFOLIO_DATA));
+  return defaults;
 };

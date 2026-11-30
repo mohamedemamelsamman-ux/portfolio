@@ -16,12 +16,22 @@ const uiTranslations = {
     "nav.contact": "Contact",
 
     "hero.ctaPrimary": "Start a Conversation",
+    "hero.ctaHelp": "How Can I Help You?",
     "hero.ctaSecondary": "View Companies & Experience",
     "hero.ctaDownload": "Download / Print CV",
 
     "about.tag": "What I Offer",
     "about.title": "How I Help Businesses & Clients Succeed",
-    "about.subtitle": "Complete software solutions built for clarity, speed, and real business impact — combining strong system engineering with attractive, easy-to-use interfaces.",
+    "about.subtitle": "Complete software solutions built for clarity, speed, and real business impact — with live testing on my private server, full hosting setup, and 2+ months of free post-launch maintenance.",
+
+    "guarantee.tag": "VIP Client Peace-of-Mind Guarantee",
+    "guarantee.title": "With You Every Step: From Live Testing on My Server to Long After Launch!",
+    "guarantee.p1.title": "Free Live Testing on My Server",
+    "guarantee.p1.desc": "I deploy your project on my private server first so you can test every feature live before going public.",
+    "guarantee.p2.title": "Full Hosting & Domain Assistance",
+    "guarantee.p2.desc": "Don't have hosting? I guide and handle your domain, server setup, and deployment from A to Z.",
+    "guarantee.p3.title": "2+ Months Free Maintenance & Revisions",
+    "guarantee.p3.desc": "Free revisions as agreed plus at least 2 full months of free technical maintenance during live operation.",
 
     "skills.tag": "Technical Arsenal",
     "skills.title": "Technologies, Patterns & Tools",
@@ -73,12 +83,22 @@ const uiTranslations = {
     "nav.contact": "تواصل معي",
 
     "hero.ctaPrimary": "تواصل معي الآن",
+    "hero.ctaHelp": "كيف أساعدك؟",
     "hero.ctaSecondary": "أبرز الشركات وسنوات الخبرة",
     "hero.ctaDownload": "تحميل / طباعة الـ CV",
 
     "about.tag": "الخبرات والخدمات",
     "about.title": "كيف أساعد الشركات والعملاء على النجاح؟",
-    "about.subtitle": "حلول برمجية متكاملة تجمع بين قوة الأداء وسهولة الاستخدام، مصممة خصيصاً لتسهيل إدارة أعمالك وتقديم تجربة مميزة للمستخدمين.",
+    "about.subtitle": "حلول برمجية متكاملة تجمع بين قوة الأداء وسهولة الاستخدام — مع تجربة حية على سيرفري الخاص، ومساعدة كاملة في الاستضافة والدومين، وضمان صيانة وتعديلات مجانية لا تقل عن شهرين بعد التشغيل.",
+
+    "guarantee.tag": "ضمان راحة البال للعميل (VIP Client Guarantee)",
+    "guarantee.title": "معاك خطوة بخطوة: من التجربة على سيرفري الخاص وحتى ما بعد التشغيل!",
+    "guarantee.p1.title": "سيرفر خاص للتجربة أولاً",
+    "guarantee.p1.desc": "برفع مشروعك على سيرفري الخاص تجربه لايف وتتأكد من كل تفصيلة قبل الإطلاق.",
+    "guarantee.p2.title": "مساعدة كاملة في الاستضافة والدومين",
+    "guarantee.p2.desc": "لو معندكش استضافة، بساعدك في اختيار وحجز أفضل سيرفر ودومين وربطهم بالكامل.",
+    "guarantee.p3.title": "+2 شهرين صيانة وتعديلات مجانية",
+    "guarantee.p3.desc": "تعديلات مجانية حسب الاتفاق + صيانة فنية مجانية لا تقل عن شهرين طوال فترة التشغيل.",
 
     "skills.tag": "الترسانة التقنية",
     "skills.title": "التقنيات والأنماط البرمجية والأدوات",
@@ -232,12 +252,14 @@ document.addEventListener("DOMContentLoaded", () => {
       )
       .join("");
 
-    // Services Grid
+    // Services Grid (6 Icons)
     const serviceIcons = [
       `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="3" width="20" height="14" rx="2"></rect><path d="M8 21h8M12 17v4"></path><path d="M6 8h4M6 12h8"></path></svg>`,
       `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 20h9"></path><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path></svg>`,
       `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"></polyline><polyline points="17 6 23 6 23 12"></polyline></svg>`,
-      `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><ellipse cx="12" cy="5" rx="9" ry="3"></ellipse><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"></path><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"></path></svg>`
+      `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><ellipse cx="12" cy="5" rx="9" ry="3"></ellipse><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"></path><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"></path></svg>`,
+      `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M22 12h-4l-3 9L9 3l-3 9H2"></path></svg>`,
+      `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path><polyline points="9 12 11 14 15 10"></polyline></svg>`
     ];
 
     document.getElementById("servicesGrid").innerHTML = (data.services || [])
