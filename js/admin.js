@@ -354,6 +354,18 @@ window.getPortfolioData = function () {
             parsed.showcaseProjects[creatorIdx] = creatorDefault;
           }
         }
+        if (!parsed.showcaseProjects.some((p) => p.id === "sc-architect")) {
+          const archProj = defaults.showcaseProjects.find((p) => p.id === "sc-architect");
+          if (archProj) parsed.showcaseProjects.push(archProj);
+        }
+        if (!parsed.showcaseProjects.some((p) => p.id === "sc-supermarket")) {
+          const marketProj = defaults.showcaseProjects.find((p) => p.id === "sc-supermarket");
+          if (marketProj) parsed.showcaseProjects.push(marketProj);
+        }
+        if (!parsed.showcaseProjects.some((p) => p.id === "sc-lune-bags")) {
+          const luneProj = defaults.showcaseProjects.find((p) => p.id === "sc-lune-bags");
+          if (luneProj) parsed.showcaseProjects.push(luneProj);
+        }
         localStorage.setItem("me_portfolio_cms_data", JSON.stringify(parsed));
       }
       return parsed;

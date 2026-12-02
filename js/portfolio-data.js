@@ -1188,6 +1188,48 @@ window.DEFAULT_PORTFOLIO_DATA = {
       "tech": ["Creator Hub", "8 Social Links", "Media Kit", "AR/EN"],
       "url": "Projects/creator-hub/index.html",
       "cta": { "ar": "معاينة البورتفوليو لايف", "en": "Open Creator Hub Demo" }
+    },
+    {
+      "id": "sc-architect",
+      "image": "Projects/architect-portfolio/assets/images/exterior-villa.jpg",
+      "badge": { "ar": "بورتفوليو هندسة معمارية", "en": "Minimalist Architect Demo" },
+      "category": { "ar": "العمارة والديكور • Minimalist", "en": "Architecture • Minimalist UI" },
+      "title": { "ar": "م. كريم الشناوي — بورتفوليو معماري", "en": "Arch. Karim El-Shenawy — Portfolio" },
+      "desc": {
+        "ar": "بورتفوليو شخصي لمهندس معماري بطابع Minimalist يعرض النبذة والفلسفة التصميمية، معرض أعمال مفلتر (خارجي، داخلي، لاندسكيب، تجاري) مع نافذة تفاصيل ومواصفات لكل مشروع، ونموذج تواصل وأزرار اتصال سريعة.",
+        "en": "Minimalist architectural portfolio showcasing design philosophy, filterable gallery (Exterior, Interior, Landscape, Commercial) with detailed spec modals, quick consultation buttons, and social channels."
+      },
+      "tech": ["Minimalist Architecture", "Spec Modal", "Dark/Light", "AR/EN"],
+      "url": "Projects/architect-portfolio/index.html",
+      "cta": { "ar": "معاينة البورتفوليو المعماري", "en": "Open Architect Portfolio" }
+    },
+    {
+      "id": "sc-supermarket",
+      "image": "Projects/freshmart-supermarket/assets/images/store-cover.svg",
+      "badge": { "ar": "سوبر ماركت وطلب واتساب", "en": "Supermarket • WhatsApp Cart" },
+      "category": { "ar": "التجارة المحلية • سوبر ماركت", "en": "Local Grocery • Retail Storefront" },
+      "title": { "ar": "سوبر ماركت البركة — طلب أونلاين", "en": "Al-Baraka Fresh Market Storefront" },
+      "desc": {
+        "ar": "موقع سوبر ماركت متجاوب للموبايل يعرض المنتجات والأسعار بالبحث والفلتر، العنوان وأرقام التليفون ومواعيد العمل والخريطة، وسلة طلبات ترسل الطلب مباشرة على واتساب مع ملف مبسط لتعديل الأسعار.",
+        "en": "Mobile-first supermarket website featuring searchable products & prices, store address, hours & map, WhatsApp cart checkout, and an easy standalone js/products.js pricing file."
+      },
+      "tech": ["HTML/CSS/JS", "WhatsApp Order", "Editable Prices", "Mobile First"],
+      "url": "Projects/freshmart-supermarket/index.html",
+      "cta": { "ar": "معاينة السوبر ماركت", "en": "Open Supermarket Demo" }
+    },
+    {
+      "id": "sc-lune-bags",
+      "image": "Projects/lune-bags/assets/images/lune-cover.svg",
+      "badge": { "ar": "بوتيك شنط • فيسبوك & واتساب", "en": "Handbag Boutique • FB & WA" },
+      "category": { "ar": "الأزياء والموضة • Landing Page", "en": "Fashion Editorial • Facebook Shop" },
+      "title": { "ar": "LUNÉ Atelier — براند شنط نسائية", "en": "LUNÉ Atelier — Luxury Handbags" },
+      "desc": {
+        "ar": "لاندنج بيدج بأسلوب مجلات الموضة لصفحة بيع شنط على فيسبوك، تضم تجربة تغيير الألوان مباشرة على الشنطة، معرض موديلات بالأسعار والأبعاد، وطلب مباشر عبر فيسبوك ماسنجر وواتساب.",
+        "en": "High-fashion editorial handbag boutique for Facebook Shops featuring live interactive leather color swatches, Quick-View sizing modals, customer reviews, and direct Facebook Messenger + WhatsApp checkout."
+      },
+      "tech": ["Editorial UI", "Color Swatches", "FB Messenger & WA", "AR/EN"],
+      "url": "Projects/lune-bags/index.html",
+      "cta": { "ar": "معاينة بوتيك الشنط", "en": "Open Handbag Boutique" }
     }
   ]
 };
@@ -1230,6 +1272,18 @@ window.getPortfolioData = function () {
           } else if (!parsed.showcaseProjects[creatorIdx].category || !parsed.showcaseProjects[creatorIdx].desc) {
             parsed.showcaseProjects[creatorIdx] = creatorDefault;
           }
+        }
+        if (!parsed.showcaseProjects.some((p) => p.id === "sc-architect")) {
+          const archProj = defaults.showcaseProjects.find((p) => p.id === "sc-architect");
+          if (archProj) parsed.showcaseProjects.push(archProj);
+        }
+        if (!parsed.showcaseProjects.some((p) => p.id === "sc-supermarket")) {
+          const marketProj = defaults.showcaseProjects.find((p) => p.id === "sc-supermarket");
+          if (marketProj) parsed.showcaseProjects.push(marketProj);
+        }
+        if (!parsed.showcaseProjects.some((p) => p.id === "sc-lune-bags")) {
+          const luneProj = defaults.showcaseProjects.find((p) => p.id === "sc-lune-bags");
+          if (luneProj) parsed.showcaseProjects.push(luneProj);
         }
         localStorage.setItem("me_portfolio_cms_data", JSON.stringify(parsed));
       }

@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LUNÉ Atelier | لُون للشنط النسائية — تسوّقي أونلاين</title>
+  <meta name="description" content="براند لُون للشنط النسائية — تشكيلة شنط كروس، توت باج، كلاتش وسهرة بتصميم عصري وطلب مباشر عبر فيسبوك ماسنجر وواتساب." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <!-- Slim Editorial Top Ticker + Portfolio Back Link -->
+  <div class="editorial-topbar">
+    <a href="../../index.html#live-projects" class="topbar-return">
+      <span>←</span>
+      <span data-i18n="top.back">العودة لمعرض المشاريع</span>
+    </a>
+    <p class="topbar-ticker" data-i18n="top.ticker">
+      ✨ شحن سريع لكل المحافظات • المعاينة عند الاستلام • اطلبي بضغطة على فيسبوك أو واتساب ✨
+    </p>
+    <button type="button" class="topbar-lang" id="langSwitchBtn">EN</button>
+  </div>
+
+  <!-- Centered Crest Editorial Header -->
+  <header class="boutique-header">
+    <div class="container header-tri-grid">
+      <nav class="nav-side" aria-label="Primary">
+        <a href="#spotlight" data-i18n="nav.spotlight">قطعة الموسم</a>
+        <a href="#collection" data-i18n="nav.collection">التشكيلة</a>
+      </nav>
+
+      <a href="#hero" class="crest-logo" aria-label="LUNÉ Bags">
+        <span class="crest-word" dir="ltr">LUNÉ</span>
+        <span class="crest-sub" data-i18n="brand.sub">أتيليه الشنط النسائية</span>
+      </a>
+
+      <div class="nav-side nav-end">
+        <a href="#reviews" data-i18n="nav.facebook">آراء العميلات</a>
+        <button type="button" class="bag-pill-btn" id="openWishlistBtn">
+          <span data-i18n="nav.bagBtn">حقيبة الطلب</span>
+          <em id="bagCountBadge">0</em>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ==================== ASYMMETRIC ARCH HERO ==================== -->
+    <section class="editorial-hero" id="hero">
+      <div class="container hero-stage">
+        <div class="hero-arch-col">
+          <div class="hero-arch-frame">
+            <img src="assets/images/lune-cover.svg" alt="LUNÉ Leather Handbag Collection" />
+            <div class="arch-floating-note">
+              <span dir="ltr">NEW DROP ’26</span>
+              <strong data-i18n="hero.dropTitle">كوليكشن الربيع والصيف</strong>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-statement-col">
+          <span class="atelier-kicker" data-i18n="hero.kicker">من صفحتنا على فيسبوك إلى إطلالتك اليومية</span>
+          <h1 class="editorial-h1" data-i18n="hero.title">
+            شنطة تكمّل حضورك.. ببساطة وفخامة تدوم.
+          </h1>
+          <p class="editorial-lead" data-i18n="hero.desc">
+            تصميمات مختارة بعناية من خامات جلدية ناعمة وإكسسوارات نحاسية لا يتغير لونها — اختاري اللون والموديل وتواصلي معنا مباشرة على واتساب أو ماسنجر فيسبوك.
+          </p>
+
+          <div class="hero-editorial-actions">
+            <a href="#collection" class="pill-btn pill-dark" data-i18n="hero.ctaExplore">تصفحي التشكيلة بالأسعار</a>
+            <a href="#spotlight" class="pill-btn pill-ghost" data-i18n="hero.ctaSpotlight">جرّبي ألوان قطعة الموسم</a>
+          </div>
+
+          <div class="fb-social-strip">
+            <a href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer" class="fb-badge-link">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path>
+              </svg>
+              <span data-i18n="hero.fbFollowers">+45 ألف متابعة على صفحتنا في فيسبوك</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== MARQUEE RIBBON ==================== -->
+    <div class="brand-ribbon" aria-hidden="true">
+      <div class="ribbon-track" id="ribbonTrack"></div>
+    </div>
+
+    <!-- ==================== SIGNATURE PIECE SPOTLIGHT (COLOR SWITCHER) ==================== -->
+    <section class="section spotlight-section" id="spotlight">
+      <div class="container spotlight-spread">
+        <div class="spotlight-visual">
+          <div class="spotlight-canvas" id="spotlightCanvas"></div>
+          <div class="spotlight-label-tag">
+            <span dir="ltr">SIGNATURE #01</span>
+            <strong id="spotlightColorName">كونياك كلاسيك</strong>
+          </div>
+        </div>
+
+        <div class="spotlight-details">
+          <span class="chapter-num" dir="ltr">CHAPTER 01 — BESTSELLER</span>
+          <h2 class="serif-title" data-i18n="spot.title">شنطة «نُور» تـوب هاندل كروس بودي</h2>
+          <p class="spot-price-line">
+            <strong id="spotCurrentPrice">890 ج.م</strong>
+            <span class="old-p">1,120 ج.م</span>
+            <em data-i18n="spot.saveBadge">وفّري 230 ج.م</em>
+          </p>
+          <p class="spot-copy" data-i18n="spot.desc">
+            أكثر موديل مبيعاً على صفحتنا! تأتي بحزام كروس قابل للتعديل والإزالة، بطانة شمواه ناعمة من الداخل، وقفل معدني ذهبي مطفي يضفي لمسة رقي في الشغل والخروجات.
+          </p>
+
+          <div class="swatch-selector-block">
+            <label data-i18n="spot.chooseColor">جرّبي اللون قبل الطلب:</label>
+            <div class="swatch-row" id="spotlightSwatches"></div>
+          </div>
+
+          <ul class="spot-specs" id="spotSpecs"></ul>
+
+          <div class="dual-order-row">
+            <button type="button" class="pill-btn pill-wa" id="spotWaBtn">
+              <span data-i18n="order.viaWa">اطلبيها على واتساب</span>
+            </button>
+            <button type="button" class="pill-btn pill-fb" id="spotFbBtn">
+              <span data-i18n="order.viaFb">اطلبيها على فيسبوك ماسنجر</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== LOOKBOOK COLLECTION CATALOG ==================== -->
+    <section class="section collection-section" id="collection">
+      <div class="container">
+        <div class="collection-header">
+          <div>
+            <span class="chapter-num" dir="ltr">CHAPTER 02 — LOOKBOOK</span>
+            <h2 class="serif-title" data-i18n="col.title">تشكيلة الشنط الجديدة بالصور والأسعار</h2>
+          </div>
+          <div class="style-pills" id="styleFilters"></div>
+        </div>
+
+        <div class="lookbook-grid" id="lookbookGrid"></div>
+      </div>
+    </section>
+
+    <!-- ==================== FACEBOOK SHOWCASE & REVIEWS ==================== -->
+    <section class="section community-section" id="reviews">
+      <div class="container community-split">
+        <div class="fb-page-card">
+          <span class="chapter-num" dir="ltr">SOCIAL BOUTIQUE</span>
+          <h2 class="serif-title" data-i18n="rev.fbTitle">تابعينا وتواصلي معنا على فيسبوك</h2>
+          <p data-i18n="rev.fbDesc">
+            بننزل لايفات أسبوعية لعرض الشنط على الطبيعة، وصور آراء عميلاتنا الحقيقية. ابعتيلنا سكرين شوت الموديل اللي عجبك على ماسنجر وهنرد فوراً!
+          </p>
+          <div class="fb-card-btns">
+            <a href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer" class="pill-btn pill-fb" data-i18n="rev.visitFb">
+              زيارة صفحة فيسبوك ↗
+            </a>
+            <a href="https://m.me/lunebags.demo" target="_blank" rel="noopener noreferrer" class="pill-btn pill-ghost" data-i18n="rev.msgFb">
+              مراسلة ماسنجر مباشرة
+            </a>
+          </div>
+        </div>
+
+        <div class="reviews-stack" id="reviewsStack"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="boutique-footer">
+    <div class="container footer-grid-inner">
+      <div>
+        <strong class="crest-word" dir="ltr">LUNÉ</strong>
+        <p data-i18n="footer.tag">أناقة يومية في كل تفصيلة — تصميم وتجهيز طلبات فيسبوك وواتساب.</p>
+      </div>
+      <div class="footer-links">
+        <a href="https://wa.me/201000008899" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+        <a href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer">Facebook</a>
+        <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer">Instagram</a>
+      </div>
+      <small class="demo-disclaimer" data-i18n="footer.note">
+        ملاحظة للعرض: أرقام الواتساب وروابط الفيسبوك نماذج تجريبية جاهزة للربط بحساب البراند الحقيقي.
+      </small>
+    </div>
+  </footer>
+
+  <!-- Centered Quick-View Bag Modal -->
+  <div class="lookbook-modal-backdrop" id="bagModalBackdrop" hidden>
+    <div class="lookbook-modal" role="dialog" aria-modal="true" aria-labelledby="modalBagTitle">
+      <button type="button" class="modal-x-btn" id="closeBagModalBtn" aria-label="Close">✕</button>
+      <div class="lookbook-modal-content" id="bagModalBody"></div>
+    </div>
+  </div>
+
+  <!-- Slide-over Multi-Item Order Bag Drawer -->
+  <div class="bag-drawer-backdrop" id="drawerBackdrop" hidden>
+    <aside class="bag-drawer" role="dialog" aria-modal="true" aria-label="Order Bag">
+      <div class="drawer-head">
+        <h3 data-i18n="drawer.title">حقيبة اختياراتك</h3>
+        <button type="button" class="modal-x-btn" id="closeDrawerBtn" aria-label="Close">✕</button>
+      </div>
+
+      <div class="drawer-items" id="drawerItemsList"></div>
+
+      <form class="drawer-footer" id="boutiqueCheckoutForm">
+        <div class="drawer-total-line">
+          <span data-i18n="drawer.total">الإجمالي قبل الشحن</span>
+          <strong id="drawerTotalAmount">0 ج.م</strong>
+        </div>
+
+        <input type="text" id="buyerName" required placeholder="الاسم الكريم" />
+        <input type="text" id="buyerCity" required placeholder="المحافظة والعنوان (مثال: مدينة نصر، القاهرة)" />
+        <input type="tel" id="buyerPhone" required dir="ltr" placeholder="010xxxxxxxx" />
+
+        <div class="drawer-btns">
+          <button type="submit" data-channel="wa" class="pill-btn pill-wa" data-i18n="order.viaWa">تأكيد الطلب على واتساب</button>
+          <button type="button" id="drawerFbCheckoutBtn" class="pill-btn pill-fb" data-i18n="order.viaFb">نسخ الطلب وفتح فيسبوك ماسنجر</button>
+        </div>
+      </form>
+    </aside>
+  </div>
+
+  <div class="boutique-toast" id="boutiqueToast" role="status" aria-live="polite"></div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>

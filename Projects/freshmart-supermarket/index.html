@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>سوبر ماركت البركة | Al-Baraka Fresh Market — اطلب أونلاين</title>
+  <meta name="description" content="سوبر ماركت البركة — خضار وفواكه طازجة، ألبان، بقالة، ومخبوزات يومية مع توصيل سريع وطلب مباشر عبر واتساب." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <!-- Portfolio Demo Back Bar -->
+  <div class="portfolio-demo-bar">
+    <a href="../../index.html#live-projects" class="demo-back-link">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+        <line x1="19" y1="12" x2="5" y2="12"></line>
+        <polyline points="12 19 5 12 12 5"></polyline>
+      </svg>
+      <span data-i18n="demo.back">العودة لمعرض مشاريع م. محمد إمام</span>
+    </a>
+    <span class="demo-badge" data-i18n="demo.badge">نموذج سوبر ماركت وطلب واتساب • مشروع #6</span>
+  </div>
+
+  <!-- Store Navbar -->
+  <header class="store-header">
+    <div class="container header-wrap">
+      <a href="#hero" class="store-brand">
+        <span class="store-logo-icon" aria-hidden="true">🛒</span>
+        <div>
+          <strong id="storeNameNav">سوبر ماركت البركة</strong>
+          <small data-i18n="brand.tag">طازة كل يوم • توصيل لباب البيت</small>
+        </div>
+      </a>
+
+      <nav class="store-nav" id="storeNav">
+        <a href="#about" class="nav-link" data-i18n="nav.about">عن المحل</a>
+        <a href="#products" class="nav-link" data-i18n="nav.products">المنتجات والأسعار</a>
+        <a href="#location" class="nav-link" data-i18n="nav.location">العنوان والخريطة</a>
+      </nav>
+
+      <div class="header-tools">
+        <button type="button" class="lang-btn" id="langBtn">EN</button>
+        <button type="button" class="cart-open-btn" id="headerCartBtn" aria-label="Open Cart">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="9" cy="21" r="1"></circle>
+            <circle cx="20" cy="21" r="1"></circle>
+            <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+          </svg>
+          <span data-i18n="cart.btn">السلة</span>
+          <span class="cart-badge" id="headerCartCount">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ==================== HERO ==================== -->
+    <section class="hero-section" id="hero">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <span class="hero-pill" data-i18n="hero.pill">⚡ توصيل سريع خلال 30 دقيقة في نطاق المنطقة</span>
+          <h1 class="hero-title" data-i18n="hero.title">
+            كل احتياجات بيتك اليومية طازة وبأفضل سعر.. اطلبها في ثواني على واتساب!
+          </h1>
+          <p class="hero-desc" data-i18n="hero.desc">
+            في سوبر ماركت البركة بنوفرلك خضار وفواكه طازة يومياً، منتجات ألبان مبردة، بقالة وتموين، ومخبوزات ساخنة مع خدمة توصيل لباب البيت ودفع عند الاستلام.
+          </p>
+
+          <div class="hero-actions">
+            <a href="#products" class="btn btn-primary" data-i18n="hero.ctaShop">تصفح المنتجات والأسعار</a>
+            <a href="#location" class="btn btn-secondary" data-i18n="hero.ctaLocation">العنوان ومواعيد العمل</a>
+          </div>
+
+          <div class="hero-trust-row">
+            <div class="trust-chip"><span>🥬</span><span data-i18n="hero.t1">خضار وفاكهة فرز أول</span></div>
+            <div class="trust-chip"><span>🚚</span><span data-i18n="hero.t2">توصيل سريع للمنزل</span></div>
+            <div class="trust-chip"><span>💬</span><span data-i18n="hero.t3">طلب مباشر عبر واتساب</span></div>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <div class="hero-card">
+            <img src="assets/images/store-cover.svg" alt="Al-Baraka Fresh Supermarket" />
+            <div class="hero-promo-strip">
+              <strong data-i18n="hero.promoTitle">🔥 عروض اليوم على التموين والألبان</strong>
+              <span data-i18n="hero.promoSub">خصومات تصل إلى 20% • اختر منتجاتك وأضفها للسلة</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== ABOUT US (عننا وعن المحل) ==================== -->
+    <section class="section about-section" id="about">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-tag" data-i18n="about.tag">عن السوبر ماركت</span>
+          <h2 class="section-title" data-i18n="about.title">كلمتين عننا وعن سوبر ماركت البركة</h2>
+          <p class="section-sub" data-i18n="about.desc">
+            بدأنا كسوبر ماركت عائلي هدفه الأساسي إن كل أسرة في المنطقة تلاقي حاجتها طازة، نظيفة، وبأسعار واضحة وعادلة من غير مشوار ولا تعب.
+          </p>
+        </div>
+
+        <div class="about-cards-grid">
+          <article class="about-feature-card">
+            <span class="feat-icon">🌿</span>
+            <h3 data-i18n="about.c1Title">بضاعة طازجة يوم بيوم</h3>
+            <p data-i18n="about.c1Desc">بنستلم الخضار والفواكه ومنتجات الألبان والمخبوزات كل صباح بدري من المزارع والمصانع المعتمدة.</p>
+          </article>
+          <article class="about-feature-card">
+            <span class="feat-icon">🏷️</span>
+            <h3 data-i18n="about.c2Title">أسعار واضحة وعروض أسبوعية</h3>
+            <p data-i18n="about.c2Desc">الأسعار على الموقع محدثة أول بأول مع باقات توفير أسبوعية على السلع الأساسية والتموين.</p>
+          </article>
+          <article class="about-feature-card">
+            <span class="feat-icon">🛵</span>
+            <h3 data-i18n="about.c3Title">أسرع دليفري وطلب واتساب</h3>
+            <p data-i18n="about.c3Desc">اختر منتجاتك من الموبايل وضيفها للسلة، وبضغطة واحدة يتبعت الطلب متنسق على واتساب المحل.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PRODUCTS & PRICES (المنتجات بالصور والأسعار) ==================== -->
+    <section class="section products-section" id="products">
+      <div class="container">
+        <div class="section-head products-head">
+          <div>
+            <span class="section-tag" data-i18n="prod.tag">قائمة المنتجات والأسعار</span>
+            <h2 class="section-title" data-i18n="prod.title">تصفح الأقسام وأضف لسلة طلباتك</h2>
+          </div>
+
+          <div class="search-box-wrap">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            <input type="search" id="productSearchInput" placeholder="ابحث عن منتج (مثال: أرز، لبن، زيت، جبنة)..." />
+          </div>
+        </div>
+
+        <div class="category-tabs" id="categoryTabs"></div>
+
+        <div class="products-grid" id="productsGrid"></div>
+        <div class="empty-state" id="emptyProductsMsg" hidden data-i18n="prod.empty">
+          لا توجد منتجات مطابقة لبحثك حالياً.
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== LOCATION, HOURS, PHONE & MAP ==================== -->
+    <section class="section location-section" id="location">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-tag" data-i18n="loc.tag">التواصل والموقع</span>
+          <h2 class="section-title" data-i18n="loc.title">العنوان، التليفون، مواعيد الشغل والخريطة</h2>
+        </div>
+
+        <div class="location-grid">
+          <div class="info-cards-col">
+            <div class="info-box">
+              <h3>📍 <span data-i18n="loc.addrHeading">عنوان المحل</span></h3>
+              <p id="storeAddressDisplay">18 شارع التحرير، الدقي، الجيزة — بجوار محطة مترو الدقي</p>
+              <a
+                href="https://maps.google.com/?q=30.0385,31.2121"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="map-link-btn"
+                data-i18n="loc.openMaps"
+              >
+                فتح الاتجاهات على خرائط جوجل ↗
+              </a>
+            </div>
+
+            <div class="info-box">
+              <h3>📞 <span data-i18n="loc.phoneHeading">أرقام التليفون والواتساب</span></h3>
+              <div class="phone-links">
+                <a href="tel:+201000007788" class="phone-row">
+                  <span data-i18n="loc.mobile">موبايل وواتساب الطلبات:</span>
+                  <strong dir="ltr" id="storePhone1">+20 100 000 7788</strong>
+                </a>
+                <a href="tel:+20233300011" class="phone-row">
+                  <span data-i18n="loc.landline">الخط الأرضي للمحل:</span>
+                  <strong dir="ltr" id="storePhone2">02 3330 0011</strong>
+                </a>
+              </div>
+            </div>
+
+            <div class="info-box">
+              <h3>🕒 <span data-i18n="loc.hoursHeading">مواعيد العمل والتوصيل</span></h3>
+              <ul class="hours-list">
+                <li>
+                  <span data-i18n="loc.days1">السبت – الخميس</span>
+                  <strong dir="ltr" id="storeHoursWeek">8:00 AM – 1:00 AM</strong>
+                </li>
+                <li>
+                  <span data-i18n="loc.days2">الجمعة</span>
+                  <strong dir="ltr" id="storeHoursFri">9:00 AM – 2:00 AM</strong>
+                </li>
+                <li>
+                  <span data-i18n="loc.delivery">خدمة الدليفري</span>
+                  <strong data-i18n="loc.deliveryTime">متاحة يومياً حتى منتصف الليل</strong>
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="map-frame-card">
+            <div class="map-visual-header">
+              <strong data-i18n="loc.mapTitle">خريطة موقع سوبر ماركت البركة</strong>
+              <span dir="ltr">30.0385° N, 31.2121° E</span>
+            </div>
+            <div class="map-embed-wrap">
+              <iframe
+                title="Store Location Map"
+                loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade"
+                src="https://www.openstreetmap.org/export/embed.html?bbox=31.206%2C30.034%2C31.218%2C30.043&amp;layer=mapnik&amp;marker=30.0385%2C31.2121"
+              ></iframe>
+            </div>
+            <p class="map-caption" data-i18n="loc.mapNote">
+              لو الإنترنت ضعيف تقدر تضغط على زر "فتح الاتجاهات على خرائط جوجل" أو تكلمنا نوصفلك العنوان فوراً.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="store-footer">
+    <div class="container footer-flex">
+      <p data-i18n="footer.copy">© 2026 سوبر ماركت البركة — جميع الحقوق محفوظة.</p>
+      <span class="demo-note" data-i18n="footer.note">ملاحظة للعرض: رقم الواتساب تجريبي ويمكن تغييره في ثواني من ملف js/products.js</span>
+    </div>
+  </footer>
+
+  <!-- Sticky Bottom Cart Bar for Mobile -->
+  <div class="mobile-sticky-cart" id="mobileStickyCart" hidden>
+    <div class="sticky-cart-summary">
+      <span id="stickyCartText">0 منتجات</span>
+      <strong id="stickyCartTotal">0 ج.م</strong>
+    </div>
+    <button type="button" class="btn btn-primary sticky-cart-btn" id="stickyOpenCartBtn" data-i18n="cart.stickyBtn">
+      مراجعة الطلب وواتساب
+    </button>
+  </div>
+
+  <!-- Slide-out Cart Drawer -->
+  <div class="cart-backdrop" id="cartBackdrop" hidden>
+    <aside class="cart-drawer" role="dialog" aria-modal="true" aria-label="Shopping Cart">
+      <div class="cart-drawer-head">
+        <h3 data-i18n="cart.title">سلة طلباتك</h3>
+        <button type="button" class="close-cart-btn" id="closeCartBtn" aria-label="Close">✕</button>
+      </div>
+
+      <div class="cart-items-list" id="cartItemsList"></div>
+
+      <form class="cart-checkout-form" id="whatsappOrderForm">
+        <div class="totals-box">
+          <div class="tot-row"><span data-i18n="cart.subtotal">إجمالي المنتجات</span><strong id="cartSubtotal">0 ج.م</strong></div>
+          <div class="tot-row"><span data-i18n="cart.deliveryFee">خدمة التوصيل</span><strong id="cartDelivery">15 ج.م</strong></div>
+          <div class="tot-row tot-grand"><span data-i18n="cart.grandTotal">الإجمالي النهائي</span><strong id="cartGrandTotal">0 ج.م</strong></div>
+        </div>
+
+        <div class="checkout-fields">
+          <input type="text" id="custName" required placeholder="الاسم (مثال: أ. محمود)" />
+          <input type="text" id="custAddress" required placeholder="العنوان بالتفصيل (الشارع، رقم العمارة، الدور، الشقة)" />
+          <input type="text" id="custNotes" placeholder="ملاحظات (اختياري: التوصيل بعد الساعة 5 / فكة 200)" />
+        </div>
+
+        <button type="submit" class="btn btn-whatsapp" id="sendWaOrderBtn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+          </svg>
+          <span data-i18n="cart.sendWa">إرسال الطلب على واتساب المحل</span>
+        </button>
+      </form>
+    </aside>
+  </div>
+
+  <!-- Toast -->
+  <div class="store-toast" id="storeToast" role="status" aria-live="polite"></div>
+
+  <!-- Editable Store & Prices Config File FIRST -->
+  <script src="js/products.js"></script>
+  <!-- Store Engine -->
+  <script src="js/app.js"></script>
+</body>
+</html>

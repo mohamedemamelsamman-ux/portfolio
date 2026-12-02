@@ -1,0 +1,44 @@
+<svg viewBox="0 0 800 520" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Al-Baraka Fresh Supermarket Cover">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0f5132"/>
+      <stop offset="100%" stop-color="#198754"/>
+    </linearGradient>
+    <linearGradient id="crateGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f59e0b"/>
+      <stop offset="100%" stop-color="#d97706"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="520" fill="url(#bgGrad)"/>
+  <circle cx="670" cy="110" r="170" fill="rgba(255,255,255,0.06)"/>
+  <circle cx="130" cy="440" r="140" fill="rgba(255,255,255,0.05)"/>
+  <!-- Awning -->
+  <path d="M90 120 H710 L690 175 H110 Z" fill="#ea580c"/>
+  <g fill="#fff7ed">
+    <rect x="135" y="120" width="55" height="55"/><rect x="245" y="120" width="55" height="55"/>
+    <rect x="355" y="120" width="55" height="55"/><rect x="465" y="120" width="55" height="55"/>
+    <rect x="575" y="120" width="55" height="55"/>
+  </g>
+  <!-- Storefront Card -->
+  <rect x="120" y="175" width="560" height="260" rx="14" fill="#ffffff"/>
+  <rect x="150" y="210" width="150" height="190" rx="10" fill="#ecfdf5" stroke="#bbf7d0" stroke-width="2"/>
+  <rect x="325" y="210" width="150" height="190" rx="10" fill="#fff7ed" stroke="#fed7aa" stroke-width="2"/>
+  <rect x="500" y="210" width="150" height="190" rx="10" fill="#fefce8" stroke="#fef08a" stroke-width="2"/>
+  <!-- Produce Apple & Leaf -->
+  <circle cx="225" cy="295" r="36" fill="#dc2626"/>
+  <path d="M225 259 C232 242, 250 242, 245 257" fill="#16a34a"/>
+  <rect x="180" y="352" width="90" height="12" rx="6" fill="#15803d"/>
+  <!-- Milk Bottle & Juice -->
+  <rect x="372" y="255" width="46" height="82" rx="8" fill="#ffffff" stroke="#0284c7" stroke-width="3"/>
+  <rect x="382" y="242" width="26" height="15" rx="3" fill="#0284c7"/>
+  <rect x="355" y="352" width="90" height="12" rx="6" fill="#ea580c"/>
+  <!-- Bakery Baguette / Basket -->
+  <ellipse cx="575" cy="300" rx="45" ry="28" fill="url(#crateGrad)"/>
+  <line x1="555" y1="286" x2="568" y2="306" stroke="#92400e" stroke-width="3" stroke-linecap="round"/>
+  <line x1="575" y1="283" x2="588" y2="304" stroke="#92400e" stroke-width="3" stroke-linecap="round"/>
+  <rect x="530" y="352" width="90" height="12" rx="6" fill="#ca8a04"/>
+  <!-- Floating WhatsApp Badge -->
+  <rect x="515" y="55" width="195" height="44" rx="22" fill="#22c55e"/>
+  <text x="612" y="83" text-anchor="middle" font-family="sans-serif" font-size="16" font-weight="bold" fill="#ffffff">WhatsApp Order</text>
+  <text x="120" y="86" font-family="sans-serif" font-size="26" font-weight="800" fill="#ffffff">AL-BARAKA FRESH MARKET</text>
+</svg>
