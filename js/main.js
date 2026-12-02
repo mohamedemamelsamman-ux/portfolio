@@ -9,6 +9,7 @@ const uiTranslations = {
     "brand.name": "Mohamed Emam",
     "brand.role": "Software Developer Specialist",
     "nav.about": "What I Do",
+    "nav.liveProjects": "Live Projects",
     "nav.skills": "Skills",
     "nav.experience": "Companies",
     "nav.projects": "Solutions",
@@ -33,6 +34,10 @@ const uiTranslations = {
     "guarantee.p2.desc": "Don't have hosting? I guide and handle your domain, server setup, and deployment from A to Z.",
     "guarantee.p3.title": "2+ Months Free Maintenance & Revisions",
     "guarantee.p3.desc": "Free revisions as agreed plus at least 2 full months of free technical maintenance during live operation.",
+
+    "showcase.tag": "Live Demos & Interactive Designs",
+    "showcase.title": "Featured Live Projects & Links",
+    "showcase.subtitle": "Explore real, interactive web applications and UI systems — click any project to open and experience it live.",
 
     "skills.tag": "Technical Arsenal",
     "skills.title": "Technologies, Patterns & Tools",
@@ -78,6 +83,7 @@ const uiTranslations = {
     "brand.name": "محمد إمام السمان",
     "brand.role": "أخصائي تطوير برمجيات",
     "nav.about": "ماذا أقدم",
+    "nav.liveProjects": "معرض المشاريع",
     "nav.skills": "المهارات",
     "nav.experience": "الشركات",
     "nav.projects": "الحلول البرمجية",
@@ -102,6 +108,10 @@ const uiTranslations = {
     "guarantee.p2.desc": "لو معندكش استضافة، بساعدك في اختيار وحجز أفضل سيرفر ودومين وربطهم بالكامل.",
     "guarantee.p3.title": "+2 شهرين صيانة وتعديلات مجانية",
     "guarantee.p3.desc": "تعديلات مجانية حسب الاتفاق + صيانة فنية مجانية لا تقل عن شهرين طوال فترة التشغيل.",
+
+    "showcase.tag": "نماذج حية وتصميمات تفاعلية",
+    "showcase.title": "معرض المشاريع والروابط المباشرة",
+    "showcase.subtitle": "تصفح مشاريع وتصميمات فعلية شغالة لايف — اضغط على أي مشروع لمعاينته وتجربته بنفسك.",
 
     "skills.tag": "الترسانة التقنية",
     "skills.title": "التقنيات والأنماط البرمجية والأدوات",
@@ -351,6 +361,11 @@ document.addEventListener("DOMContentLoaded", () => {
         }
       });
     });
+
+    // Live Projects Carousel (above Skills)
+    if (typeof window.renderProjectsCarousel === "function") {
+      window.renderProjectsCarousel(data.showcaseProjects || [], lang);
+    }
 
     // Skills Grid
     document.getElementById("skillsGrid").innerHTML = (data.skills || [])
@@ -783,4 +798,179 @@ document.addEventListener("DOMContentLoaded", () => {
       window.open(`https://wa.me/${c.whatsappNumber}?text=${encodeURIComponent(text)}`, "_blank", "noopener,noreferrer");
     });
   }
+
+  // 9. Live Projects Carousel Controller
+  let carouselIndex = 0;
+  let carouselTimer = null;
+
+  function getVisibleCarouselCount() {
+    if (window.innerWidth <= 640) return 1;
+    if (window.innerWidth <= 1024) return 2;
+    return 3;
+  }
+
+  function updateCarouselTransform() {
+    const track = document.getElementById("projectsCarouselTrack");
+    const dotsWrap = document.getElementById("projectsCarouselDots");
+    if (!track) return;
+
+    const totalSlides = track.children.length;
+    const visible = getVisibleCarouselCount();
+    const maxIdx = Math.max(0, totalSlides - visible);
+    if (carouselIndex > maxIdx) carouselIndex = 0;
+    if (carouselIndex < 0) carouselIndex = maxIdx;
+
+    const stepPct = 100 / visible;
+    track.style.transform = `translateX(-${carouselIndex * stepPct}%)`;
+
+    if (dotsWrap) {
+      Array.from(dotsWrap.children).forEach((dot, idx) => {
+        dot.classList.toggle("active", idx === carouselIndex);
+      });
+    }
+  }
+
+  window.renderProjectsCarousel = function (items, lang) {
+    const track = document.getElementById("projectsCarouselTrack");
+    const dotsWrap = document.getElementById("projectsCarouselDots");
+    if (!track) return;
+
+    track.innerHTML = items
+      .map((item) => {
+        const isInternalAnchor = (item.url || "").startsWith("#");
+        const targetAttr = isInternalAnchor ? "" : 'target="_blank" rel="noopener noreferrer"';
+        const ctaText = (item.cta && item.cta[lang]) || (lang === "ar" ? "معاينة المشروع" : "Open Project");
+
+        return `
+        <div class="carousel-slide">
+          <article class="showcase-card">
+            <div class="showcase-thumb">
+              <img src="${escapeHtml(item.image)}" alt="${escapeHtml(item.title[lang])}" loading="lazy" />
+              ${
+                item.badge && item.badge[lang]
+                  ? `<span class="showcase-live-badge">${escapeHtml(item.badge[lang])}</span>`
+                  : ""
+              }
+            </div>
+            <div class="showcase-body">
+              <span class="showcase-cat">${escapeHtml(item.category[lang])}</span>
+              <h3 class="showcase-title">${escapeHtml(item.title[lang])}</h3>
+              <p class="showcase-desc">${escapeHtml(item.desc[lang])}</p>
+              <div class="showcase-tech">
+                ${(item.tech || []).map((t) => `<span dir="ltr">${escapeHtml(t)}</span>`).join("")}
+              </div>
+              <a href="${escapeHtml(item.url)}" ${targetAttr} class="showcase-link-btn">
+                <span>${escapeHtml(ctaText)}</span>
+                <svg class="icon icon-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                  <line x1="5" y1="12" x2="19" y2="12"></line>
+                  <polyline points="12 5 19 12 12 19"></polyline>
+                </svg>
+              </a>
+            </div>
+          </article>
+        </div>
+      `;
+      })
+      .join("");
+
+    const visible = getVisibleCarouselCount();
+    const needsSliding = items.length > visible;
+    track.classList.toggle("centered", !needsSliding);
+
+    const controlsEl = document.querySelector(".carousel-controls");
+    if (controlsEl) {
+      controlsEl.style.display = needsSliding ? "flex" : "none";
+    }
+
+    if (dotsWrap) {
+      if (!needsSliding) {
+        dotsWrap.innerHTML = "";
+        dotsWrap.style.display = "none";
+      } else {
+        dotsWrap.style.display = "flex";
+        const pages = Math.max(1, items.length - visible + 1);
+        dotsWrap.innerHTML = Array.from({ length: pages })
+          .map(
+            (_, idx) =>
+              `<button type="button" class="carousel-dot ${idx === 0 ? "active" : ""}" data-slide="${idx}" aria-label="Slide ${
+                idx + 1
+              }"></button>`
+          )
+          .join("");
+
+        dotsWrap.querySelectorAll(".carousel-dot").forEach((dot) => {
+          dot.addEventListener("click", () => {
+            carouselIndex = parseInt(dot.getAttribute("data-slide"), 10) || 0;
+            updateCarouselTransform();
+            startCarouselAutoplay();
+          });
+        });
+      }
+    }
+
+    carouselIndex = 0;
+    updateCarouselTransform();
+  };
+
+  function startCarouselAutoplay() {
+    stopCarouselAutoplay();
+    carouselTimer = setInterval(() => {
+      const track = document.getElementById("projectsCarouselTrack");
+      if (!track) return;
+      const visible = getVisibleCarouselCount();
+      const maxIdx = Math.max(0, track.children.length - visible);
+      carouselIndex = carouselIndex >= maxIdx ? 0 : carouselIndex + 1;
+      updateCarouselTransform();
+    }, 4500);
+  }
+
+  function stopCarouselAutoplay() {
+    if (carouselTimer) {
+      clearInterval(carouselTimer);
+      carouselTimer = null;
+    }
+  }
+
+  const prevCarouselBtn = document.getElementById("carouselPrevBtn");
+  const nextCarouselBtn = document.getElementById("carouselNextBtn");
+  const carouselViewport = document.getElementById("projectsCarouselViewport");
+
+  if (prevCarouselBtn) {
+    prevCarouselBtn.addEventListener("click", () => {
+      const track = document.getElementById("projectsCarouselTrack");
+      if (!track) return;
+      const visible = getVisibleCarouselCount();
+      const maxIdx = Math.max(0, track.children.length - visible);
+      carouselIndex = carouselIndex <= 0 ? maxIdx : carouselIndex - 1;
+      updateCarouselTransform();
+      startCarouselAutoplay();
+    });
+  }
+
+  if (nextCarouselBtn) {
+    nextCarouselBtn.addEventListener("click", () => {
+      const track = document.getElementById("projectsCarouselTrack");
+      if (!track) return;
+      const visible = getVisibleCarouselCount();
+      const maxIdx = Math.max(0, track.children.length - visible);
+      carouselIndex = carouselIndex >= maxIdx ? 0 : carouselIndex + 1;
+      updateCarouselTransform();
+      startCarouselAutoplay();
+    });
+  }
+
+  if (carouselViewport) {
+    carouselViewport.addEventListener("mouseenter", stopCarouselAutoplay);
+    carouselViewport.addEventListener("mouseleave", startCarouselAutoplay);
+  }
+
+  window.addEventListener("resize", () => {
+    const data = window.getPortfolioData();
+    if (window.renderProjectsCarousel) {
+      window.renderProjectsCarousel(data.showcaseProjects || [], currentLang);
+    }
+  });
+
+  window.renderProjectsCarousel(window.getPortfolioData().showcaseProjects || [], currentLang);
+  startCarouselAutoplay();
 });

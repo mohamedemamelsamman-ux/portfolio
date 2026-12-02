@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>REDTRIX | متجر المكملات الغذائية واللياقة البدنية</title>
+  <meta name="description" content="REDTRIX — متجر مكملات الجيم الأصلية: واي بروتين، كرياتين، طاقة، وباقات تضخيم وتنشيف مع طلب مباشر عبر الواتساب." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=Chakra+Petch:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <!-- Portfolio Demo Ribbon -->
+  <div class="demo-bar">
+    <div class="container demo-bar-inner">
+      <div class="demo-bar-text">
+        <span class="demo-badge" data-i18n="demo.badge">نموذج متجر إلكتروني</span>
+        <span data-i18n="demo.desc">تصميم متجر مكملات رياضية بالطلب المباشر عبر الواتساب — بواسطة م. محمد إمام السمان</span>
+      </div>
+      <a href="../../index.html#live-projects" class="demo-back-link" data-i18n="demo.back">← العودة للبورتفوليو</a>
+    </div>
+  </div>
+
+  <!-- Navbar -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="#hero" class="brand">
+        <div class="brand-bolt">R</div>
+        <div class="brand-text">
+          <strong>RED<span>TRIX</span></strong>
+          <small data-i18n="brand.sub">PRO SPORTS NUTRITION</small>
+        </div>
+      </a>
+
+      <nav class="nav-links" id="navLinks">
+        <a href="#products" class="nav-link" data-i18n="nav.products">المكملات</a>
+        <a href="#stacks" class="nav-link" data-i18n="nav.stacks">باقات التضخيم والتنشيف</a>
+        <a href="#benefits" class="nav-link" data-i18n="nav.why">لماذا Redtrix؟</a>
+        <a href="#whatsapp-checkout" class="nav-link" data-i18n="nav.checkout">إتمام الطلب</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button type="button" class="btn-ghost" id="langBtn" title="Switch Language">
+          <span id="langText">EN</span>
+        </button>
+        <button type="button" class="cart-btn" id="openCartBtn" aria-label="Open Cart">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/>
+            <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/>
+          </svg>
+          <span class="cart-badge" id="cartBadge">0</span>
+        </button>
+        <a href="#products" class="btn btn-primary btn-sm hide-mobile" data-i18n="nav.cta">تسوق الآن</a>
+        <button type="button" class="mobile-toggle" id="mobileToggle" aria-label="Menu">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section + Product Slider -->
+    <section class="hero" id="hero">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <div class="hero-tag">
+            <span class="tag-pulse"></span>
+            <span data-i18n="hero.tag">مكملات أصلية 100% • الدفع عند الاستلام • طلب فوري واتساب</span>
+          </div>
+          <h1 class="hero-title">
+            <span data-i18n="hero.title1">فجّر طاقتك في التمرين مع</span>
+            <span class="red-accent">REDTRIX</span>
+          </h1>
+          <p class="hero-desc" data-i18n="hero.desc">
+            أقوى المكملات الرياضية المستوردة والأصلية للتضخيم العضلي، القوة، والاستشفاء السريع — اختر منتجاتك وأرسل طلبك مباشرة عبر الواتساب في ثوانٍ بدون تسجيل حساب.
+          </p>
+
+          <div class="hero-actions">
+            <a href="#products" class="btn btn-primary">
+              <span data-i18n="hero.ctaShop">تصفح المكملات</span>
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/>
+              </svg>
+            </a>
+            <a href="#stacks" class="btn btn-outline" data-i18n="hero.ctaStacks">عروض الباقات (-25%)</a>
+          </div>
+
+          <div class="hero-metrics">
+            <div class="metric-item">
+              <strong>100%</strong>
+              <span data-i18n="hero.m1">منتجات أصلية مضمونة</span>
+            </div>
+            <div class="metric-item">
+              <strong>24H</strong>
+              <span data-i18n="hero.m2">شحن سريع للمحافظات</span>
+            </div>
+            <div class="metric-item">
+              <strong>RED10</strong>
+              <span data-i18n="hero.m3">كود خصم 10% للتجربة</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Hero Interactive Slider -->
+        <div class="hero-visual">
+          <div class="hero-slider" id="heroSlider">
+            <div class="slider-track" id="sliderTrack">
+              <div class="slide active">
+                <img src="assets/images/hero-banner.jpg" alt="Redtrix Complete Gym Supplements Stack" />
+                <div class="slide-overlay">
+                  <span class="slide-chip" data-i18n="sl1.chip">الباقة الاحترافية</span>
+                  <h3 data-i18n="sl1.title">تشكيلة Redtrix المتكاملة للأبطال</h3>
+                  <p data-i18n="sl1.desc">واي بروتين + كرياتين + بري ورك أوت لأقصى أداء في الجيم</p>
+                </div>
+              </div>
+              <div class="slide">
+                <img src="assets/images/whey-protein.jpg" alt="Redtrix Gold Whey Isolate" />
+                <div class="slide-overlay">
+                  <span class="slide-chip" data-i18n="sl2.chip">الأكثر مبيعاً</span>
+                  <h3 data-i18n="sl2.title">ISO-PRO WHEY ISOLATE</h3>
+                  <p data-i18n="sl2.desc">27 جم بروتين صافي في السكوب • زيرو سكر • سريع الامتصاص</p>
+                </div>
+              </div>
+              <div class="slide">
+                <img src="assets/images/creatine-preworkout.jpg" alt="Creatine & Pre-Workout" />
+                <div class="slide-overlay">
+                  <span class="slide-chip" data-i18n="sl3.chip">طاقة وانفجار عضلي</span>
+                  <h3 data-i18n="sl3.title">NITRO-X PRE + CREATINE</h3>
+                  <p data-i18n="sl3.desc">تركيز عالٍ وبامب قوي بدون هبوط بعد التمرين</p>
+                </div>
+              </div>
+            </div>
+            <button type="button" class="slider-btn prev" id="sliderPrev" aria-label="Prev">‹</button>
+            <button type="button" class="slider-btn next" id="sliderNext" aria-label="Next">›</button>
+            <div class="slider-dots" id="sliderDots">
+              <button type="button" class="dot active" data-idx="0"></button>
+              <button type="button" class="dot" data-idx="1"></button>
+              <button type="button" class="dot" data-idx="2"></button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Products Catalog -->
+    <section class="section" id="products">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-tag" data-i18n="prod.tag">تشكيلة المكملات</span>
+          <h2 class="section-title" data-i18n="prod.title">اختر مكملاتك واطلبها مباشرة على واتساب</h2>
+          <p class="section-sub" data-i18n="prod.sub">ابحث عن المنتج، حدد النكهة المفضلة، وأضفه لسلة الطلبات في ضغطة واحدة</p>
+        </div>
+
+        <div class="catalog-bar">
+          <div class="search-wrap">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+            </svg>
+            <input type="text" id="productSearch" placeholder="ابحث عن مكمل (واي بروتين، كرياتين، طاقة، أوميجا...)..." />
+          </div>
+          <div class="cat-filters" id="catFilters">
+            <button type="button" class="cat-btn active" data-cat="all" data-i18n="cat.all">الكل</button>
+            <button type="button" class="cat-btn" data-cat="protein" data-i18n="cat.protein">بروتين</button>
+            <button type="button" class="cat-btn" data-cat="creatine" data-i18n="cat.creatine">كرياتين</button>
+            <button type="button" class="cat-btn" data-cat="preworkout" data-i18n="cat.pre">طاقة Pre-Workout</button>
+            <button type="button" class="cat-btn" data-cat="recovery" data-i18n="cat.rec">أحماض وفيتامينات</button>
+          </div>
+        </div>
+
+        <div class="products-grid" id="productsGrid"></div>
+      </div>
+    </section>
+
+    <!-- Goal Stacks / Bundles -->
+    <section class="section section-dark" id="stacks">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-tag" data-i18n="stk.tag">عروض الأبطال</span>
+          <h2 class="section-title" data-i18n="stk.title">باقات التضخيم والتنشيف الجاهزة</h2>
+          <p class="section-sub" data-i18n="stk.sub">وفر حتى 25% عند طلب الباقة كاملة، مع شيكر Redtrix هدية مجاناً</p>
+        </div>
+        <div class="stacks-grid" id="stacksGrid"></div>
+      </div>
+    </section>
+
+    <!-- Why Redtrix -->
+    <section class="section" id="benefits">
+      <div class="container">
+        <div class="benefits-grid">
+          <article class="benefit-card">
+            <div class="benefit-icon">🛡️</div>
+            <h3 data-i18n="ben.b1t">ضمان الأصالة 100%</h3>
+            <p data-i18n="ben.b1d">جميع المكملات أصلية ومغلقة بباركود التحقق من الشركة المصنعة.</p>
+          </article>
+          <article class="benefit-card">
+            <div class="benefit-icon">⚡</div>
+            <h3 data-i18n="ben.b2t">طلب سريع عبر الواتساب</h3>
+            <p data-i18n="ben.b2d">بدون خطوات تسجيل معقدة — فاتورتك بتتبعت جاهزة للواتساب بضغطة زر.</p>
+          </article>
+          <article class="benefit-card">
+            <div class="benefit-icon">🚚</div>
+            <h3 data-i18n="ben.b3t">شحن سريع ودفع عند الاستلام</h3>
+            <p data-i18n="ben.b3d">توصيل خلال 24 ساعة داخل القاهرة والجيزة و48 ساعة لجميع المحافظات.</p>
+          </article>
+          <article class="benefit-card">
+            <div class="benefit-icon">💪</div>
+            <h3 data-i18n="ben.b4t">استشارة مجانية للجرعات</h3>
+            <p data-i18n="ben.b4d">بنساعدك تختار المكمل والجرعة المناسبة لهدفك (تضخيم أو تنشيف).</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Direct WhatsApp Checkout Section -->
+    <section class="section section-dark" id="whatsapp-checkout">
+      <div class="container">
+        <div class="checkout-grid">
+          <div class="checkout-summary-card">
+            <div class="cs-head">
+              <h3 data-i18n="chk.cartTitle">🛒 ملخص سلة المشتريات</h3>
+              <button type="button" class="btn-clear" id="clearCartBtn" data-i18n="chk.clear">إفراغ السلة</button>
+            </div>
+            <div id="checkoutItemsList" class="cs-items"></div>
+
+            <div class="promo-row">
+              <input type="text" id="promoInput" placeholder="كود الخصم (جرب: RED10)" dir="ltr" />
+              <button type="button" class="btn btn-outline btn-sm" id="applyPromoBtn" data-i18n="chk.applyPromo">تطبيق</button>
+            </div>
+            <div id="promoMsg" class="promo-msg"></div>
+
+            <div class="cs-totals">
+              <div><span data-i18n="chk.subtotal">المجموع الفرعي</span><strong id="subTotalVal">0 ج.م</strong></div>
+              <div><span data-i18n="chk.discount">الخصم</span><strong id="discountVal" style="color:var(--success);">0 ج.م</strong></div>
+              <div><span data-i18n="chk.shipping">الشحن</span><strong id="shippingVal">60 ج.م</strong></div>
+              <div class="cs-grand"><span data-i18n="chk.grand">الإجمالي النهائي</span><strong id="grandTotalVal">0 ج.م</strong></div>
+            </div>
+          </div>
+
+          <form class="checkout-form-card" id="whatsappOrderForm">
+            <div class="demo-phone-notice" data-i18n="chk.demoNotice">
+              ⚠️ ملاحظة: رقم الواتساب المستخدم بالنظام عشوائي تجريبي (+201000001234) للعرض فقط.
+            </div>
+            <h3 data-i18n="chk.formTitle">📲 إتمام الطلب وإرساله للواتساب</h3>
+            <div class="form-row">
+              <div class="input-group">
+                <label for="custName" data-i18n="chk.name">الاسم بالكامل</label>
+                <input type="text" id="custName" required placeholder="مثال: كريم عادل" />
+              </div>
+              <div class="input-group">
+                <label for="custPhone" data-i18n="chk.phone">رقم موبايلك للتواصل</label>
+                <input type="tel" id="custPhone" required placeholder="01xxxxxxxxx" dir="ltr" />
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="input-group">
+                <label for="custCity" data-i18n="chk.city">المحافظة / المنطقة</label>
+                <select id="custCity">
+                  <option value="القاهرة">القاهرة</option>
+                  <option value="الجيزة">الجيزة</option>
+                  <option value="الإسكندرية">الإسكندرية</option>
+                  <option value="محافظات أخرى">محافظات أخرى</option>
+                </select>
+              </div>
+              <div class="input-group">
+                <label for="custAddress" data-i18n="chk.address">العنوان بالتفصيل</label>
+                <input type="text" id="custAddress" required placeholder="الشارع، رقم العمارة، علامة مميزة..." />
+              </div>
+            </div>
+            <div class="input-group" style="margin-bottom: 18px;">
+              <label for="custNotes" data-i18n="chk.notes">ملاحظات إضافية (اختياري)</label>
+              <input type="text" id="custNotes" placeholder="ميعاد استلام مفضل أو استفسار عن الجرعات..." />
+            </div>
+
+            <button type="submit" class="btn btn-whatsapp btn-full">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+              </svg>
+              <span data-i18n="chk.submit">إرسال الطلب الآن عبر واتساب</span>
+            </button>
+
+            <!-- Live Generated Message Preview -->
+            <div class="wa-preview-box" id="waPreviewBox" hidden>
+              <div class="wa-preview-head">
+                <strong data-i18n="chk.previewHead">✅ تم تجهيز رسالة طلبك للواتساب:</strong>
+                <a href="#" id="waDirectLink" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm" data-i18n="chk.openWa">فتح في واتساب</a>
+              </div>
+              <pre id="waMessagePreview"></pre>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Slide-out Cart Drawer -->
+  <div class="drawer-backdrop" id="cartBackdrop"></div>
+  <aside class="cart-drawer" id="cartDrawer" aria-hidden="true">
+    <div class="drawer-head">
+      <h3 data-i18n="drawer.title">سلة Redtrix</h3>
+      <button type="button" class="drawer-close" id="closeCartBtn">✕</button>
+    </div>
+    <div class="drawer-body" id="drawerCartItems"></div>
+    <div class="drawer-foot">
+      <div class="drawer-total">
+        <span data-i18n="chk.subtotal">المجموع الفرعي</span>
+        <strong id="drawerSubtotal">0 ج.م</strong>
+      </div>
+      <a href="#whatsapp-checkout" class="btn btn-whatsapp btn-full" id="goToCheckoutBtn" data-i18n="drawer.checkout">المتابعة للطلب عبر واتساب</a>
+    </div>
+  </aside>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div>
+        <strong class="footer-brand">RED<span>TRIX</span> SPORTS NUTRITION</strong>
+        <p data-i18n="footer.sub">تصميم متجر مكملات رياضية كامل — نموذج عمل تفاعلي بواسطة م. محمد إمام السمان</p>
+      </div>
+      <div class="footer-links">
+        <a href="../../index.html" data-i18n="footer.portfolio">البورتفوليو الرئيسي</a>
+        <a href="#products" data-i18n="nav.products">المكملات</a>
+        <a href="#stacks" data-i18n="nav.stacks">الباقات</a>
+        <a href="#whatsapp-checkout" data-i18n="nav.checkout">إتمام الطلب</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/app.js"></script>
+</body>
+</html>

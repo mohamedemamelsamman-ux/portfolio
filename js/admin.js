@@ -292,6 +292,8 @@ function updateBadges() {
   document.getElementById("badgeCompanies").textContent = (state.companies || []).length;
   document.getElementById("badgeTimeline").textContent = (state.timeline || []).length;
   document.getElementById("badgeServices").textContent = (state.services || []).length;
+  const scBadge = document.getElementById("badgeShowcase");
+  if (scBadge) scBadge.textContent = (state.showcaseProjects || []).length;
   document.getElementById("badgeSkills").textContent = (state.skills || []).length;
   document.getElementById("badgeProjects").textContent = (state.projects || []).length;
   document.getElementById("badgeEducation").textContent = (state.education || []).length;
@@ -325,6 +327,21 @@ window.getPortfolioData = function () {
       if (fileTs > localTs) {
         localStorage.removeItem("me_portfolio_cms_data");
         return defaults;
+      }
+      if (
+        !parsed.showcaseProjects ||
+        !parsed.showcaseProjects.length ||
+        (parsed.showcaseProjects.some((p) => p.id === "sc-2" && (p.url || "").includes("#results")) &&
+          parsed.showcaseProjects.some((p) => p.id === "sc-4" && p.url === "#contact"))
+      ) {
+        parsed.showcaseProjects = defaults.showcaseProjects;
+        localStorage.setItem("me_portfolio_cms_data", JSON.stringify(parsed));
+      } else if (!parsed.showcaseProjects.some((p) => p.id === "sc-redtrix")) {
+        const redtrixProj = defaults.showcaseProjects.find((p) => p.id === "sc-redtrix");
+        if (redtrixProj) {
+          parsed.showcaseProjects.push(redtrixProj);
+          localStorage.setItem("me_portfolio_cms_data", JSON.stringify(parsed));
+        }
       }
       return parsed;
     }
@@ -969,6 +986,175 @@ window.removeService = function (idx) {
   renderServicesEditor();
 };
 
+// 4.5 SHOWCASE PROJECTS CAROUSEL
+function renderShowcaseEditor() {
+  const list = document.getElementById("showcaseEditorList");
+  if (!list) return;
+  state.showcaseProjects = state.showcaseProjects || [];
+  list.innerHTML = state.showcaseProjects
+    .map((item, idx) => {
+      const techStr = (item.tech || []).join(", ");
+      return `
+      <div class="admin-card">
+        <div class="admin-card-header">
+          <h4 class="admin-card-title">🖼️ ${idx + 1}. ${esc((item.title && item.title.ar) || "")}</h4>
+          <div class="item-actions">
+            ${idx > 0 ? `<button type="button" class="btn btn-secondary btn-sm" onclick="moveShowcase(${idx}, -1)">⬆️</button>` : ""}
+            ${idx < state.showcaseProjects.length - 1 ? `<button type="button" class="btn btn-secondary btn-sm" onclick="moveShowcase(${idx}, 1)">⬇️</button>` : ""}
+            <button type="button" class="btn btn-danger btn-sm" onclick="removeShowcase(${idx})">🗑️ حذف</button>
+          </div>
+        </div>
+
+        <div class="logo-upload-row">
+          <img src="${esc(item.image)}" alt="Project Preview" class="logo-preview" style="width:96px; height:64px; object-fit:cover;" onerror="this.src='assets/og-preview.svg'" />
+          <div class="logo-upload-actions">
+            <label style="font-size:0.84rem; font-weight:700;">صورة الغلاف (ارفع صورة أو اكتب مسارها مثل <code>Projects/medical-lab/assets/images/slide-1.jpg</code>)</label>
+            <div style="display:flex; flex-wrap:wrap; gap:10px; align-items:center;">
+              <input type="file" accept="image/*" style="max-width:240px; font-size:0.82rem;" onchange="onShowcaseFileChange(${idx}, this)" />
+              <input type="text" value="${esc(item.image.startsWith("data:") ? "(صورة مرفوعة)" : item.image)}"
+                     style="flex:1; min-width:200px; padding:8px 12px; border-radius:8px; border:1px solid var(--border-color); background:var(--bg-primary); color:var(--text-primary);"
+                     oninput="if(!this.value.startsWith('(')) { updateShowcase(${idx}, 'image', null, this.value); }" dir="ltr" />
+            </div>
+          </div>
+        </div>
+
+        <div class="bilingual-grid">
+          <div class="field">
+            <label>رابط المشروع المباشر (URL أو مسار داخل <code>Projects/</code>)</label>
+            <input type="text" value="${esc(item.url)}" dir="ltr" placeholder="Projects/medical-lab/index.html" oninput="updateShowcase(${idx}, 'url', null, this.value)" />
+          </div>
+          <div class="field">
+            <label>التقنيات المستخدمة (افصل بفاصلة <code>,</code>)</label>
+            <input type="text" value="${esc(techStr)}" dir="ltr" oninput="updateShowcaseTech(${idx}, this.value)" />
+          </div>
+        </div>
+
+        <div class="bilingual-grid">
+          <div class="field">
+            <label>الشارة العلوية (Badge) <span class="lang-chip">عربي</span></label>
+            <input type="text" value="${esc((item.badge && item.badge.ar) || "")}" oninput="updateShowcase(${idx}, 'badge', 'ar', this.value)" />
+          </div>
+          <div class="field">
+            <label>Top Badge <span class="lang-chip">EN</span></label>
+            <input type="text" value="${esc((item.badge && item.badge.en) || "")}" dir="ltr" oninput="updateShowcase(${idx}, 'badge', 'en', this.value)" />
+          </div>
+        </div>
+
+        <div class="bilingual-grid">
+          <div class="field">
+            <label>التصنيف <span class="lang-chip">عربي</span></label>
+            <input type="text" value="${esc((item.category && item.category.ar) || "")}" oninput="updateShowcase(${idx}, 'category', 'ar', this.value)" />
+          </div>
+          <div class="field">
+            <label>Category <span class="lang-chip">EN</span></label>
+            <input type="text" value="${esc((item.category && item.category.en) || "")}" dir="ltr" oninput="updateShowcase(${idx}, 'category', 'en', this.value)" />
+          </div>
+        </div>
+
+        <div class="bilingual-grid">
+          <div class="field">
+            <label>عنوان المشروع <span class="lang-chip">عربي</span></label>
+            <input type="text" value="${esc((item.title && item.title.ar) || "")}" oninput="updateShowcase(${idx}, 'title', 'ar', this.value)" />
+          </div>
+          <div class="field">
+            <label>Project Title <span class="lang-chip">EN</span></label>
+            <input type="text" value="${esc((item.title && item.title.en) || "")}" dir="ltr" oninput="updateShowcase(${idx}, 'title', 'en', this.value)" />
+          </div>
+        </div>
+
+        <div class="bilingual-grid">
+          <div class="field">
+            <label>الوصف <span class="lang-chip">عربي</span></label>
+            <textarea rows="2" oninput="updateShowcase(${idx}, 'desc', 'ar', this.value)">${esc((item.desc && item.desc.ar) || "")}</textarea>
+          </div>
+          <div class="field">
+            <label>Description <span class="lang-chip">EN</span></label>
+            <textarea rows="2" dir="ltr" oninput="updateShowcase(${idx}, 'desc', 'en', this.value)">${esc((item.desc && item.desc.en) || "")}</textarea>
+          </div>
+        </div>
+
+        <div class="bilingual-grid">
+          <div class="field">
+            <label>نص زر المعاينة <span class="lang-chip">عربي</span></label>
+            <input type="text" value="${esc((item.cta && item.cta.ar) || "")}" oninput="updateShowcase(${idx}, 'cta', 'ar', this.value)" />
+          </div>
+          <div class="field">
+            <label>Button Text <span class="lang-chip">EN</span></label>
+            <input type="text" value="${esc((item.cta && item.cta.en) || "")}" dir="ltr" oninput="updateShowcase(${idx}, 'cta', 'en', this.value)" />
+          </div>
+        </div>
+      </div>
+    `;
+    })
+    .join("");
+}
+
+window.updateShowcase = function (idx, field, lang, val) {
+  if (lang) {
+    state.showcaseProjects[idx][field] = state.showcaseProjects[idx][field] || {};
+    state.showcaseProjects[idx][field][lang] = val;
+  } else {
+    state.showcaseProjects[idx][field] = val;
+  }
+  syncLivePreview();
+};
+
+window.updateShowcaseTech = function (idx, val) {
+  state.showcaseProjects[idx].tech = val
+    .split(",")
+    .map((s) => s.trim())
+    .filter(Boolean);
+  syncLivePreview();
+};
+
+window.moveShowcase = function (idx, dir) {
+  const target = idx + dir;
+  if (target < 0 || target >= state.showcaseProjects.length) return;
+  const temp = state.showcaseProjects[idx];
+  state.showcaseProjects[idx] = state.showcaseProjects[target];
+  state.showcaseProjects[target] = temp;
+  syncLivePreview();
+  renderShowcaseEditor();
+};
+
+window.removeShowcase = function (idx) {
+  if (!confirm("هل تريد حذف هذا المشروع من الكاروسول؟")) return;
+  state.showcaseProjects.splice(idx, 1);
+  syncLivePreview();
+  renderShowcaseEditor();
+};
+
+window.onShowcaseFileChange = async function (idx, inputEl) {
+  const file = inputEl.files && inputEl.files[0];
+  if (!file) return;
+  const safeName = file.name.replace(/[^a-zA-Z0-9._-]/g, "_").toLowerCase();
+  const ghCfg = getGithubConfig();
+
+  if (ghCfg) {
+    try {
+      showToast(`⏳ جاري رفع صورة المشروع ${safeName} إلى GitHub...`);
+      const arr = await file.arrayBuffer();
+      const repoPath = `assets/projects/${safeName}`;
+      await githubPutFile(repoPath, arrayBufferToBase64(arr), `Dashboard: upload project cover ${safeName}`);
+      state.showcaseProjects[idx].image = repoPath;
+      await pushAllToGithub();
+      renderShowcaseEditor();
+      return;
+    } catch (err) {
+      console.warn("GitHub showcase image upload failed:", err);
+    }
+  }
+
+  const reader = new FileReader();
+  reader.onload = (e) => {
+    state.showcaseProjects[idx].image = e.target.result;
+    syncLivePreview();
+    renderShowcaseEditor();
+    showToast("🖼️ تم تحديث صورة المشروع!");
+  };
+  reader.readAsDataURL(file);
+};
+
 function renderSkillsEditor() {
   const list = document.getElementById("skillsEditorList");
   list.innerHTML = (state.skills || [])
@@ -1588,6 +1774,7 @@ document.addEventListener("DOMContentLoaded", async () => {
     renderCompaniesEditor();
     renderTimelineEditor();
     renderServicesEditor();
+    renderShowcaseEditor();
     renderSkillsEditor();
     renderProjectsEditor();
     renderEducationEditor();
@@ -1830,6 +2017,27 @@ document.addEventListener("DOMContentLoaded", async () => {
     renderServicesEditor();
     showToast("✨ تم إضافة خدمة جديدة!");
   });
+
+  const addShowcaseBtn = document.getElementById("addShowcaseBtn");
+  if (addShowcaseBtn) {
+    addShowcaseBtn.addEventListener("click", () => {
+      state.showcaseProjects = state.showcaseProjects || [];
+      state.showcaseProjects.unshift({
+        id: "sc-" + Date.now(),
+        image: "assets/og-preview.svg",
+        badge: { ar: "مشروع لايف", en: "Live Project" },
+        category: { ar: "تصنيف المشروع", en: "Project Category" },
+        title: { ar: "اسم المشروع الجديد", en: "New Project Title" },
+        desc: { ar: "وصف مختصر للمشروع ومميزاته.", en: "Short project description." },
+        tech: ["HTML5", "CSS3", "JavaScript"],
+        url: "Projects/medical-lab/index.html",
+        cta: { ar: "معاينة المشروع لايف", en: "Open Live Demo" }
+      });
+      syncLivePreview();
+      renderShowcaseEditor();
+      showToast("🖼️ تم إضافة مشروع جديد للكاروسول!");
+    });
+  }
 
   document.getElementById("addSkillCatBtn").addEventListener("click", () => {
     state.skills.push({

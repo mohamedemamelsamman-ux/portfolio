@@ -1131,7 +1131,37 @@ window.DEFAULT_PORTFOLIO_DATA = {
     "whatsappNumber": "201110306860",
     "linkedinUrl": "https://www.linkedin.com/in/dev-mhamed-emam",
     "linkedinDisplay": "linkedin.com/in/dev-mhamed-emam"
-  }
+  },
+  "showcaseProjects": [
+    {
+      "id": "sc-1",
+      "image": "Projects/medical-lab/assets/images/slide-1.jpg",
+      "badge": { "ar": "مشروع لايف تفاعلي", "en": "Live Interactive Demo" },
+      "category": { "ar": "القطاع الطبي • معمل تحاليل", "en": "Healthcare • Medical Lab" },
+      "title": { "ar": "معمل النخبة للتحاليل الطبية", "en": "EliteCare Medical Laboratory" },
+      "desc": {
+        "ar": "منصة متكاملة لمعمل تحاليل طبية تشمل سلايدر صور، بوابة استعلام وطباعة النتائج، دليل التحاليل والأسعار، وحجز السحب المنزلي.",
+        "en": "Complete medical laboratory web platform featuring an interactive image slider, printable lab results portal, test pricing directory, and home visit booking."
+      },
+      "tech": ["HTML5", "CSS3", "JavaScript", "Bilingual AR/EN"],
+      "url": "Projects/medical-lab/index.html",
+      "cta": { "ar": "معاينة المشروع لايف", "en": "Open Live Demo" }
+    },
+    {
+      "id": "sc-redtrix",
+      "image": "Projects/redtrix/assets/images/hero-banner.jpg",
+      "badge": { "ar": "متجر إلكتروني لايف", "en": "Live E-Commerce Demo" },
+      "category": { "ar": "اللياقة البدنية • مكملات جيم", "en": "Fitness • Gym Supplements" },
+      "title": { "ar": "متجر Redtrix للمكملات الرياضية", "en": "REDTRIX Sports Nutrition Store" },
+      "desc": {
+        "ar": "متجر بيع مكملات للجيم بثيم الأحمر والأسود، يشمل اختيار النكهات، كود خصم (RED10)، سلة مشتريات جانبية، وإرسال الطلبات مباشرة على واتساب.",
+        "en": "Red & black gym supplements storefront featuring flavor selection, promo code engine (RED10), slide-out cart drawer, and direct WhatsApp ordering."
+      },
+      "tech": ["E-Commerce UI", "WhatsApp Checkout", "Red & Black Theme", "AR/EN"],
+      "url": "Projects/redtrix/index.html",
+      "cta": { "ar": "معاينة المتجر لايف", "en": "Open Redtrix Store" }
+    }
+  ]
 };
 
 window.getPortfolioData = function () {
@@ -1145,6 +1175,22 @@ window.getPortfolioData = function () {
       if (fileTs > localTs) {
         localStorage.removeItem("me_portfolio_cms_data");
         return defaults;
+      }
+      // Smart-inject showcaseProjects or upgrade when new projects like Redtrix are added without losing custom logos
+      if (
+        !parsed.showcaseProjects ||
+        !parsed.showcaseProjects.length ||
+        (parsed.showcaseProjects.some((p) => p.id === "sc-2" && (p.url || "").includes("#results")) &&
+          parsed.showcaseProjects.some((p) => p.id === "sc-4" && p.url === "#contact"))
+      ) {
+        parsed.showcaseProjects = defaults.showcaseProjects;
+        localStorage.setItem("me_portfolio_cms_data", JSON.stringify(parsed));
+      } else if (!parsed.showcaseProjects.some((p) => p.id === "sc-redtrix")) {
+        const redtrixProj = defaults.showcaseProjects.find((p) => p.id === "sc-redtrix");
+        if (redtrixProj) {
+          parsed.showcaseProjects.push(redtrixProj);
+          localStorage.setItem("me_portfolio_cms_data", JSON.stringify(parsed));
+        }
       }
       return parsed;
     }

@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>معمل النخبة للتحاليل الطبية | EliteCare Medical Laboratories</title>
+  <meta name="description" content="معمل تحاليل طبية متكامل — دليل التحاليل والأسعار، حجز السحب المنزلي، واستعلام فوري عن النتائج المعتمدة أونلاين." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <!-- Demo Ribbon -->
+  <div class="demo-bar no-print">
+    <div class="container demo-bar-inner">
+      <div class="demo-bar-text">
+        <span class="demo-badge" data-i18n="demo.badge">نموذج مشروع تفاعلي</span>
+        <span data-i18n="demo.desc">تصميم وتطوير واجهة نظام معمل تحاليل طبية متكامل — بواسطة م. محمد إمام السمان</span>
+      </div>
+      <a href="../../index.html#projects" class="demo-back-link" data-i18n="demo.back">← العودة للبورتفوليو</a>
+    </div>
+  </div>
+
+  <!-- Navbar -->
+  <header class="navbar no-print">
+    <div class="container nav-inner">
+      <a href="#hero" class="brand">
+        <div class="brand-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <path d="M9 3h6M10 3v5.5L5.5 17.8A2 2 0 0 0 7.3 20.5h9.4a2 2 0 0 0 1.8-2.7L14 8.5V3"/>
+            <path d="M7.5 14.5h9"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <strong data-i18n="brand.name">معمل النخبة</strong>
+          <span data-i18n="brand.sub">للتحاليل الطبية الدقيقة</span>
+        </div>
+      </a>
+
+      <nav class="nav-links" id="navLinks">
+        <a href="#results" class="nav-link" data-i18n="nav.results">نتائج التحاليل</a>
+        <a href="#tests" class="nav-link" data-i18n="nav.tests">دليل التحاليل</a>
+        <a href="#packages" class="nav-link" data-i18n="nav.packages">الباقات</a>
+        <a href="#booking" class="nav-link" data-i18n="nav.booking">حجز زيارة منزلية</a>
+        <a href="#branches" class="nav-link" data-i18n="nav.branches">الفروع</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button type="button" class="btn-ghost" id="langBtn" title="Switch Language">
+          <span id="langText">EN</span>
+        </button>
+        <button type="button" class="cart-trigger" id="openCartBtn" aria-label="Selected Tests">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/>
+            <rect x="9" y="3" width="6" height="4" rx="1"/>
+            <path d="M9 12h6M9 16h4"/>
+          </svg>
+          <span class="cart-count" id="cartCount">0</span>
+        </button>
+        <a href="#results" class="btn btn-primary btn-sm hide-mobile" data-i18n="nav.cta">استعلام النتيجة</a>
+        <button type="button" class="mobile-toggle" id="mobileToggle" aria-label="Menu">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero no-print" id="hero">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <div class="hero-pill">
+            <span class="pulse-dot"></span>
+            <span data-i18n="hero.pill">معتمد دولياً ISO 15189 • سحب منزلي مجاني</span>
+          </div>
+          <h1 class="hero-title" data-i18n="hero.title">دقة طبية تثق بها، ونتائج إلكترونية معتمدة في أسرع وقت</h1>
+          <p class="hero-desc" data-i18n="hero.desc">
+            نقدم أحدث تقنيات التحاليل الطبية والفحوصات الوقائية بأعلى معايير الجودة العالمية، مع خدمة السحب المنزلي الفوري واستلام النتائج بالباركود عبر الموبايل.
+          </p>
+
+          <div class="hero-actions">
+            <a href="#results" class="btn btn-primary">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+              </svg>
+              <span data-i18n="hero.ctaResult">استعلم عن نتيجتك الآن</span>
+            </a>
+            <a href="#booking" class="btn btn-secondary">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/>
+              </svg>
+              <span data-i18n="hero.ctaHome">احجز سحب عينة منزلي</span>
+            </a>
+          </div>
+
+          <div class="hero-stats">
+            <div class="stat-item">
+              <strong>+450</strong>
+              <span data-i18n="hero.s1">تحليل طبي دقيق</span>
+            </div>
+            <div class="stat-item">
+              <strong>99.9%</strong>
+              <span data-i18n="hero.s2">دقة المراجعة الآلية</span>
+            </div>
+            <div class="stat-item">
+              <strong>3 – 6h</strong>
+              <span data-i18n="hero.s3">متوسط تسليم النتائج</span>
+            </div>
+            <div class="stat-item">
+              <strong>24/7</strong>
+              <span data-i18n="hero.s4">خدمة سحب الطوارئ</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <div class="hero-slider" id="heroSlider" aria-label="Laboratory Gallery Slider">
+            <div class="slider-track" id="sliderTrack">
+              <div class="slide active">
+                <img src="assets/images/slide-1.jpg" alt="أحدث أجهزة التحاليل الطبية الآلية" />
+                <div class="slide-caption">
+                  <span class="slide-badge" data-i18n="slide1.badge">تقنية ألمانية معتمدة</span>
+                  <h3 data-i18n="slide1.title">أحدث أجهزة الفحص والتحليل الآلي</h3>
+                  <p data-i18n="slide1.desc">مراجعة مزدوجة للعينات لضمان دقة النتائج بنسبة 99.9% خلال ساعات</p>
+                </div>
+              </div>
+              <div class="slide">
+                <img src="assets/images/slide-2.jpg" alt="خدمة السحب المنزلي المعقمة" />
+                <div class="slide-caption">
+                  <span class="slide-badge" data-i18n="slide2.badge">خدمة منزلية سريعة</span>
+                  <h3 data-i18n="slide2.title">فريق طبي متخصص لباب منزلك</h3>
+                  <p data-i18n="slide2.desc">سحب عينات بأدوات معقمة تُستخدم لمرة واحدة مع متابعة فورية</p>
+                </div>
+              </div>
+              <div class="slide">
+                <img src="assets/images/slide-3.jpg" alt="ميكروسكوب وأدوات الفحص المعملي" />
+                <div class="slide-caption">
+                  <span class="slide-badge" data-i18n="slide3.badge">جودة عالمية ISO</span>
+                  <h3 data-i18n="slide3.title">مختبرات مجهزة وفق أعلى المعايير</h3>
+                  <p data-i18n="slide3.desc">أكثر من 450 تحليل طبي وباقات فحص شاملة بأفضل الأسعار</p>
+                </div>
+              </div>
+            </div>
+
+            <button type="button" class="slider-btn slider-prev" id="sliderPrev" aria-label="Previous Slide">‹</button>
+            <button type="button" class="slider-btn slider-next" id="sliderNext" aria-label="Next Slide">›</button>
+
+            <div class="slider-dots" id="sliderDots">
+              <button type="button" class="slider-dot active" data-index="0" aria-label="Slide 1"></button>
+              <button type="button" class="slider-dot" data-index="1" aria-label="Slide 2"></button>
+              <button type="button" class="slider-dot" data-index="2" aria-label="Slide 3"></button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Result Lookup Portal -->
+    <section class="section section-tint" id="results">
+      <div class="container">
+        <div class="section-head no-print">
+          <span class="section-tag" data-i18n="res.tag">النتائج الإلكترونية</span>
+          <h2 class="section-title" data-i18n="res.title">استعلام فوري عن نتائج التحاليل</h2>
+          <p class="section-sub" data-i18n="res.sub">أدخل رقم الملف أو كود التحليل المطبوع على إيصال الاستلام لعرض وطباعة تقريرك الطبي المعتمد</p>
+        </div>
+
+        <div class="result-lookup-card no-print">
+          <form id="resultLookupForm" class="lookup-form">
+            <div class="input-group">
+              <label for="patientCodeInput" data-i18n="res.codeLabel">كود التحليل (Sample ID)</label>
+              <input type="text" id="patientCodeInput" placeholder="LAB-2026-101" value="LAB-2026-101" dir="ltr" required />
+            </div>
+            <div class="input-group">
+              <label for="patientPhoneInput" data-i18n="res.phoneLabel">آخر 4 أرقام من الهاتف (اختياري للتجربة)</label>
+              <input type="text" id="patientPhoneInput" placeholder="6860" value="6860" dir="ltr" />
+            </div>
+            <button type="submit" class="btn btn-primary lookup-submit" data-i18n="res.btn">عرض التقرير الطبي</button>
+          </form>
+
+          <div class="quick-demo-codes">
+            <span data-i18n="res.tryDemo">أكواد تجريبية جاهزة:</span>
+            <button type="button" class="demo-code-chip" data-code="LAB-2026-101">LAB-2026-101 (فحص شامل طبيعي)</button>
+            <button type="button" class="demo-code-chip" data-code="LAB-2026-102">LAB-2026-102 (متابعة سكر وفيتامينات)</button>
+          </div>
+        </div>
+
+        <!-- Rendered Lab Report Sheet (Printable) -->
+        <div class="report-sheet" id="reportSheet"></div>
+      </div>
+    </section>
+
+    <!-- Interactive Test Catalog & Price Estimator -->
+    <section class="section no-print" id="tests">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-tag" data-i18n="tests.tag">دليل الفحوصات والأسعار</span>
+          <h2 class="section-title" data-i18n="tests.title">ابحث عن التحليل واحسب التكلفة والشروط</h2>
+          <p class="section-sub" data-i18n="tests.sub">تصفح التحاليل المتاحة، اعرف شروط الصيام ووقت النتيجة، وأضفها مباشرة لطلب الحجز</p>
+        </div>
+
+        <div class="catalog-toolbar">
+          <div class="search-box">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+            </svg>
+            <input type="text" id="testSearchInput" placeholder="ابحث باسم التحليل (مثل: صورة دم، سكر تراكمي، فيتامين د، CBC)..." />
+          </div>
+          <div class="filter-pills" id="categoryFilters">
+            <button type="button" class="filter-pill active" data-cat="all" data-i18n="cat.all">الكل</button>
+            <button type="button" class="filter-pill" data-cat="hematology" data-i18n="cat.hem">أمراض الدم</button>
+            <button type="button" class="filter-pill" data-cat="biochemistry" data-i18n="cat.bio">الكيمياء والوظائف</button>
+            <button type="button" class="filter-pill" data-cat="hormones" data-i18n="cat.hor">الهرمونات والغدة</button>
+            <button type="button" class="filter-pill" data-cat="vitamins" data-i18n="cat.vit">الفيتامينات</button>
+          </div>
+        </div>
+
+        <div class="tests-grid" id="testsGrid"></div>
+      </div>
+    </section>
+
+    <!-- Health Packages -->
+    <section class="section section-tint no-print" id="packages">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-tag" data-i18n="pkg.tag">باقات مخفضة</span>
+          <h2 class="section-title" data-i18n="pkg.title">باقات الفحص الشامل والاطمئنان</h2>
+          <p class="section-sub" data-i18n="pkg.sub">وفّر حتى 35% مع باقاتنا المصممة طبياً للاطمئنان الدوري على صحتك وصحة أسرتك</p>
+        </div>
+
+        <div class="packages-grid" id="packagesGrid"></div>
+      </div>
+    </section>
+
+    <!-- Home Visit & Branch Booking -->
+    <section class="section no-print" id="booking">
+      <div class="container">
+        <div class="booking-layout">
+          <div class="booking-info">
+            <span class="section-tag" data-i18n="book.tag">حجز سريع</span>
+            <h2 class="section-title" style="text-align: start;" data-i18n="book.title">احجز زيارة منزلية أو موعد في الفرع</h2>
+            <p class="booking-desc" data-i18n="book.desc">
+              فريق طبي متخصص يصلك لباب منزلك في الموعد المحدد بأدوات معقمة تُستخدم لمرة واحدة، مع إمكانية الدفع عند سحب العينة أو أونلاين.
+            </p>
+
+            <div class="selected-summary-box" id="bookingSelectedSummary">
+              <div class="summary-header">
+                <strong data-i18n="book.selectedTitle">التحاليل المحددة في طلبك</strong>
+                <span class="summary-total" id="bookingTotalPrice">0 ج.م</span>
+              </div>
+              <ul class="summary-list" id="bookingSelectedList"></ul>
+            </div>
+
+            <div class="booking-features">
+              <div class="bf-item">
+                <span>🚗</span>
+                <div>
+                  <strong data-i18n="book.f1t">سحب منزلي مجاني للباقات</strong>
+                  <small data-i18n="book.f1d">تغطية شاملة لجميع المناطق خلال 60 دقيقة</small>
+                </div>
+              </div>
+              <div class="bf-item">
+                <span>📲</span>
+                <div>
+                  <strong data-i18n="book.f2t">النتيجة على واتساب والموقع</strong>
+                  <small data-i18n="book.f2d">إشعار فوري بمجرد اعتماد التقرير</small>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <form class="booking-form-card" id="bookingForm">
+            <h3 data-i18n="book.formTitle">بيانات الحجز والموعد</h3>
+            <div class="form-row">
+              <div class="input-group">
+                <label for="bookName" data-i18n="book.name">اسم المريض بالكامل</label>
+                <input type="text" id="bookName" required placeholder="مثال: أحمد محمود علي" />
+              </div>
+              <div class="input-group">
+                <label for="bookPhone" data-i18n="book.phone">رقم الهاتف / واتساب</label>
+                <input type="tel" id="bookPhone" required placeholder="01xxxxxxxxx" dir="ltr" />
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="input-group">
+                <label for="bookType" data-i18n="book.type">نوع الزيارة</label>
+                <select id="bookType">
+                  <option value="home" data-i18n="book.homeOpt">سحب عينة منزلي (Home Visit)</option>
+                  <option value="branch" data-i18n="book.branchOpt">زيارة أقرب فرع</option>
+                </select>
+              </div>
+              <div class="input-group">
+                <label for="bookDate" data-i18n="book.date">التاريخ المفضل</label>
+                <input type="date" id="bookDate" required />
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="input-group">
+                <label for="bookSlot" data-i18n="book.slot">الفترة الزمنية</label>
+                <select id="bookSlot">
+                  <option value="08:00 - 11:00 ص">08:00 - 11:00 صباحاً (مناسب لتحاليل الصيام)</option>
+                  <option value="11:00 - 02:00 م">11:00 - 02:00 ظهراً</option>
+                  <option value="02:00 - 06:00 م">02:00 - 06:00 عصراً</option>
+                  <option value="06:00 - 10:00 م">06:00 - 10:00 مساءً</option>
+                </select>
+              </div>
+              <div class="input-group">
+                <label for="bookBranch" data-i18n="book.branch">الفرع / المنطقة</label>
+                <select id="bookBranch">
+                  <option value="مدينة نصر - عباس العقاد">مدينة نصر - شارع عباس العقاد</option>
+                  <option value="المهندسين - جامعة الدول">المهندسين - جامعة الدول العربية</option>
+                  <option value="المعادي - شارع 9">المعادي - شارع 9</option>
+                  <option value="التجمع الخامس - شارع التسعين">التجمع الخامس - التسعين الشمالي</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="input-group" id="addressGroup">
+              <label for="bookAddress" data-i18n="book.address">العنوان التفصيلي (للسحب المنزلي)</label>
+              <input type="text" id="bookAddress" placeholder="الحي، الشارع، رقم العقار، الدور..." />
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-full" data-i18n="book.submit">تأكيد الحجز وإصدار رقم الطلب</button>
+
+            <div class="booking-confirmation" id="bookingConfirmation" hidden></div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- Branches -->
+    <section class="section section-tint no-print" id="branches">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-tag" data-i18n="br.tag">شبكة فروعنا</span>
+          <h2 class="section-title" data-i18n="br.title">فروع معمل النخبة في خدمتك</h2>
+        </div>
+        <div class="branches-grid">
+          <article class="branch-card">
+            <img src="assets/images/slide-1.jpg" alt="فرع مدينة نصر" class="branch-img" loading="lazy" />
+            <div class="branch-body">
+              <span class="branch-badge" data-i18n="br.main">الفرع الرئيسي</span>
+              <h3 data-i18n="br.b1">فرع مدينة نصر</h3>
+              <p data-i18n="br.b1a">45 شارع عباس العقاد — بجوار المركز الطبي التخصصي</p>
+              <small data-i18n="br.hours">يومياً: 7:30 صباحاً – 11:30 مساءً</small>
+            </div>
+          </article>
+          <article class="branch-card">
+            <img src="assets/images/slide-3.jpg" alt="فرع المهندسين" class="branch-img" loading="lazy" />
+            <div class="branch-body">
+              <span class="branch-badge">24/7</span>
+              <h3 data-i18n="br.b2">فرع المهندسين</h3>
+              <p data-i18n="br.b2a">112 شارع جامعة الدول العربية — الدور الأول</p>
+              <small data-i18n="br.hours24">خدمة طوارئ وسحب على مدار 24 ساعة</small>
+            </div>
+          </article>
+          <article class="branch-card">
+            <img src="assets/images/slide-2.jpg" alt="فرع المعادي" class="branch-img" loading="lazy" />
+            <div class="branch-body">
+              <span class="branch-badge" data-i18n="br.express">نتائج فورية</span>
+              <h3 data-i18n="br.b3">فرع المعادي</h3>
+              <p data-i18n="br.b3a">82 شارع 9 — أمام محطة مترو المعادي</p>
+              <small data-i18n="br.hours">يومياً: 7:30 صباحاً – 11:30 مساءً</small>
+            </div>
+          </article>
+          <article class="branch-card">
+            <img src="assets/images/slide-1.jpg" alt="فرع التجمع الخامس" class="branch-img" loading="lazy" />
+            <div class="branch-body">
+              <span class="branch-badge" data-i18n="br.vip">سحب VIP</span>
+              <h3 data-i18n="br.b4">فرع التجمع الخامس</h3>
+              <p data-i18n="br.b4a">ميديكال بارك بريميير — شارع التسعين الشمالي</p>
+              <small data-i18n="br.hours">يومياً: 8:00 صباحاً – 11:00 مساءً</small>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Cart Slide Drawer -->
+  <div class="drawer-backdrop no-print" id="cartBackdrop"></div>
+  <aside class="cart-drawer no-print" id="cartDrawer" aria-hidden="true">
+    <div class="drawer-header">
+      <h3 data-i18n="cart.title">قائمة التحاليل المختارة</h3>
+      <button type="button" class="drawer-close" id="closeCartBtn">✕</button>
+    </div>
+    <div class="drawer-body" id="drawerCartItems"></div>
+    <div class="drawer-footer">
+      <div class="drawer-total-row">
+        <span data-i18n="cart.total">الإجمالي التقديري</span>
+        <strong id="drawerTotalPrice">0 ج.م</strong>
+      </div>
+      <div class="drawer-fasting-note" id="drawerFastingNote"></div>
+      <a href="#booking" class="btn btn-primary btn-full" id="proceedToBookBtn" data-i18n="cart.proceed">المتابعة لتأكيد الحجز</a>
+    </div>
+  </aside>
+
+  <!-- Footer -->
+  <footer class="footer no-print">
+    <div class="container footer-inner">
+      <div>
+        <strong data-i18n="brand.name">معمل النخبة للتحاليل الطبية</strong>
+        <p data-i18n="footer.sub">نموذج واجهة وتجربة مستخدم متكاملة صُمم ونُفذ بواسطة المهندس محمد إمام السمان</p>
+      </div>
+      <div class="footer-links">
+        <a href="../../index.html" data-i18n="footer.portfolio">البورتفوليو الرئيسي</a>
+        <a href="#results" data-i18n="nav.results">نتائج التحاليل</a>
+        <a href="#tests" data-i18n="nav.tests">دليل التحاليل</a>
+        <a href="#booking" data-i18n="nav.booking">احجز الآن</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
