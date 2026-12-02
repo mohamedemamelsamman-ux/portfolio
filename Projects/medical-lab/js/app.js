@@ -219,11 +219,10 @@ const i18n = {
     "slide3.desc": "أكثر من 450 تحليل طبي وباقات فحص شاملة بأفضل الأسعار",
     "res.tag": "النتائج الإلكترونية",
     "res.title": "استعلام فوري عن نتائج التحاليل",
-    "res.sub": "أدخل رقم الملف أو كود التحليل المطبوع على إيصال الاستلام لعرض وطباعة تقريرك الطبي المعتمد",
-    "res.codeLabel": "كود التحليل (Sample ID)",
-    "res.phoneLabel": "آخر 4 أرقام من الهاتف (اختياري للتجربة)",
-    "res.btn": "عرض التقرير الطبي",
-    "res.tryDemo": "أكواد تجريبية جاهزة:",
+    "res.codeLabel": "كود التحليل (اختياري للتجربة)",
+    "res.nidLabel": "رقم البطاقة القومية (اختياري للتجربة)",
+    "res.btn": "عرض النتيجة",
+    "res.demoHint": "💡 يمكنك ترك الخانات فارغة والضغط على \"عرض النتيجة\" مباشرة لعرض تقرير طبي تجريبي عشوائي.",
     "tests.tag": "دليل الفحوصات والأسعار",
     "tests.title": "ابحث عن التحليل واحسب التكلفة والشروط",
     "tests.sub": "تصفح التحاليل المتاحة، اعرف شروط الصيام ووقت النتيجة، وأضفها مباشرة لطلب الحجز",
@@ -307,11 +306,10 @@ const i18n = {
     "slide3.desc": "450+ diagnostic lab tests and comprehensive wellness packages",
     "res.tag": "Digital Reports",
     "res.title": "Instant Lab Result Lookup",
-    "res.sub": "Enter the Sample ID printed on your receipt to view and print your verified medical report",
-    "res.codeLabel": "Sample ID",
-    "res.phoneLabel": "Last 4 Phone Digits (Optional for Demo)",
-    "res.btn": "View Medical Report",
-    "res.tryDemo": "Quick Demo Codes:",
+    "res.codeLabel": "Sample ID (Optional for Demo)",
+    "res.nidLabel": "National ID Number (Optional for Demo)",
+    "res.btn": "Show Lab Result",
+    "res.demoHint": "💡 You can leave the fields blank and click \"Show Lab Result\" directly to generate a random sample report.",
     "tests.tag": "Test Directory & Pricing",
     "tests.title": "Search Tests, Pricing & Fasting Guidelines",
     "tests.sub": "Browse available lab tests, inspect preparation rules, and add them directly to your booking",
@@ -369,6 +367,7 @@ let lang = "ar";
 let activeCategory = "all";
 let searchQuery = "";
 let cart = [LAB_TESTS[0], LAB_TESTS[6]]; // Pre-populate 2 sample items so booking summary looks rich immediately
+let lastGeneratedReport = null;
 
 function currency() {
   return lang === "ar" ? "ج.م" : "EGP";
@@ -397,8 +396,9 @@ function applyLang(nextLang) {
   renderTests();
   renderPackages();
   renderCart();
-  const currentCode = document.getElementById("patientCodeInput").value.trim().toUpperCase() || "LAB-2026-101";
-  renderReport(currentCode);
+  if (lastGeneratedReport) {
+    renderReportObject(lastGeneratedReport);
+  }
 }
 
 function renderTests() {
@@ -557,21 +557,124 @@ function renderCart() {
     .join("");
 }
 
-function renderReport(code) {
-  const sheet = document.getElementById("reportSheet");
-  const report = SAMPLE_REPORTS[code];
+const RANDOM_PATIENTS = [
+  { ar: "كريم طارق المنصوري", en: "Karim Tarek El-Mansoury", agAr: "34 سنة / ذكر", agEn: "34 Yrs / Male" },
+  { ar: "سارة محمود حسنين", en: "Sara Mahmoud Hassanein", agAr: "29 سنة / أنثى", agEn: "29 Yrs / Female" },
+  { ar: "أحمد مصطفى الشريف", en: "Ahmed Mostafa El-Sherif", agAr: "41 سنة / ذكر", agEn: "41 Yrs / Male" },
+  { ar: "نورهان خالد عبد الله", en: "Nourhan Khaled Abdallah", agAr: "26 سنة / أنثى", agEn: "26 Yrs / Female" },
+  { ar: "محمود عادل سليمان", en: "Mahmoud Adel Soliman", agAr: "47 سنة / ذكر", agEn: "47 Yrs / Male" }
+];
 
-  if (!report) {
-    sheet.innerHTML = `
-      <div style="text-align:center; padding:28px;">
-        <h3 style="margin-bottom:8px;">${lang === "ar" ? "⚠️ لم يتم العثور على هذا الكود" : "⚠️ Sample ID Not Found"}</h3>
-        <p style="color:var(--text-muted);">${
-          lang === "ar" ? "جرب الأكواد التجريبية الجاهزة بالأعلى (LAB-2026-101 أو LAB-2026-102)." : "Try the quick demo codes above (LAB-2026-101 or LAB-2026-102)."
-        }</p>
-      </div>
-    `;
-    return;
-  }
+const RANDOM_DOCTORS = [
+  { ar: "د. شريف عبد الرحمن (باطنة)", en: "Dr. Sherif Abdelrahman (Internal Med)" },
+  { ar: "د. هبة مصطفى (غدد صماء)", en: "Dr. Heba Mostafa (Endocrinology)" },
+  { ar: "د. طارق نبيل (أمراض دم)", en: "Dr. Tarek Nabil (Hematology)" }
+];
+
+function randFloat(min, max, decimals = 1) {
+  return Number((Math.random() * (max - min) + min).toFixed(decimals));
+}
+
+function generateRandomReport(enteredCode, enteredNid) {
+  const p = RANDOM_PATIENTS[Math.floor(Math.random() * RANDOM_PATIENTS.length)];
+  const doc = RANDOM_DOCTORS[Math.floor(Math.random() * RANDOM_DOCTORS.length)];
+  const sampleCode = enteredCode || `LAB-2026-${Math.floor(100 + Math.random() * 899)}`;
+  const nidDisplay = enteredNid || `29503${Math.floor(100000000 + Math.random() * 899999999)}`;
+
+  const hb = randFloat(11.6, 16.4, 1);
+  const wbc = randFloat(4.3, 10.4, 1);
+  const fbs = Math.round(randFloat(76, 118, 0));
+  const hba1c = randFloat(4.7, 6.2, 1);
+  const chol = Math.round(randFloat(145, 218, 0));
+  const vitD = randFloat(16.0, 52.0, 1);
+  const tsh = randFloat(0.7, 4.1, 2);
+
+  const results = [
+    {
+      name: "Hemoglobin (Hb)",
+      value: hb,
+      unit: "g/dL",
+      range: "12.0 – 16.5",
+      status: hb < 12.0 ? "low" : hb > 16.5 ? "high" : "normal",
+      pct: Math.min(95, Math.max(15, Math.round(((hb - 10) / 8) * 100)))
+    },
+    {
+      name: "White Blood Cells (WBC)",
+      value: wbc,
+      unit: "10^3/uL",
+      range: "4.0 – 11.0",
+      status: wbc < 4.0 ? "low" : wbc > 11.0 ? "high" : "normal",
+      pct: Math.min(95, Math.max(15, Math.round(((wbc - 2) / 11) * 100)))
+    },
+    {
+      name: "Fasting Blood Glucose",
+      value: fbs,
+      unit: "mg/dL",
+      range: "70 – 100",
+      status: fbs > 100 ? "high" : fbs < 70 ? "low" : "normal",
+      pct: Math.min(95, Math.max(18, Math.round(((fbs - 50) / 90) * 100)))
+    },
+    {
+      name: "HbA1c (Glycated)",
+      value: hba1c,
+      unit: "%",
+      range: "4.0 – 5.6",
+      status: hba1c > 5.6 ? "high" : "normal",
+      pct: Math.min(95, Math.max(18, Math.round(((hba1c - 3.5) / 4.0) * 100)))
+    },
+    {
+      name: "Total Cholesterol",
+      value: chol,
+      unit: "mg/dL",
+      range: "< 200",
+      status: chol >= 200 ? "high" : "normal",
+      pct: Math.min(95, Math.max(20, Math.round(((chol - 100) / 140) * 100)))
+    },
+    {
+      name: "Vitamin D (25-OH)",
+      value: vitD,
+      unit: "ng/mL",
+      range: "30.0 – 100.0",
+      status: vitD < 30.0 ? "low" : "normal",
+      pct: Math.min(95, Math.max(15, Math.round((vitD / 80) * 100)))
+    },
+    {
+      name: "TSH (Thyroid)",
+      value: tsh,
+      unit: "mIU/L",
+      range: "0.4 – 4.2",
+      status: tsh > 4.2 ? "high" : tsh < 0.4 ? "low" : "normal",
+      pct: Math.min(95, Math.max(18, Math.round((tsh / 5) * 100)))
+    }
+  ];
+
+  const hasAbnormal = results.some((r) => r.status !== "normal");
+  const nowStr = new Date().toLocaleTimeString("en-US", { hour: "2-digit", minute: "2-digit" });
+
+  return {
+    code: sampleCode,
+    nid: nidDisplay,
+    patientName: { ar: p.ar, en: p.en },
+    ageGender: { ar: p.agAr, en: p.agEn },
+    doctor: doc,
+    date: `${new Date().toISOString().split("T")[0]} • ${nowStr}`,
+    results,
+    comment: hasAbnormal
+      ? {
+          ar: "توجد بعض المؤشرات خارج المعدل الطبيعي (ملونة باللون الأحمر أو البرتقالي). يُرجى عرض التقرير على الطبيب المعالج للمتابعة.",
+          en: "Some biomarkers fall slightly outside standard reference ranges (highlighted). Please consult your physician for clinical follow-up."
+        }
+      : {
+          ar: "جميع المؤشرات الحيوية ضمن المعدل الطبيعي الآمن. يُنصح بالاستمرار على المتابعة الدورية كل 6 أشهر.",
+          en: "All biomarkers fall safely within normal clinical reference ranges. Routine 6-month follow-up recommended."
+        }
+  };
+}
+
+function renderReportObject(report) {
+  const sheet = document.getElementById("reportSheet");
+  if (!sheet || !report) return;
+  sheet.hidden = false;
 
   const statusLabels = {
     normal: { ar: "طبيعي", en: "Normal", cls: "flag-normal", color: "#059669" },
@@ -582,16 +685,18 @@ function renderReport(code) {
   sheet.innerHTML = `
     <div class="report-top">
       <div>
-        <h3 style="font-size:1.25rem; font-weight:900; color:var(--primary-dark);">
+        <h3 style="font-size:1.2rem; font-weight:900; color:var(--primary-dark);">
           ${lang === "ar" ? "تقرير نتائج التحاليل الطبية المعتمد" : "Verified Clinical Laboratory Report"}
         </h3>
-        <span style="font-size:0.84rem; color:var(--text-muted); font-weight:700;">
+        <span style="font-size:0.82rem; color:var(--text-muted); font-weight:700;">
           ${lang === "ar" ? "معمل النخبة للتحاليل الطبية • ISO 15189" : "EliteCare Medical Laboratories • ISO 15189"}
         </span>
       </div>
       <div style="text-align:end;">
         <span class="flag-badge flag-normal">✓ ${lang === "ar" ? "معتمد إلكترونياً" : "Digitally Signed"}</span>
-        <div style="font-size:0.8rem; color:var(--text-muted); margin-top:4px; font-weight:700;" dir="ltr">${report.code}</div>
+        <div style="font-size:0.78rem; color:var(--text-muted); margin-top:4px; font-weight:700;" dir="ltr">
+          ${report.code} • ID: ${report.nid}
+        </div>
       </div>
     </div>
 
@@ -651,14 +756,29 @@ function renderReport(code) {
     </div>
 
     <div class="report-footer-bar">
-      <p style="font-size:0.86rem; color:var(--text-muted); max-width:700px;">
+      <p style="font-size:0.86rem; color:var(--text-muted); max-width:600px;">
         <strong>${lang === "ar" ? "ملاحظات الاستشاري:" : "Pathologist Note:"}</strong> ${report.comment[lang]}
       </p>
-      <button type="button" class="btn btn-primary btn-sm no-print" onclick="window.print()">
-        🖨️ ${lang === "ar" ? "طباعة / حفظ PDF" : "Print / Save PDF"}
-      </button>
+      <div style="display:flex; gap:10px; flex-wrap:wrap;" class="no-print">
+        <button type="button" class="btn btn-secondary btn-sm" id="regenerateReportBtn">
+          🔄 ${lang === "ar" ? "نتيجة عشوائية أخرى" : "Another Random Result"}
+        </button>
+        <button type="button" class="btn btn-primary btn-sm" onclick="window.print()">
+          🖨️ ${lang === "ar" ? "طباعة / حفظ PDF" : "Print / Save PDF"}
+        </button>
+      </div>
     </div>
   `;
+
+  const regenBtn = document.getElementById("regenerateReportBtn");
+  if (regenBtn) {
+    regenBtn.addEventListener("click", () => {
+      const code = document.getElementById("patientCodeInput").value.trim().toUpperCase();
+      const nid = document.getElementById("patientNidInput").value.trim();
+      lastGeneratedReport = generateRandomReport(code, nid);
+      renderReportObject(lastGeneratedReport);
+    });
+  }
 }
 
 document.addEventListener("DOMContentLoaded", () => {
@@ -695,19 +815,51 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 
-  // Result Lookup
+  // Results Lookup Popup Modal & Random Result Generator
+  const resultsModal = document.getElementById("resultsModal");
+  const closeResultsModalBtn = document.getElementById("closeResultsModalBtn");
+
+  function openResultsModal() {
+    if (!resultsModal) return;
+    resultsModal.classList.add("open");
+    resultsModal.setAttribute("aria-hidden", "false");
+    document.body.style.overflow = "hidden";
+    document.getElementById("navLinks").classList.remove("open");
+  }
+
+  function closeResultsModal() {
+    if (!resultsModal) return;
+    resultsModal.classList.remove("open");
+    resultsModal.setAttribute("aria-hidden", "true");
+    document.body.style.overflow = "";
+  }
+
+  document.querySelectorAll(".open-results-trigger").forEach((btn) => {
+    btn.addEventListener("click", openResultsModal);
+  });
+
+  if (closeResultsModalBtn) {
+    closeResultsModalBtn.addEventListener("click", closeResultsModal);
+  }
+
+  if (resultsModal) {
+    resultsModal.addEventListener("click", (e) => {
+      if (e.target === resultsModal) closeResultsModal();
+    });
+  }
+
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && resultsModal && resultsModal.classList.contains("open")) {
+      closeResultsModal();
+    }
+  });
+
   document.getElementById("resultLookupForm").addEventListener("submit", (e) => {
     e.preventDefault();
     const code = document.getElementById("patientCodeInput").value.trim().toUpperCase();
-    renderReport(code);
-  });
-
-  document.querySelectorAll(".demo-code-chip").forEach((chip) => {
-    chip.addEventListener("click", () => {
-      const code = chip.getAttribute("data-code");
-      document.getElementById("patientCodeInput").value = code;
-      renderReport(code);
-    });
+    const nid = document.getElementById("patientNidInput").value.trim();
+    lastGeneratedReport = generateRandomReport(code, nid);
+    renderReportObject(lastGeneratedReport);
   });
 
   // Cart Drawer

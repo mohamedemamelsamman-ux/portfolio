@@ -166,6 +166,12 @@ button, input, select { font-family: inherit; font-size: inherit; }
 
 .nav-link:hover { color: var(--primary); }
 
+.nav-btn-link {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+}
+
 .nav-actions {
   display: flex;
   align-items: center;
@@ -1052,6 +1058,94 @@ html[dir="rtl"] .cart-drawer { transform: translateX(-100%); }
 .footer-links { display: flex; flex-wrap: wrap; gap: 18px; font-size: 0.88rem; font-weight: 700; }
 .footer-links a:hover { color: #5eead4; }
 
+/* Results Lookup Popup Modal */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  background: rgba(15, 23, 42, 0.65);
+  backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease;
+}
+
+.modal-overlay.open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.modal-box {
+  width: 100%;
+  max-width: 920px;
+  max-height: 90vh;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  transform: translateY(20px) scale(0.98);
+  transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.modal-overlay.open .modal-box {
+  transform: translateY(0) scale(1);
+}
+
+.modal-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 20px 26px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+}
+
+.modal-title {
+  font-size: 1.35rem;
+  font-weight: 900;
+}
+
+.modal-close-btn {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--text);
+  font-size: 1.1rem;
+  font-weight: 800;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.modal-close-btn:hover {
+  background: var(--danger);
+  border-color: var(--danger);
+  color: #fff;
+}
+
+.modal-body {
+  padding: 24px 26px;
+  overflow-y: auto;
+}
+
+.demo-hint {
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px dashed var(--border);
+  font-size: 0.83rem;
+  font-weight: 700;
+  color: var(--primary-dark);
+}
+
 /* Responsive */
 @media (max-width: 1024px) {
   .hero-grid, .booking-layout { grid-template-columns: 1fr; }
@@ -1077,11 +1171,22 @@ html[dir="rtl"] .cart-drawer { transform: translateX(-100%); }
   .hero-slider { height: 300px; }
   .lookup-form, .form-row, .tests-grid, .packages-grid, .branches-grid { grid-template-columns: 1fr; }
   .hero-stats { grid-template-columns: repeat(2, 1fr); }
+  .modal-head, .modal-body { padding: 16px; }
 }
 
 @media print {
   .no-print { display: none !important; }
   body { background: #fff !important; }
-  .section { padding: 0 !important; }
+  .modal-overlay {
+    position: static !important;
+    background: #fff !important;
+    padding: 0 !important;
+  }
+  .modal-box {
+    max-height: none !important;
+    border: none !important;
+    box-shadow: none !important;
+  }
+  .modal-body { padding: 0 !important; overflow: visible !important; }
   .report-sheet { border: none !important; box-shadow: none !important; padding: 0 !important; }
 }

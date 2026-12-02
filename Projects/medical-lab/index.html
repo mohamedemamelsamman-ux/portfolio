@@ -39,11 +39,11 @@
       </a>
 
       <nav class="nav-links" id="navLinks">
-        <a href="#results" class="nav-link" data-i18n="nav.results">نتائج التحاليل</a>
         <a href="#tests" class="nav-link" data-i18n="nav.tests">دليل التحاليل</a>
         <a href="#packages" class="nav-link" data-i18n="nav.packages">الباقات</a>
         <a href="#booking" class="nav-link" data-i18n="nav.booking">حجز زيارة منزلية</a>
         <a href="#branches" class="nav-link" data-i18n="nav.branches">الفروع</a>
+        <button type="button" class="nav-link nav-btn-link open-results-trigger" data-i18n="nav.results">نتائج التحاليل</button>
       </nav>
 
       <div class="nav-actions">
@@ -58,7 +58,7 @@
           </svg>
           <span class="cart-count" id="cartCount">0</span>
         </button>
-        <a href="#results" class="btn btn-primary btn-sm hide-mobile" data-i18n="nav.cta">استعلام النتيجة</a>
+        <button type="button" class="btn btn-primary btn-sm hide-mobile open-results-trigger" data-i18n="nav.cta">استعلام النتيجة</button>
         <button type="button" class="mobile-toggle" id="mobileToggle" aria-label="Menu">☰</button>
       </div>
     </div>
@@ -79,12 +79,12 @@
           </p>
 
           <div class="hero-actions">
-            <a href="#results" class="btn btn-primary">
+            <button type="button" class="btn btn-primary open-results-trigger">
               <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                 <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
               </svg>
               <span data-i18n="hero.ctaResult">استعلم عن نتيجتك الآن</span>
-            </a>
+            </button>
             <a href="#booking" class="btn btn-secondary">
               <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                 <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/>
@@ -155,42 +155,8 @@
       </div>
     </section>
 
-    <!-- Result Lookup Portal -->
-    <section class="section section-tint" id="results">
-      <div class="container">
-        <div class="section-head no-print">
-          <span class="section-tag" data-i18n="res.tag">النتائج الإلكترونية</span>
-          <h2 class="section-title" data-i18n="res.title">استعلام فوري عن نتائج التحاليل</h2>
-          <p class="section-sub" data-i18n="res.sub">أدخل رقم الملف أو كود التحليل المطبوع على إيصال الاستلام لعرض وطباعة تقريرك الطبي المعتمد</p>
-        </div>
-
-        <div class="result-lookup-card no-print">
-          <form id="resultLookupForm" class="lookup-form">
-            <div class="input-group">
-              <label for="patientCodeInput" data-i18n="res.codeLabel">كود التحليل (Sample ID)</label>
-              <input type="text" id="patientCodeInput" placeholder="LAB-2026-101" value="LAB-2026-101" dir="ltr" required />
-            </div>
-            <div class="input-group">
-              <label for="patientPhoneInput" data-i18n="res.phoneLabel">آخر 4 أرقام من الهاتف (اختياري للتجربة)</label>
-              <input type="text" id="patientPhoneInput" placeholder="6860" value="6860" dir="ltr" />
-            </div>
-            <button type="submit" class="btn btn-primary lookup-submit" data-i18n="res.btn">عرض التقرير الطبي</button>
-          </form>
-
-          <div class="quick-demo-codes">
-            <span data-i18n="res.tryDemo">أكواد تجريبية جاهزة:</span>
-            <button type="button" class="demo-code-chip" data-code="LAB-2026-101">LAB-2026-101 (فحص شامل طبيعي)</button>
-            <button type="button" class="demo-code-chip" data-code="LAB-2026-102">LAB-2026-102 (متابعة سكر وفيتامينات)</button>
-          </div>
-        </div>
-
-        <!-- Rendered Lab Report Sheet (Printable) -->
-        <div class="report-sheet" id="reportSheet"></div>
-      </div>
-    </section>
-
     <!-- Interactive Test Catalog & Price Estimator -->
-    <section class="section no-print" id="tests">
+    <section class="section section-tint no-print" id="tests">
       <div class="container">
         <div class="section-head">
           <span class="section-tag" data-i18n="tests.tag">دليل الفحوصات والأسعار</span>
@@ -219,7 +185,7 @@
     </section>
 
     <!-- Health Packages -->
-    <section class="section section-tint no-print" id="packages">
+    <section class="section no-print" id="packages">
       <div class="container">
         <div class="section-head">
           <span class="section-tag" data-i18n="pkg.tag">باقات مخفضة</span>
@@ -232,7 +198,7 @@
     </section>
 
     <!-- Home Visit & Branch Booking -->
-    <section class="section no-print" id="booking">
+    <section class="section section-tint no-print" id="booking">
       <div class="container">
         <div class="booking-layout">
           <div class="booking-info">
@@ -330,7 +296,7 @@
     </section>
 
     <!-- Branches -->
-    <section class="section section-tint no-print" id="branches">
+    <section class="section no-print" id="branches">
       <div class="container">
         <div class="section-head">
           <span class="section-tag" data-i18n="br.tag">شبكة فروعنا</span>
@@ -405,12 +371,47 @@
       </div>
       <div class="footer-links">
         <a href="../../index.html" data-i18n="footer.portfolio">البورتفوليو الرئيسي</a>
-        <a href="#results" data-i18n="nav.results">نتائج التحاليل</a>
+        <a href="javascript:void(0)" class="open-results-trigger" data-i18n="nav.results">نتائج التحاليل</a>
         <a href="#tests" data-i18n="nav.tests">دليل التحاليل</a>
         <a href="#booking" data-i18n="nav.booking">احجز الآن</a>
       </div>
     </div>
   </footer>
+
+  <!-- Results Lookup Popup Modal -->
+  <div class="modal-overlay" id="resultsModal" aria-hidden="true" role="dialog" aria-modal="true">
+    <div class="modal-box">
+      <div class="modal-head no-print">
+        <div>
+          <span class="section-tag" style="margin-bottom:4px;" data-i18n="res.tag">النتائج الإلكترونية</span>
+          <h2 class="modal-title" data-i18n="res.title">استعلام فوري عن نتائج التحاليل</h2>
+        </div>
+        <button type="button" class="modal-close-btn" id="closeResultsModalBtn" aria-label="Close">✕</button>
+      </div>
+
+      <div class="modal-body">
+        <div class="result-lookup-card no-print">
+          <form id="resultLookupForm" class="lookup-form">
+            <div class="input-group">
+              <label for="patientCodeInput" data-i18n="res.codeLabel">كود التحليل (اختياري للتجربة)</label>
+              <input type="text" id="patientCodeInput" placeholder="مثال: LAB-2026-101" dir="ltr" />
+            </div>
+            <div class="input-group">
+              <label for="patientNidInput" data-i18n="res.nidLabel">رقم البطاقة القومية (اختياري للتجربة)</label>
+              <input type="text" id="patientNidInput" placeholder="مثال: 29503250100123" dir="ltr" maxlength="14" />
+            </div>
+            <button type="submit" class="btn btn-primary lookup-submit" data-i18n="res.btn">عرض النتيجة</button>
+          </form>
+          <p class="demo-hint" data-i18n="res.demoHint">
+            💡 يمكنك ترك الخانات فارغة والضغط على "عرض النتيجة" مباشرة لعرض تقرير طبي تجريبي عشوائي.
+          </p>
+        </div>
+
+        <!-- Rendered Random Lab Report Sheet (Printable) -->
+        <div class="report-sheet" id="reportSheet" hidden></div>
+      </div>
+    </div>
+  </div>
 
   <script src="js/app.js"></script>
 </body>
