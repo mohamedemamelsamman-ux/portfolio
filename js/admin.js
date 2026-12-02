@@ -336,12 +336,25 @@ window.getPortfolioData = function () {
       ) {
         parsed.showcaseProjects = defaults.showcaseProjects;
         localStorage.setItem("me_portfolio_cms_data", JSON.stringify(parsed));
-      } else if (!parsed.showcaseProjects.some((p) => p.id === "sc-redtrix")) {
-        const redtrixProj = defaults.showcaseProjects.find((p) => p.id === "sc-redtrix");
-        if (redtrixProj) {
-          parsed.showcaseProjects.push(redtrixProj);
-          localStorage.setItem("me_portfolio_cms_data", JSON.stringify(parsed));
+      } else {
+        if (!parsed.showcaseProjects.some((p) => p.id === "sc-redtrix")) {
+          const redtrixProj = defaults.showcaseProjects.find((p) => p.id === "sc-redtrix");
+          if (redtrixProj) parsed.showcaseProjects.push(redtrixProj);
         }
+        if (!parsed.showcaseProjects.some((p) => p.id === "sc-sufra")) {
+          const sufraProj = defaults.showcaseProjects.find((p) => p.id === "sc-sufra");
+          if (sufraProj) parsed.showcaseProjects.push(sufraProj);
+        }
+        const creatorDefault = defaults.showcaseProjects.find((p) => p.id === "sc-creator");
+        const creatorIdx = parsed.showcaseProjects.findIndex((p) => p.id === "sc-creator");
+        if (creatorDefault) {
+          if (creatorIdx === -1) {
+            parsed.showcaseProjects.push(creatorDefault);
+          } else if (!parsed.showcaseProjects[creatorIdx].category || !parsed.showcaseProjects[creatorIdx].desc) {
+            parsed.showcaseProjects[creatorIdx] = creatorDefault;
+          }
+        }
+        localStorage.setItem("me_portfolio_cms_data", JSON.stringify(parsed));
       }
       return parsed;
     }

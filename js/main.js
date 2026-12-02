@@ -835,17 +835,22 @@ document.addEventListener("DOMContentLoaded", () => {
     const dotsWrap = document.getElementById("projectsCarouselDots");
     if (!track) return;
 
-    track.innerHTML = items
+    track.innerHTML = (items || [])
       .map((item) => {
         const isInternalAnchor = (item.url || "").startsWith("#");
         const targetAttr = isInternalAnchor ? "" : 'target="_blank" rel="noopener noreferrer"';
         const ctaText = (item.cta && item.cta[lang]) || (lang === "ar" ? "معاينة المشروع" : "Open Project");
+        const titleText = (item.title && (item.title[lang] || item.title.ar || item.title.en)) || "";
+        const catObj = item.category || item.subtitle || {};
+        const catText = catObj[lang] || catObj.ar || catObj.en || "";
+        const descObj = item.desc || item.description || {};
+        const descText = descObj[lang] || descObj.ar || descObj.en || "";
 
         return `
         <div class="carousel-slide">
           <article class="showcase-card">
             <div class="showcase-thumb">
-              <img src="${escapeHtml(item.image)}" alt="${escapeHtml(item.title[lang])}" loading="lazy" />
+              <img src="${escapeHtml(item.image || "")}" alt="${escapeHtml(titleText)}" loading="lazy" />
               ${
                 item.badge && item.badge[lang]
                   ? `<span class="showcase-live-badge">${escapeHtml(item.badge[lang])}</span>`
@@ -853,13 +858,13 @@ document.addEventListener("DOMContentLoaded", () => {
               }
             </div>
             <div class="showcase-body">
-              <span class="showcase-cat">${escapeHtml(item.category[lang])}</span>
-              <h3 class="showcase-title">${escapeHtml(item.title[lang])}</h3>
-              <p class="showcase-desc">${escapeHtml(item.desc[lang])}</p>
+              <span class="showcase-cat">${escapeHtml(catText)}</span>
+              <h3 class="showcase-title">${escapeHtml(titleText)}</h3>
+              <p class="showcase-desc">${escapeHtml(descText)}</p>
               <div class="showcase-tech">
                 ${(item.tech || []).map((t) => `<span dir="ltr">${escapeHtml(t)}</span>`).join("")}
               </div>
-              <a href="${escapeHtml(item.url)}" ${targetAttr} class="showcase-link-btn">
+              <a href="${escapeHtml(item.url || "#")}" ${targetAttr} class="showcase-link-btn">
                 <span>${escapeHtml(ctaText)}</span>
                 <svg class="icon icon-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
                   <line x1="5" y1="12" x2="19" y2="12"></line>

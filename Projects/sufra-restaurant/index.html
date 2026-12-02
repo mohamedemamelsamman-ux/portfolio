@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>سُفرة جريل | SUFRA Grillhouse — مطعم مشويات وأطباق فاخرة</title>
+  <meta name="description" content="لاندنج بيدج مطعم سُفرة جريل — قائمة طعام تفاعلية، عروض الصواني والولائم، طلب أونلاين، وحجز طاولات مسبق." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=Playfair+Display:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <!-- Portfolio Demo Bar -->
+  <div class="demo-bar">
+    <div class="container demo-bar-inner">
+      <div class="demo-bar-text">
+        <span class="demo-badge" data-i18n="demo.badge">نموذج لاندنج بيدج مطعم</span>
+        <span data-i18n="demo.desc">تصميم وتطوير واجهة مطعم ومنيو تفاعلي وحجز طاولات — بواسطة م. محمد إمام السمان</span>
+      </div>
+      <a href="../../index.html#live-projects" class="demo-back-link" data-i18n="demo.back">← العودة للبورتفوليو</a>
+    </div>
+  </div>
+
+  <!-- Navbar -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="#hero" class="brand">
+        <div class="brand-emblem">🔥</div>
+        <div class="brand-text">
+          <strong data-i18n="brand.name">سُفرة جريل</strong>
+          <small>SUFRA GRILLHOUSE</small>
+        </div>
+      </a>
+
+      <nav class="nav-links" id="navLinks">
+        <a href="#menu" class="nav-link" data-i18n="nav.menu">قائمة الطعام</a>
+        <a href="#platters" class="nav-link" data-i18n="nav.platters">صواني وعروض</a>
+        <a href="#reservation" class="nav-link" data-i18n="nav.reserve">حجز طاولة</a>
+        <a href="#branches" class="nav-link" data-i18n="nav.branches">الفروع والأجواء</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button type="button" class="btn-ghost" id="langBtn" title="Switch Language">
+          <span id="langText">EN</span>
+        </button>
+        <button type="button" class="cart-btn" id="openCartBtn" aria-label="Order Cart">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/>
+            <path d="M16 10a4 4 0 0 1-8 0"/>
+          </svg>
+          <span class="cart-badge" id="cartBadge">0</span>
+        </button>
+        <a href="#reservation" class="btn btn-primary btn-sm hide-mobile" data-i18n="nav.cta">احجز طاولتك</a>
+        <button type="button" class="mobile-toggle" id="mobileToggle" aria-label="Menu">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section + Food & Ambiance Slider -->
+    <section class="hero" id="hero">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <div class="hero-pill">
+            <span>★ 4.9</span>
+            <span data-i18n="hero.pill">مشويات على الفحم والحطب • أجواء عائلية فاخرة</span>
+          </div>
+          <h1 class="hero-title" data-i18n="hero.title">مذاق المشويات الأصيل على نار الحطب</h1>
+          <p class="hero-desc" data-i18n="hero.desc">
+            نختار أجود قطعيات اللحوم الطازجة يومياً لنقدم لك تجربة طعام استثنائية بين المشويات الفاخرة، البرجر الحرفي، والمقبلات الشرقية — اطلب أونلاين أو احجز طاولتك الآن.
+          </p>
+
+          <div class="hero-actions">
+            <a href="#menu" class="btn btn-primary">
+              <span data-i18n="hero.ctaMenu">استكشف المنيو</span>
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/>
+              </svg>
+            </a>
+            <a href="#reservation" class="btn btn-outline" data-i18n="hero.ctaReserve">احجز طاولتك مسبقاً</a>
+          </div>
+
+          <div class="hero-stats">
+            <div class="stat-box">
+              <strong>+45</strong>
+              <span data-i18n="hero.s1">طبق ومشروب طازج</span>
+            </div>
+            <div class="stat-box">
+              <strong>100%</strong>
+              <span data-i18n="hero.s2">لحوم بلدية طازجة</span>
+            </div>
+            <div class="stat-box">
+              <strong>30 min</strong>
+              <span data-i18n="hero.s3">متوسط توصيل الطلبات</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Hero Slider -->
+        <div class="hero-visual">
+          <div class="hero-slider" id="heroSlider">
+            <div class="slider-track" id="sliderTrack">
+              <div class="slide active">
+                <img src="assets/images/hero-grill.jpg" alt="طبق مشويات على الحطب" />
+                <div class="slide-overlay">
+                  <span class="slide-chip" data-i18n="sl1.chip">توصية الشيف</span>
+                  <h3 data-i18n="sl1.title">صينية سُفرة الملكية على الفحم</h3>
+                  <p data-i18n="sl1.desc">ميداليون ستيك، كباب مشوي، وطماطم مشوية مع خبز التوابل الساخن</p>
+                </div>
+              </div>
+              <div class="slide">
+                <img src="assets/images/signature-burger.jpg" alt="سماش برجر بالجبن" />
+                <div class="slide-overlay">
+                  <span class="slide-chip" data-i18n="sl2.chip">الأكثر طلباً</span>
+                  <h3 data-i18n="sl2.title">دبل سماش برجر بالبصل المكرمل</h3>
+                  <p data-i18n="sl2.desc">خبز بريوش محمص مع شيدر ذائب وبطاطس مقرمشة</p>
+                </div>
+              </div>
+              <div class="slide">
+                <img src="assets/images/cozy-dining.jpg" alt="صالة المطعم الفاخرة" />
+                <div class="slide-overlay">
+                  <span class="slide-chip" data-i18n="sl3.chip">أجواء راقية</span>
+                  <h3 data-i18n="sl3.title">جلسات عائلية ومناسبات خاصة</h3>
+                  <p data-i18n="sl3.desc">إضاءة دافئة ومطبخ مفتوح بتجربة ضيافة لا تُنسى</p>
+                </div>
+              </div>
+            </div>
+            <button type="button" class="slider-btn prev" id="sliderPrev" aria-label="Prev">‹</button>
+            <button type="button" class="slider-btn next" id="sliderNext" aria-label="Next">›</button>
+            <div class="slider-dots" id="sliderDots">
+              <button type="button" class="dot active" data-idx="0"></button>
+              <button type="button" class="dot" data-idx="1"></button>
+              <button type="button" class="dot" data-idx="2"></button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Menu -->
+    <section class="section" id="menu">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-tag" data-i18n="menu.tag">منيو سُفرة</span>
+          <h2 class="section-title" data-i18n="menu.title">قائمة الطعام والمشويات</h2>
+          <p class="section-sub" data-i18n="menu.sub">اختر أطباقك المفضلة وأضفها للسلة لطلب الدليفري أو الاستلام من الفرع</p>
+        </div>
+
+        <div class="menu-toolbar">
+          <div class="search-wrap">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+            </svg>
+            <input type="text" id="menuSearch" placeholder="ابحث عن طبق (ستيك، كباب، برجر، كنافة...)..." />
+          </div>
+          <div class="cat-filters" id="catFilters">
+            <button type="button" class="cat-btn active" data-cat="all" data-i18n="cat.all">الكل</button>
+            <button type="button" class="cat-btn" data-cat="grill" data-i18n="cat.grill">المشويات</button>
+            <button type="button" class="cat-btn" data-cat="burgers" data-i18n="cat.burgers">البرجر</button>
+            <button type="button" class="cat-btn" data-cat="starters" data-i18n="cat.starters">مقبلات وسلطات</button>
+            <button type="button" class="cat-btn" data-cat="desserts" data-i18n="cat.desserts">مشروبات وحلويات</button>
+          </div>
+        </div>
+
+        <div class="menu-grid" id="menuGrid"></div>
+      </div>
+    </section>
+
+    <!-- Family Platters & Combos -->
+    <section class="section section-alt" id="platters">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-tag" data-i18n="plt.tag">صواني العيلة</span>
+          <h2 class="section-title" data-i18n="plt.title">عروض الولائم والصواني المشتركة</h2>
+          <p class="section-sub" data-i18n="plt.sub">صواني جاهزة للعائلات والتجمعات تشمل الأرز، السلطات، والخبز الساخن</p>
+        </div>
+        <div class="platters-grid" id="plattersGrid"></div>
+      </div>
+    </section>
+
+    <!-- Table Reservation Section -->
+    <section class="section" id="reservation">
+      <div class="container">
+        <div class="reserve-layout">
+          <div class="reserve-visual">
+            <div class="ambiance-card">
+              <img src="assets/images/cozy-dining.jpg" alt="Sufra Dining Room" />
+              <div class="ambiance-info">
+                <span class="section-tag" data-i18n="resv.badge">ضيافة مميزة</span>
+                <h3 data-i18n="resv.sideTitle">احجز طاولتك بدون انتظار</h3>
+                <p data-i18n="resv.sideDesc">سواء لعشاء عائلي دافئ، احتفال عيد ميلاد، أو غداء عمل — جهزنا لك أفضل الجلسات الداخلية والتراس.</p>
+                <div class="hours-pill" data-i18n="resv.hours">🕒 يومياً من 12:00 ظهراً حتى 2:00 بعد منتصف الليل</div>
+              </div>
+            </div>
+          </div>
+
+          <form class="reserve-form-card" id="reserveForm">
+            <h2 class="form-heading" data-i18n="resv.formTitle">🍽️ حجز طاولة أونلاين</h2>
+            <div class="form-row">
+              <div class="input-group">
+                <label for="resName" data-i18n="resv.name">الاسم</label>
+                <input type="text" id="resName" required placeholder="مثال: طارق نبيل" />
+              </div>
+              <div class="input-group">
+                <label for="resPhone" data-i18n="resv.phone">رقم الهاتف</label>
+                <input type="tel" id="resPhone" required placeholder="01xxxxxxxxx" dir="ltr" />
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="input-group">
+                <label for="resDate" data-i18n="resv.date">تاريخ الحجز</label>
+                <input type="date" id="resDate" required />
+              </div>
+              <div class="input-group">
+                <label for="resTime" data-i18n="resv.time">الموعد</label>
+                <select id="resTime">
+                  <option value="02:00 م">02:00 عصراً</option>
+                  <option value="05:00 م">05:00 مساءً</option>
+                  <option value="08:00 م" selected>08:00 مساءً</option>
+                  <option value="10:30 م">10:30 مساءً</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="input-group">
+                <label for="resGuests" data-i18n="resv.guests">عدد الأفراد</label>
+                <select id="resGuests">
+                  <option value="2">2 أفراد</option>
+                  <option value="4" selected>4 أفراد</option>
+                  <option value="6">6 أفراد</option>
+                  <option value="8+">8+ أفراد (طاولة عائلية)</option>
+                </select>
+              </div>
+              <div class="input-group">
+                <label for="resSeating" data-i18n="resv.seating">مكان الجلوس</label>
+                <select id="resSeating">
+                  <option value="الصالة الداخلية الهادئة">الصالة الداخلية الهادئة</option>
+                  <option value="التراس الخارجي المفتوح">التراس الخارجي المفتوح</option>
+                  <option value="ركن العائلات VIP">ركن العائلات VIP</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="input-group" style="margin-bottom: 18px;">
+              <label for="resNotes" data-i18n="resv.notes">ملاحظات خاصة (اختياري)</label>
+              <input type="text" id="resNotes" placeholder="تجهيز تورتة عيد ميلاد، مقعد أطفال..." />
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-full" data-i18n="resv.submit">تأكيد حجز الطاولة الآن</button>
+            <div class="reserve-confirm" id="reserveConfirm" hidden></div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- Branches & Reviews -->
+    <section class="section section-alt" id="branches">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-tag" data-i18n="br.tag">موقعنا وضيوفنا</span>
+          <h2 class="section-title" data-i18n="br.title">فروع سُفرة جريل وتقييمات الزوار</h2>
+        </div>
+
+        <div class="branches-reviews-grid">
+          <article class="info-card">
+            <span class="mini-tag" data-i18n="br.b1tag">الفرع الرئيسي</span>
+            <h3 data-i18n="br.b1">فرع الزمالك — إطلالة النيل</h3>
+            <p data-i18n="br.b1a">18 شارع البرازيل — الزمالك، القاهرة</p>
+            <small data-i18n="br.hours">يومياً 12:00 ظ – 2:00 ص</small>
+          </article>
+          <article class="info-card">
+            <span class="mini-tag" data-i18n="br.b2tag">جديد</span>
+            <h3 data-i18n="br.b2">فرع الشيخ زايد — أركان بلازا</h3>
+            <p data-i18n="br.b2a">مدخل 2 الشيخ زايد — الجيزة</p>
+            <small data-i18n="br.hours">يومياً 12:00 ظ – 2:00 ص</small>
+          </article>
+          <article class="info-card review-card">
+            <div class="stars">★★★★★</div>
+            <p data-i18n="br.rev1">"أفضل تجربة ستيك ومشويات جربتها، اللحمة دايبة والخدمة سريعة جداً والمكان شيك للغاية."</p>
+            <strong data-i18n="br.rev1n">— م. كريم حسن</strong>
+          </article>
+          <article class="info-card review-card">
+            <div class="stars">★★★★★</div>
+            <p data-i18n="br.rev2">"السماش برجر وصواني العيلة طعمهم خرافي والطلب وصل سخن في أقل من نصف ساعة."</p>
+            <strong data-i18n="br.rev2n">— أ. سلمى طارق</strong>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Order Cart Drawer -->
+  <div class="drawer-backdrop" id="cartBackdrop"></div>
+  <aside class="cart-drawer" id="cartDrawer" aria-hidden="true">
+    <div class="drawer-head">
+      <h3 data-i18n="cart.title">سلة طلباتك</h3>
+      <button type="button" class="drawer-close" id="closeCartBtn">✕</button>
+    </div>
+    <div class="drawer-body" id="drawerItems"></div>
+    <div class="drawer-foot">
+      <div class="order-type-row">
+        <label><input type="radio" name="orderType" value="delivery" checked /> <span data-i18n="cart.delivery">توصيل للمنزل</span></label>
+        <label><input type="radio" name="orderType" value="pickup" /> <span data-i18n="cart.pickup">استلام من الفرع</span></label>
+      </div>
+      <div class="drawer-total">
+        <span data-i18n="cart.total">الإجمالي</span>
+        <strong id="drawerTotal">0 ج.م</strong>
+      </div>
+      <button type="button" class="btn btn-primary btn-full" id="confirmOrderBtn" data-i18n="cart.confirm">تأكيد الطلب الآن</button>
+      <div class="order-toast" id="orderToast" hidden></div>
+    </div>
+  </aside>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div>
+        <strong class="footer-brand">🔥 <span data-i18n="brand.name">سُفرة جريل</span> — SUFRA GRILLHOUSE</strong>
+        <p data-i18n="footer.sub">لاندنج بيدج مطعم متكاملة صُممت ونُفذت بواسطة المهندس محمد إمام السمان</p>
+      </div>
+      <div class="footer-links">
+        <a href="../../index.html" data-i18n="footer.portfolio">البورتفوليو الرئيسي</a>
+        <a href="#menu" data-i18n="nav.menu">قائمة الطعام</a>
+        <a href="#platters" data-i18n="nav.platters">صواني وعروض</a>
+        <a href="#reservation" data-i18n="nav.reserve">حجز طاولة</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/app.js"></script>
+</body>
+</html>

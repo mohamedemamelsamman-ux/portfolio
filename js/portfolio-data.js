@@ -1160,6 +1160,34 @@ window.DEFAULT_PORTFOLIO_DATA = {
       "tech": ["E-Commerce UI", "WhatsApp Checkout", "Red & Black Theme", "AR/EN"],
       "url": "Projects/redtrix/index.html",
       "cta": { "ar": "معاينة المتجر لايف", "en": "Open Redtrix Store" }
+    },
+    {
+      "id": "sc-sufra",
+      "image": "Projects/sufra-restaurant/assets/images/hero-grill.jpg",
+      "badge": { "ar": "لاندنج بيدج مطعم", "en": "Restaurant Live Demo" },
+      "category": { "ar": "الضيافة والمطاعم • Grillhouse", "en": "Hospitality • Restaurant" },
+      "title": { "ar": "مطعم سُفرة جريل للمشويات", "en": "SUFRA Grillhouse Restaurant" },
+      "desc": {
+        "ar": "لاندنج بيدج لمطعم فاخر تشمل سلايدر أطباق، منيو تفاعلي بالبحث والفلتر، عروض الصواني، سلة طلبات، ونظام حجز طاولات مسبق.",
+        "en": "Upscale restaurant landing page with dish slider, interactive searchable menu, family platters, order cart drawer, and table reservation form."
+      },
+      "tech": ["Restaurant UI", "Interactive Menu", "Table Booking", "AR/EN"],
+      "url": "Projects/sufra-restaurant/index.html",
+      "cta": { "ar": "معاينة المطعم لايف", "en": "Open Restaurant Demo" }
+    },
+    {
+      "id": "sc-creator",
+      "image": "Projects/creator-hub/assets/images/creator-studio.jpg",
+      "badge": { "ar": "بورتفوليو صناع المحتوى", "en": "Creator Hub Live Demo" },
+      "category": { "ar": "السوشيال ميديا • صناعة المحتوى", "en": "Social Media • Creator Hub" },
+      "title": { "ar": "طارق المنصور — بورتفوليو صانع محتوى", "en": "Tarek El-Mansour — Social Creator Hub" },
+      "desc": {
+        "ar": "بورتفوليو عصري لصناع المحتوى ورواد السوشيال ميديا يربط 8 منصات (يوتيوب، تيك توك، إنستجرام، فيسبوك، X، لينكدإن، سناب شات، تيليجرام) مع نسخ فوري للروابط، معرض فيديوهات، باقات رعاية، ونموذج تعاون للبراندات.",
+        "en": "Modern social media creator & influencer portfolio uniting 8 platforms (YouTube, TikTok, Instagram, Facebook, X, LinkedIn, Snapchat, Telegram) with 1-click link copy, video showcase, media kit packages, and brand collaboration booking."
+      },
+      "tech": ["Creator Hub", "8 Social Links", "Media Kit", "AR/EN"],
+      "url": "Projects/creator-hub/index.html",
+      "cta": { "ar": "معاينة البورتفوليو لايف", "en": "Open Creator Hub Demo" }
     }
   ]
 };
@@ -1185,12 +1213,25 @@ window.getPortfolioData = function () {
       ) {
         parsed.showcaseProjects = defaults.showcaseProjects;
         localStorage.setItem("me_portfolio_cms_data", JSON.stringify(parsed));
-      } else if (!parsed.showcaseProjects.some((p) => p.id === "sc-redtrix")) {
-        const redtrixProj = defaults.showcaseProjects.find((p) => p.id === "sc-redtrix");
-        if (redtrixProj) {
-          parsed.showcaseProjects.push(redtrixProj);
-          localStorage.setItem("me_portfolio_cms_data", JSON.stringify(parsed));
+      } else {
+        if (!parsed.showcaseProjects.some((p) => p.id === "sc-redtrix")) {
+          const redtrixProj = defaults.showcaseProjects.find((p) => p.id === "sc-redtrix");
+          if (redtrixProj) parsed.showcaseProjects.push(redtrixProj);
         }
+        if (!parsed.showcaseProjects.some((p) => p.id === "sc-sufra")) {
+          const sufraProj = defaults.showcaseProjects.find((p) => p.id === "sc-sufra");
+          if (sufraProj) parsed.showcaseProjects.push(sufraProj);
+        }
+        const creatorDefault = defaults.showcaseProjects.find((p) => p.id === "sc-creator");
+        const creatorIdx = parsed.showcaseProjects.findIndex((p) => p.id === "sc-creator");
+        if (creatorDefault) {
+          if (creatorIdx === -1) {
+            parsed.showcaseProjects.push(creatorDefault);
+          } else if (!parsed.showcaseProjects[creatorIdx].category || !parsed.showcaseProjects[creatorIdx].desc) {
+            parsed.showcaseProjects[creatorIdx] = creatorDefault;
+          }
+        }
+        localStorage.setItem("me_portfolio_cms_data", JSON.stringify(parsed));
       }
       return parsed;
     }
