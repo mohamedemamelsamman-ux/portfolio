@@ -1230,6 +1230,20 @@ window.DEFAULT_PORTFOLIO_DATA = {
       "tech": ["Editorial UI", "Color Swatches", "FB Messenger & WA", "AR/EN"],
       "url": "Projects/lune-bags/index.html",
       "cta": { "ar": "معاينة بوتيك الشنط", "en": "Open Handbag Boutique" }
+    },
+    {
+      "id": "sc-veloura",
+      "image": "Projects/veloura-perfumes/assets/images/veloura-cover.svg",
+      "badge": { "ar": "براند عطور • طلب واتساب", "en": "Luxury Perfumes • WhatsApp" },
+      "category": { "ar": "العطور الفاخرة • Maison de Parfum", "en": "Fragrance • Landing Page" },
+      "title": { "ar": "VELOURA — فيلورا للعطور الفاخرة", "en": "VELOURA — Luxury Fragrance House" },
+      "desc": {
+        "ar": "لاندنج بيدج داكنة أنيقة لبراند عطور فاخرة تعرض الزجاجات بالألوان والتركيز، اختيار الحجم (50/100 مل)، زر واتساب مخصص لكل عطر برسالة تلقائية باسمه، وقسم عروض وباقات التوفير.",
+        "en": "Nocturnal emerald & champagne-gold luxury perfume storefront featuring 50ml/100ml sizing, per-bottle auto-prefilled WhatsApp order links, exclusive duo bundles, and scent gift concierge."
+      },
+      "tech": ["Perfume UI", "Per-Item WhatsApp", "Size Toggle", "AR/EN"],
+      "url": "Projects/veloura-perfumes/index.html",
+      "cta": { "ar": "معاينة براند العطور", "en": "Open Perfume Maison" }
     }
   ]
 };
@@ -1284,6 +1298,10 @@ window.getPortfolioData = function () {
         if (!parsed.showcaseProjects.some((p) => p.id === "sc-lune-bags")) {
           const luneProj = defaults.showcaseProjects.find((p) => p.id === "sc-lune-bags");
           if (luneProj) parsed.showcaseProjects.push(luneProj);
+        }
+        if (!parsed.showcaseProjects.some((p) => p.id === "sc-veloura")) {
+          const velouraProj = defaults.showcaseProjects.find((p) => p.id === "sc-veloura");
+          if (velouraProj) parsed.showcaseProjects.push(velouraProj);
         }
         localStorage.setItem("me_portfolio_cms_data", JSON.stringify(parsed));
       }

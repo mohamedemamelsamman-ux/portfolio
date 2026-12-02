@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VELOURA | فيلورا للعطور الفاخرة — اطلب الآن عبر واتساب</title>
+  <meta name="description" content="فيلورا للعطور الفاخرة — عطور فرنسية وشرقية بتركيز Extrait de Parfum، عروض حصرية وطلب مباشر عبر واتساب." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <!-- Demo Back Bar -->
+  <div class="portfolio-demo-bar">
+    <a href="../../index.html#live-projects" class="demo-back-link">
+      <span>←</span>
+      <span data-i18n="demo.back">العودة لمعرض مشاريع م. محمد إمام</span>
+    </a>
+    <span class="demo-badge" data-i18n="demo.badge">براند عطور وطلب واتساب • مشروع #8</span>
+  </div>
+
+  <!-- Translucent Luxury Navbar -->
+  <header class="maison-header">
+    <div class="container header-inner">
+      <a href="#hero" class="maison-brand">
+        <span class="brand-crest" dir="ltr">VELOURA</span>
+        <small data-i18n="brand.sub">MAISON DE PARFUM</small>
+      </a>
+
+      <nav class="maison-nav" id="maisonNav">
+        <a href="#features" data-i18n="nav.features">المميزات</a>
+        <a href="#perfumes" data-i18n="nav.perfumes">العطور</a>
+        <a href="#offers" data-i18n="nav.offers">العروض</a>
+        <a href="#contact" data-i18n="nav.contact">تواصل معنا</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="lang-switch" id="langSwitchBtn">EN</button>
+        <a href="#perfumes" class="btn btn-gold btn-sm" data-i18n="nav.orderNow">اطلب عطرك</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ==================== HERO SECTION ==================== -->
+    <section class="hero-section" id="hero">
+      <div class="hero-glow"></div>
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <span class="hero-eyebrow" dir="ltr">EXTRAIT DE PARFUM • 25% OIL CONCENTRATION</span>
+          <h1 class="hero-title" data-i18n="hero.title">
+            عطور توقّع حضورك.. وتبقى في الذاكرة طوال اليوم.
+          </h1>
+          <p class="hero-desc" data-i18n="hero.desc">
+            مجموعة فيلورا للعطور المميزة تجمع بين فخامة العود والعنبر ونعومة النفحات الفرنسية، بثبات يدوم حتى 24 ساعة. اختر عطرك المفضل واطلبه مباشرة على واتساب في ثوانٍ.
+          </p>
+
+          <div class="hero-cta-group">
+            <a href="#perfumes" class="btn btn-gold" data-i18n="hero.ctaCatalog">تصفح مجموعة العطور</a>
+            <button type="button" class="btn btn-whatsapp-outline" id="heroQuickWaBtn">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+              </svg>
+              <span data-i18n="hero.ctaWa">اطلب عبر واتساب الآن</span>
+            </button>
+          </div>
+
+          <div class="hero-stats">
+            <div><strong dir="ltr">24h+</strong><span data-i18n="hero.s1">ثبات وفوحان مضمون</span></div>
+            <div><strong dir="ltr">25%</strong><span data-i18n="hero.s2">تركيز زيت فرنسي نقي</span></div>
+            <div><strong dir="ltr">100%</strong><span data-i18n="hero.s3">توصيل ودفع عند الاستلام</span></div>
+          </div>
+        </div>
+
+        <div class="hero-bottle-stage">
+          <div class="hero-bottle-frame">
+            <img src="assets/images/veloura-cover.svg" alt="VELOURA Oud Elixir Signature Perfume" />
+            <div class="hero-bottle-tag">
+              <span dir="ltr">SIGNATURE #01</span>
+              <strong data-i18n="hero.sigLabel">عود إليكسير الملكي — 100 مل</strong>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PRODUCT FEATURES (مميزات المنتجات) ==================== -->
+    <section class="section features-section" id="features">
+      <div class="container">
+        <div class="section-head centered">
+          <span class="section-kicker" dir="ltr">WHY VELOURA</span>
+          <h2 class="section-title" data-i18n="feat.title">لماذا يختار عملاؤنا عطور فيلورا؟</h2>
+        </div>
+
+        <div class="features-grid" id="featuresGrid"></div>
+      </div>
+    </section>
+
+    <!-- ==================== PERFUMES CATALOG (منتجات العطور + زر واتساب لكل منتج) ==================== -->
+    <section class="section catalog-section" id="perfumes">
+      <div class="container">
+        <div class="section-head split">
+          <div>
+            <span class="section-kicker" dir="ltr">THE COLLECTION</span>
+            <h2 class="section-title" data-i18n="cat.title">تشكيلة العطور الفاخرة</h2>
+            <p class="section-sub" data-i18n="cat.sub">
+              اختر الحجم المناسب واضغط على زر واتساب أسفل أي عطر لإرسال طلبك مباشرة باسم العطر وسعره.
+            </p>
+          </div>
+          <div class="family-filters" id="familyFilters"></div>
+        </div>
+
+        <div class="perfumes-grid" id="perfumesGrid"></div>
+      </div>
+    </section>
+
+    <!-- ==================== EXCLUSIVE OFFERS (قسم العروض) ==================== -->
+    <section class="section offers-section" id="offers">
+      <div class="container">
+        <div class="section-head centered">
+          <span class="section-kicker" dir="ltr">LIMITED OFFERS &amp; BUNDLES</span>
+          <h2 class="section-title" data-i18n="offers.title">عروض وباقات التوفير الحصرية</h2>
+          <p class="section-sub" data-i18n="offers.sub">
+            استفد بباقات العطور المزدوجة وصناديق الهدايا الملكية مع شحن مجاني واطلبها بضغطة واحدة.
+          </p>
+        </div>
+
+        <div class="offers-grid" id="offersGrid"></div>
+      </div>
+    </section>
+
+    <!-- ==================== BRAND CONTACT & GIFT REQUEST ==================== -->
+    <section class="section contact-section" id="contact">
+      <div class="container contact-grid">
+        <div class="brand-contact-card">
+          <span class="section-kicker" dir="ltr">CONCIERGE &amp; CONTACT</span>
+          <h2 class="section-title" data-i18n="contact.title">تواصل مع دار فيلورا للعطور</h2>
+          <p class="contact-desc" data-i18n="contact.desc">
+            فريقنا جاهز لمساعدتك في اختيار العطر الأنسب لذوقك أو تجهيز هدية خاصة مع كارت إهداء مجاني.
+          </p>
+
+          <div class="contact-rows">
+            <a href="https://wa.me/201000009911" target="_blank" rel="noopener noreferrer" class="c-row" id="brandWaDirect">
+              <span>💬</span>
+              <div>
+                <small data-i18n="contact.waTitle">واتساب الطلبات والاستشارات</small>
+                <strong dir="ltr" id="brandPhoneDisplay">+20 100 000 9911</strong>
+              </div>
+            </a>
+            <div class="c-row">
+              <span>📍</span>
+              <div>
+                <small data-i18n="contact.locTitle">الشحن والاستلام</small>
+                <strong data-i18n="contact.locVal">القاهرة الجديدة — وشحن سريع لجميع المحافظات</strong>
+              </div>
+            </div>
+            <div class="c-row">
+              <span>🕒</span>
+              <div>
+                <small data-i18n="contact.hoursTitle">ساعات خدمة العملاء</small>
+                <strong dir="ltr">10:00 AM – 12:00 AM</strong>
+              </div>
+            </div>
+          </div>
+
+          <div class="social-pills">
+            <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer">Instagram</a>
+            <a href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer">Facebook</a>
+            <a href="https://www.tiktok.com/" target="_blank" rel="noopener noreferrer">TikTok</a>
+          </div>
+        </div>
+
+        <form class="gift-concierge-form" id="conciergeForm">
+          <h3 data-i18n="concierge.title">اطلب ترشيح عطر أو توصيل هدية</h3>
+          <p data-i18n="concierge.sub">اختر العطر واكتب اسمك أو رسالة الإهداء ليصل طلبك منسقاً على واتساب:</p>
+
+          <div class="f-group">
+            <label for="conciergePerfume" data-i18n="concierge.pick">اختر العطر أو العرض</label>
+            <select id="conciergePerfume"></select>
+          </div>
+          <div class="f-group">
+            <label for="conciergeName" data-i18n="concierge.name">الاسم</label>
+            <input type="text" id="conciergeName" required placeholder="مثال: أ. كريم طارق" />
+          </div>
+          <div class="f-group">
+            <label for="conciergeAddress" data-i18n="concierge.addr">العنوان / المدينة</label>
+            <input type="text" id="conciergeAddress" required placeholder="مثال: المعادي، القاهرة" />
+          </div>
+          <div class="f-group">
+            <label for="conciergeGiftMsg" data-i18n="concierge.msg">رسالة إهداء أو ملاحظات (اختياري)</label>
+            <textarea id="conciergeGiftMsg" rows="2" placeholder="اكتب جملة لكارت الإهداء أو موعد التوصيل المفضل..."></textarea>
+          </div>
+
+          <button type="submit" class="btn btn-whatsapp-solid" data-i18n="concierge.submit">
+            إرسال الطلب مباشرة على واتساب
+          </button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="maison-footer">
+    <div class="container footer-inner">
+      <p data-i18n="footer.copy">© 2026 VELOURA Maison de Parfum — جميع الحقوق محفوظة.</p>
+      <small data-i18n="footer.note">ملاحظة: يمكن تعديل أسماء وأسعار العطور ورقم الواتساب بسهولة من ملف js/perfumes.js</small>
+    </div>
+  </footer>
+
+  <script src="js/perfumes.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

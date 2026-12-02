@@ -1,0 +1,39 @@
+<svg viewBox="0 0 800 520" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="VELOURA Maison de Parfum">
+  <defs>
+    <radialGradient id="amberHalo" cx="50%" cy="48%" r="45%">
+      <stop offset="0%" stop-color="rgba(212,175,99,0.45)"/>
+      <stop offset="60%" stop-color="rgba(212,175,99,0.08)"/>
+      <stop offset="100%" stop-color="rgba(13,20,18,0)"/>
+    </radialGradient>
+    <linearGradient id="glassBottle" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f5d98e"/>
+      <stop offset="45%" stop-color="#c48a3a"/>
+      <stop offset="100%" stop-color="#6b3e14"/>
+    </linearGradient>
+    <linearGradient id="goldCap" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#9b722b"/>
+      <stop offset="50%" stop-color="#f4dca0"/>
+      <stop offset="100%" stop-color="#9b722b"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="520" fill="#0d1412"/>
+  <circle cx="400" cy="260" r="240" fill="url(#amberHalo)"/>
+  <!-- Podium Shadow -->
+  <ellipse cx="400" cy="436" rx="140" ry="18" fill="rgba(0,0,0,0.65)"/>
+  <!-- Outer Crystal Frame -->
+  <rect x="292" y="176" width="216" height="248" rx="18" fill="rgba(255,255,255,0.08)" stroke="rgba(244,220,160,0.55)" stroke-width="2.5"/>
+  <!-- Perfume Liquid -->
+  <rect x="308" y="196" width="184" height="210" rx="12" fill="url(#glassBottle)"/>
+  <!-- Glass Highlight -->
+  <rect x="318" y="204" width="20" height="192" rx="8" fill="rgba(255,255,255,0.22)"/>
+  <!-- Neck & Heavy Gold Cap -->
+  <rect x="374" y="150" width="52" height="26" fill="url(#goldCap)"/>
+  <rect x="356" y="92" width="88" height="58" rx="6" fill="url(#goldCap)" stroke="#6c4d19" stroke-width="1.5"/>
+  <!-- Front Label Plate -->
+  <rect x="332" y="248" width="136" height="108" rx="4" fill="#0d1412" stroke="#d4af63" stroke-width="1.5"/>
+  <text x="400" y="292" text-anchor="middle" font-family="Georgia, serif" font-size="22" letter-spacing="4" fill="#f4dca0" font-weight="bold">VELOURA</text>
+  <text x="400" y="314" text-anchor="middle" font-family="sans-serif" font-size="10" letter-spacing="2" fill="#c7b99e">OUD ELIXIR</text>
+  <text x="400" y="338" text-anchor="middle" font-family="sans-serif" font-size="9" letter-spacing="1.5" fill="#d4af63">EXTRAIT DE PARFUM</text>
+  <!-- Top Typography -->
+  <text x="400" y="54" text-anchor="middle" font-family="Georgia, serif" font-size="15" letter-spacing="6" fill="#d4af63">MAISON DE PARFUM • WHATSAPP EDITION</text>
+</svg>

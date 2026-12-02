@@ -366,6 +366,10 @@ window.getPortfolioData = function () {
           const luneProj = defaults.showcaseProjects.find((p) => p.id === "sc-lune-bags");
           if (luneProj) parsed.showcaseProjects.push(luneProj);
         }
+        if (!parsed.showcaseProjects.some((p) => p.id === "sc-veloura")) {
+          const velouraProj = defaults.showcaseProjects.find((p) => p.id === "sc-veloura");
+          if (velouraProj) parsed.showcaseProjects.push(velouraProj);
+        }
         localStorage.setItem("me_portfolio_cms_data", JSON.stringify(parsed));
       }
       return parsed;
