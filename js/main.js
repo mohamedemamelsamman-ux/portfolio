@@ -268,7 +268,7 @@ document.addEventListener("DOMContentLoaded", () => {
           ${counterIcons[cnt.color] || counterIcons.blue}
         </div>
         <div class="counter-body">
-          <span class="counter-number">${escapeHtml(cnt.number)}</span>
+          <span class="counter-number" data-count-target="${escapeHtml(cnt.number)}">${escapeHtml(cnt.number)}</span>
           <span class="counter-title">${escapeHtml(cnt.title[lang])}</span>
           <span class="counter-sub">${escapeHtml(cnt.sub[lang])}</span>
         </div>
@@ -277,7 +277,41 @@ document.addEventListener("DOMContentLoaded", () => {
       )
       .join("");
 
-    // Services Grid (6 Icons)
+    // Count-Up Animation on initial render for numeric Hero Counters (+10, +7, etc.)
+    if (!window.__countersAnimatedOnce) {
+      window.__countersAnimatedOnce = true;
+      const prefersReducedMotion =
+        window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if (!prefersReducedMotion) {
+        document.querySelectorAll("#countersGrid .counter-number[data-count-target]").forEach((el) => {
+          const raw = el.getAttribute("data-count-target") || "";
+          const match = raw.match(/^([+\-]?)(\d+)(.*)$/);
+          if (!match) return;
+          const prefix = match[1];
+          const targetNum = parseInt(match[2], 10);
+          const suffix = match[3];
+          const duration = 1100;
+          const startTs = performance.now();
+
+          function step(now) {
+            const p = Math.min(1, (now - startTs) / duration);
+            const eased = 1 - Math.pow(1 - p, 3);
+            const val = Math.round(eased * targetNum);
+            el.textContent = `${prefix}${val}${suffix}`;
+            if (p < 1) requestAnimationFrame(step);
+          }
+          el.textContent = `${prefix}0${suffix}`;
+          requestAnimationFrame(step);
+        });
+      }
+    }
+
+    // Services Interactive Showcase (Master Selector Rail + Live Detail Stage)
+    const servicesList = data.services || [];
+    if (window.__activeServiceIdx === undefined || window.__activeServiceIdx >= servicesList.length) {
+      window.__activeServiceIdx = 0;
+    }
+
     const serviceIcons = [
       `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="3" width="20" height="14" rx="2"></rect><path d="M8 21h8M12 17v4"></path><path d="M6 8h4M6 12h8"></path></svg>`,
       `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 20h9"></path><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path></svg>`,
@@ -287,44 +321,71 @@ document.addEventListener("DOMContentLoaded", () => {
       `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path><polyline points="9 12 11 14 15 10"></polyline></svg>`
     ];
 
-    document.getElementById("servicesGrid").innerHTML = (data.services || [])
-      .map(
-        (srv, idx) => {
-          const impactText = srv.impact && srv.impact[lang] ? srv.impact[lang] : "";
-          const impactHtml = impactText
-            ? `<div class="service-impact-box">${escapeHtml(impactText)}</div>`
-            : "";
+    function renderServicesInteractive() {
+      const gridEl = document.getElementById("servicesGrid");
+      if (!gridEl || !servicesList.length) return;
 
-          const techHtml =
-            srv.tech && srv.tech.length
-              ? `<div class="service-tech-row">${srv.tech
-                  .map((t) => `<span class="service-tech-pill" dir="ltr">${escapeHtml(t)}</span>`)
-                  .join("")}</div>`
-              : "";
+      const activeIdx = window.__activeServiceIdx || 0;
+      const srv = servicesList[activeIdx] || servicesList[0];
 
-          const ctaText =
-            srv.cta && srv.cta[lang]
-              ? srv.cta[lang]
-              : lang === "ar"
-              ? "اطلب هذه الخدمة الآن"
-              : "Request This Service";
+      const impactText = srv.impact && srv.impact[lang] ? srv.impact[lang] : "";
+      const impactHtml = impactText ? `<div class="service-impact-box">${escapeHtml(impactText)}</div>` : "";
+      const techHtml =
+        srv.tech && srv.tech.length
+          ? `<div class="service-tech-row">${srv.tech
+              .map((t) => `<span class="service-tech-pill" dir="ltr">${escapeHtml(t)}</span>`)
+              .join("")}</div>`
+          : "";
+      const ctaText =
+        srv.cta && srv.cta[lang]
+          ? srv.cta[lang]
+          : lang === "ar"
+          ? "اطلب هذه الخدمة الآن"
+          : "Request This Service";
 
-          return `
-      <article class="service-card service-${escapeHtml(srv.color || "blue")} reveal visible">
+      const railHtml = servicesList
+        .map(
+          (item, idx) => `
+        <button type="button" class="service-rail-item service-${escapeHtml(item.color || "blue")} ${
+            idx === activeIdx ? "active" : ""
+          }" data-service-tab="${idx}">
+          <span class="rail-num" dir="ltr">${escapeHtml(item.num || `0${idx + 1}`)}</span>
+          <span class="rail-icon">${serviceIcons[idx % serviceIcons.length]}</span>
+          <span class="rail-text">
+            <strong>${escapeHtml(item.title[lang])}</strong>
+            <small>${escapeHtml(item.pill[lang])}</small>
+          </span>
+          <svg class="icon icon-arrow rail-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="9 18 15 12 9 6"></polyline>
+          </svg>
+        </button>`
+        )
+        .join("");
+
+      const stageHtml = `
+      <article class="service-stage service-${escapeHtml(srv.color || "blue")}">
         <div class="service-top">
-          <div class="service-icon-wrap">
-            ${serviceIcons[idx % serviceIcons.length]}
+          <div style="display:flex; align-items:center; gap:14px;">
+            <div class="service-icon-wrap">
+              ${serviceIcons[activeIdx % serviceIcons.length]}
+            </div>
+            <div>
+              <span class="service-pill">${escapeHtml(srv.pill[lang])}</span>
+              <h3 class="service-title">${escapeHtml(srv.title[lang])}</h3>
+            </div>
           </div>
-          <span class="service-num">${escapeHtml(srv.num)}</span>
+          <span class="service-num" dir="ltr">${escapeHtml(srv.num)}</span>
         </div>
-        <span class="service-pill">${escapeHtml(srv.pill[lang])}</span>
-        <h3 class="service-title">${escapeHtml(srv.title[lang])}</h3>
+
         <p class="service-desc">${escapeHtml(srv.desc[lang])}</p>
+
         <ul class="service-highlights">
           ${(srv.highlights || []).map((h) => `<li>${escapeHtml(h[lang])}</li>`).join("")}
         </ul>
+
         ${impactHtml}
         ${techHtml}
+
         <div class="service-footer">
           <button type="button" class="service-cta-btn" data-service-subject="${escapeHtml(srv.title[lang])}">
             <span>${escapeHtml(ctaText)}</span>
@@ -334,33 +395,42 @@ document.addEventListener("DOMContentLoaded", () => {
             </svg>
           </button>
         </div>
-      </article>
-    `;
-        }
-      )
-      .join("");
+      </article>`;
 
-    // Bind Service CTA buttons -> scroll to Contact Form, prefill Subject & record Analytics event
-    document.querySelectorAll(".service-cta-btn").forEach((btn, srvIdx) => {
-      btn.addEventListener("click", () => {
-        const subjectTitle = btn.getAttribute("data-service-subject") || "";
-        if (window.PortfolioAnalytics) {
-          window.PortfolioAnalytics.recordEvent("service_click", { index: srvIdx, title: subjectTitle });
-        }
-        const subjectInput = document.getElementById("senderSubject");
-        const contactSection = document.getElementById("contact");
-        if (subjectInput) {
-          subjectInput.value = subjectTitle;
-        }
-        if (contactSection) {
-          contactSection.scrollIntoView({ behavior: "smooth" });
-          setTimeout(() => {
-            const nameInput = document.getElementById("senderName");
-            if (nameInput) nameInput.focus();
-          }, 550);
-        }
+      gridEl.innerHTML = `
+        <div class="services-rail">${railHtml}</div>
+        <div class="services-stage-wrap">${stageHtml}</div>
+      `;
+
+      gridEl.querySelectorAll(".service-rail-item").forEach((tab) => {
+        tab.addEventListener("click", () => {
+          window.__activeServiceIdx = parseInt(tab.getAttribute("data-service-tab"), 10) || 0;
+          renderServicesInteractive();
+        });
       });
-    });
+
+      const ctaBtn = gridEl.querySelector(".service-cta-btn");
+      if (ctaBtn) {
+        ctaBtn.addEventListener("click", () => {
+          const subjectTitle = ctaBtn.getAttribute("data-service-subject") || "";
+          if (window.PortfolioAnalytics) {
+            window.PortfolioAnalytics.recordEvent("service_click", { index: activeIdx, title: subjectTitle });
+          }
+          const subjectInput = document.getElementById("senderSubject");
+          const contactSection = document.getElementById("contact");
+          if (subjectInput) subjectInput.value = subjectTitle;
+          if (contactSection) {
+            contactSection.scrollIntoView({ behavior: "smooth" });
+            setTimeout(() => {
+              const nameInput = document.getElementById("senderName");
+              if (nameInput) nameInput.focus();
+            }, 550);
+          }
+        });
+      }
+    }
+
+    renderServicesInteractive();
 
     // Live Projects Carousel (above Skills)
     if (typeof window.renderProjectsCarousel === "function") {
@@ -978,4 +1048,187 @@ document.addEventListener("DOMContentLoaded", () => {
 
   window.renderProjectsCarousel(window.getPortfolioData().showcaseProjects || [], currentLang);
   startCarouselAutoplay();
+
+  // 10. Hero Developer Code & Node Constellation Canvas Animation
+  (function initHeroDevCanvas() {
+    const canvas = document.getElementById("heroDevCanvas");
+    const heroSec = document.getElementById("hero");
+    if (!canvas || !heroSec) return;
+
+    const prefersReduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return;
+
+    const codeTokens = ["<C#/>", ".NET 8", "{ ERP }", "SELECT *", "async", "=>", "[API]", "SQL", "EF Core", "</>", "LINQ", "REST", "Git", "JSON", "UI/UX", "DI"];
+    const matrixChars = "0123456789ABCDEF<>{}[]=/+*#;:.アイウエオカキクケコサシスセソタチツテト";
+    let width = 0;
+    let height = 0;
+    let nodes = [];
+    let streams = [];
+    const mouse = { x: -9999, y: -9999 };
+    let rafId = null;
+    let tickCount = 0;
+
+    function randomGlyph() {
+      return matrixChars[Math.floor(Math.random() * matrixChars.length)];
+    }
+
+    function setupCanvas() {
+      const rect = heroSec.getBoundingClientRect();
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      width = rect.width;
+      height = rect.height;
+      canvas.width = Math.max(1, Math.floor(width * dpr));
+      canvas.height = Math.max(1, Math.floor(height * dpr));
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+      // Subtle Matrix Digital Waterfall Columns in far background
+      const colSpacing = width < 680 ? 28 : 26;
+      const colCount = Math.ceil(width / colSpacing);
+      streams = Array.from({ length: colCount }, (_, c) => {
+        const len = 8 + Math.floor(Math.random() * 8);
+        return {
+          x: c * colSpacing + 6,
+          y: Math.random() * height,
+          speed: 0.55 + Math.random() * 0.85,
+          step: 16,
+          len,
+          glyphs: Array.from({ length: len }, randomGlyph)
+        };
+      });
+
+      const count = width < 680 ? 22 : 42;
+      nodes = Array.from({ length: count }, (_, idx) => ({
+        x: Math.random() * width,
+        y: Math.random() * height,
+        vx: (Math.random() - 0.5) * 0.65,
+        vy: (Math.random() - 0.5) * 0.65,
+        r: idx % 3 === 0 ? 3.4 : 2.3,
+        token: idx % 2 === 0 ? codeTokens[idx % codeTokens.length] : null,
+        phase: Math.random() * Math.PI * 2
+      }));
+    }
+
+    function drawFrame() {
+      tickCount += 1;
+      ctx.clearRect(0, 0, width, height);
+
+      // 1. Far-Background Subtle Falling Hacker Code Waterfall (Barely Visible)
+      ctx.font = "600 13px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace";
+      for (let sIdx = 0; sIdx < streams.length; sIdx++) {
+        const st = streams[sIdx];
+        if (!prefersReduced) {
+          st.y += st.speed;
+          if (st.y - st.len * st.step > height) {
+            st.y = -Math.random() * 140;
+            st.speed = 0.55 + Math.random() * 0.85;
+          }
+          if (tickCount % 7 === sIdx % 7) {
+            const mutIdx = Math.floor(Math.random() * st.len);
+            st.glyphs[mutIdx] = randomGlyph();
+          }
+        }
+
+        for (let k = 0; k < st.len; k++) {
+          const gy = st.y - k * st.step;
+          if (gy < -16 || gy > height + 16) continue;
+          const fade = 1 - k / st.len;
+          if (k === 0) {
+            ctx.fillStyle = "rgba(167, 243, 208, 0.2)";
+          } else {
+            ctx.fillStyle = `rgba(52, 211, 153, ${(fade * 0.12).toFixed(3)})`;
+          }
+          ctx.fillText(st.glyphs[k], st.x, gy);
+        }
+      }
+
+      // 2. Interactive Developer Node & .NET Code Constellation Layer
+      const lineBase = "96, 165, 250";
+      const tokenColor = "147, 197, 253";
+      const accentColor = "52, 211, 153";
+
+      for (let i = 0; i < nodes.length; i++) {
+        const n = nodes[i];
+        if (!prefersReduced) {
+          n.x += n.vx;
+          n.y += n.vy;
+          n.phase += 0.02;
+          if (n.x < -30) n.x = width + 30;
+          if (n.x > width + 30) n.x = -30;
+          if (n.y < -20) n.y = height + 20;
+          if (n.y > height + 20) n.y = -20;
+
+          // Gentle attraction toward cursor
+          const mdx = mouse.x - n.x;
+          const mdy = mouse.y - n.y;
+          const mdist = Math.hypot(mdx, mdy);
+          if (mdist < 170 && mdist > 1) {
+            n.x += (mdx / mdist) * 0.35;
+            n.y += (mdy / mdist) * 0.35;
+          }
+        }
+
+        // Draw links between nearby nodes
+        for (let j = i + 1; j < nodes.length; j++) {
+          const m = nodes[j];
+          const dist = Math.hypot(n.x - m.x, n.y - m.y);
+          if (dist < 175) {
+            const alpha = (1 - dist / 175) * 0.34;
+            ctx.strokeStyle = `rgba(${lineBase}, ${alpha.toFixed(3)})`;
+            ctx.lineWidth = 1.1;
+            ctx.beginPath();
+            ctx.moveTo(n.x, n.y);
+            ctx.lineTo(m.x, m.y);
+            ctx.stroke();
+          }
+        }
+
+        // Draw node dot or developer code token
+        const pulse = 0.7 + Math.sin(n.phase) * 0.3;
+        if (n.token) {
+          ctx.font = "700 13px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace";
+          ctx.fillStyle = `rgba(${tokenColor}, ${(0.56 * pulse).toFixed(3)})`;
+          ctx.fillText(n.token, n.x + 6, n.y + 4);
+        } else {
+          ctx.fillStyle = `rgba(${accentColor}, ${(0.76 * pulse).toFixed(3)})`;
+          ctx.beginPath();
+          ctx.arc(n.x, n.y, n.r, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+
+      if (!prefersReduced) {
+        rafId = window.requestAnimationFrame(drawFrame);
+      }
+    }
+
+    heroSec.addEventListener("mousemove", (e) => {
+      const rect = heroSec.getBoundingClientRect();
+      mouse.x = e.clientX - rect.left;
+      mouse.y = e.clientY - rect.top;
+    });
+    heroSec.addEventListener("mouseleave", () => {
+      mouse.x = -9999;
+      mouse.y = -9999;
+    });
+
+    window.addEventListener("resize", setupCanvas);
+    setupCanvas();
+    drawFrame();
+
+    // Pause canvas loop when Hero is scrolled out of view to save CPU
+    if ("IntersectionObserver" in window && !prefersReduced) {
+      const visObs = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting && !rafId) {
+            rafId = window.requestAnimationFrame(drawFrame);
+          } else if (!entry.isIntersecting && rafId) {
+            window.cancelAnimationFrame(rafId);
+            rafId = null;
+          }
+        });
+      });
+      visObs.observe(heroSec);
+    }
+  })();
 });
