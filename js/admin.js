@@ -370,6 +370,10 @@ window.getPortfolioData = function () {
           const velouraProj = defaults.showcaseProjects.find((p) => p.id === "sc-veloura");
           if (velouraProj) parsed.showcaseProjects.push(velouraProj);
         }
+        if (!parsed.showcaseProjects.some((p) => p.id === "sc-coach")) {
+          const coachProj = defaults.showcaseProjects.find((p) => p.id === "sc-coach");
+          if (coachProj) parsed.showcaseProjects.push(coachProj);
+        }
         localStorage.setItem("me_portfolio_cms_data", JSON.stringify(parsed));
       }
       return parsed;

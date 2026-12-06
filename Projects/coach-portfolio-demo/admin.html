@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>لوحة تحكم المدرب | Coach Admin Dashboard Demo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body class="admin-body">
+  <!-- Top Bar -->
+  <header class="admin-topbar">
+    <div class="container admin-topbar-inner">
+      <div class="admin-brand">
+        <span class="brand-bolt"><i data-lucide="shield"></i></span>
+        <strong data-i18n="adm.title">لوحة تحكم المدرب (Admin Demo)</strong>
+      </div>
+
+      <div class="admin-topbar-actions">
+        <a href="index.html" class="btn btn-outline btn-sm">
+          <i data-lucide="external-link"></i>
+          <span data-i18n="adm.backSite">العودة للموقع العام</span>
+        </a>
+        <button type="button" class="btn btn-orange btn-sm" id="resetDemoBtn">
+          <i data-lucide="rotate-ccw"></i>
+          <span data-i18n="adm.resetBtn">استعادة البيانات الافتراضية</span>
+        </button>
+        <button type="button" class="lang-toggle-btn" id="adminLangToggleBtn">EN</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Simple Demo Login Gate -->
+  <section class="admin-login-wrap" id="adminLoginGate">
+    <div class="login-card">
+      <div class="login-badge"><i data-lucide="lock"></i> DEMO ACCESS</div>
+      <h1 data-i18n="adm.loginTitle">دخول لوحة تحكم المدرب</h1>
+      <p class="login-hint" data-i18n="adm.loginHint"></p>
+
+      <form id="adminLoginForm">
+        <div class="field-group">
+          <label for="adminUser" data-i18n="adm.userLabel">اسم المستخدم</label>
+          <input type="text" id="adminUser" value="admin" dir="ltr" required />
+        </div>
+        <div class="field-group">
+          <label for="adminPin" data-i18n="adm.pinLabel">رمز الدخول (PIN)</label>
+          <input type="password" id="adminPin" value="1234" dir="ltr" required />
+        </div>
+        <p class="login-error" id="loginErrorMsg" hidden>Invalid username or PIN (use admin / 1234)</p>
+        <div class="login-btns">
+          <button type="submit" class="btn btn-lime" style="width:100%;" data-i18n="adm.loginBtn">دخول للوحة التحكم</button>
+          <button type="button" class="btn btn-outline" style="width:100%;" id="quickLoginBtn" data-i18n="adm.quickFill">ملء ودخول سريع (admin / 1234)</button>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <!-- Main Admin Shell -->
+  <div class="container admin-shell" id="adminShell" hidden>
+    <!-- Live Stats Strip -->
+    <div class="admin-stats-grid" id="adminStatsGrid"></div>
+
+    <div class="admin-layout">
+      <!-- Sidebar Tabs -->
+      <aside class="admin-sidebar">
+        <button type="button" class="admin-tab-btn active" data-tab="bookings">
+          <i data-lucide="calendar-days"></i>
+          <span data-i18n="adm.tabBookings">طلبات الحجز</span>
+        </button>
+        <button type="button" class="admin-tab-btn" data-tab="availability">
+          <i data-lucide="sliders"></i>
+          <span data-i18n="adm.tabAvail">إعدادات المواعيد</span>
+        </button>
+        <button type="button" class="admin-tab-btn" data-tab="portfolio">
+          <i data-lucide="image"></i>
+          <span data-i18n="adm.tabPortfolio">إدارة الأعمال السابقة</span>
+        </button>
+        <button type="button" class="admin-tab-btn" data-tab="messages">
+          <i data-lucide="mail"></i>
+          <span data-i18n="adm.tabMessages">الرسائل</span>
+        </button>
+      </aside>
+
+      <!-- Tab Panels -->
+      <section class="admin-content">
+        <!-- Tab 1: Bookings -->
+        <div class="admin-panel active" id="panel-bookings">
+          <h2 class="panel-heading" data-i18n="adm.tabBookings">طلبات الحجز</h2>
+          <div class="bookings-list" id="adminBookingsList"></div>
+        </div>
+
+        <!-- Tab 2: Availability Settings -->
+        <div class="admin-panel" id="panel-availability" hidden>
+          <h2 class="panel-heading" data-i18n="adm.tabAvail">إعدادات المواعيد</h2>
+          <form class="avail-card" id="availabilityForm">
+            <div class="field-group">
+              <label id="workDaysHeading">أيام العمل الأسبوعية</label>
+              <div class="days-checkbox-grid" id="workingDaysGrid"></div>
+            </div>
+
+            <div class="grid-2">
+              <div class="field-group">
+                <label for="availStartTime" id="startTimeLabel">بداية العمل (Start Time)</label>
+                <input type="time" id="availStartTime" required />
+              </div>
+              <div class="field-group">
+                <label for="availEndTime" id="endTimeLabel">نهاية العمل (End Time)</label>
+                <input type="time" id="availEndTime" required />
+              </div>
+            </div>
+
+            <div class="field-group">
+              <label for="availWhatsapp" id="waSettingLabel">رقم واتساب المدرب (بصيغة دولية بدون +)</label>
+              <input type="text" id="availWhatsapp" dir="ltr" required />
+            </div>
+
+            <button type="submit" class="btn btn-lime" data-i18n="adm.saveAvail">حفظ مواعيد العمل وتطبيقها فوراً</button>
+          </form>
+        </div>
+
+        <!-- Tab 3: Portfolio Manager -->
+        <div class="admin-panel" id="panel-portfolio" hidden>
+          <h2 class="panel-heading" data-i18n="adm.tabPortfolio">إدارة الأعمال السابقة</h2>
+
+          <form class="add-portfolio-card" id="addPortfolioForm">
+            <h3 data-i18n="adm.addPortTitle">إضافة عمل أو قصة نجاح جديدة</h3>
+            <div class="grid-2">
+              <div class="field-group">
+                <label>العنوان (عربي) *</label>
+                <input type="text" id="pfTitleAr" required placeholder="مثال: تحول مصطفى — نزول 10 كجم" />
+              </div>
+              <div class="field-group">
+                <label>Title (EN) *</label>
+                <input type="text" id="pfTitleEn" dir="ltr" required placeholder="e.g., Mostafa — 10 kg Transformation" />
+              </div>
+            </div>
+
+            <div class="grid-2">
+              <div class="field-group">
+                <label>التصنيف / Category</label>
+                <select id="pfCategory">
+                  <option value="transformations">Transformations / قصص نجاح</option>
+                  <option value="training">Training / تدريبات</option>
+                  <option value="workshops">Workshops / ورش عمل</option>
+                </select>
+              </div>
+              <div class="field-group">
+                <label>رابط الصورة (Image URL)</label>
+                <input type="url" id="pfImage" dir="ltr" placeholder="https://images.unsplash.com/..." value="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=900&q=80" />
+              </div>
+            </div>
+
+            <div class="grid-2">
+              <div class="field-group">
+                <label>الوصف والنتيجة (عربي) *</label>
+                <textarea id="pfDescAr" rows="2" required></textarea>
+              </div>
+              <div class="field-group">
+                <label>Result / Description (EN) *</label>
+                <textarea id="pfDescEn" rows="2" dir="ltr" required></textarea>
+              </div>
+            </div>
+
+            <button type="submit" class="btn btn-lime" data-i18n="adm.addPortBtn">إضافة للمعرض</button>
+          </form>
+
+          <div class="admin-portfolio-list" id="adminPortfolioList"></div>
+        </div>
+
+        <!-- Tab 4: Contact Messages -->
+        <div class="admin-panel" id="panel-messages" hidden>
+          <h2 class="panel-heading" data-i18n="adm.tabMessages">الرسائل</h2>
+          <div class="messages-list" id="adminMessagesList"></div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <div class="coach-toast" id="coachToast" role="status" aria-live="polite"></div>
+
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="js/store.js"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>

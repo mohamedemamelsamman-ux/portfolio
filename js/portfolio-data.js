@@ -1244,6 +1244,20 @@ window.DEFAULT_PORTFOLIO_DATA = {
       "tech": ["Perfume UI", "Per-Item WhatsApp", "Size Toggle", "AR/EN"],
       "url": "Projects/veloura-perfumes/index.html",
       "cta": { "ar": "معاينة براند العطور", "en": "Open Perfume Maison" }
+    },
+    {
+      "id": "sc-coach",
+      "image": "Projects/coach-portfolio-demo/assets/images/hero-coach.jpg",
+      "badge": { "ar": "نموذج مدرب رياضي + Admin", "en": "Sports Coach + Admin Demo" },
+      "category": { "ar": "الرياضة واللياقة • Web App", "en": "Fitness & Football • Prototype" },
+      "title": { "ar": "كابتن طارق الزيني — موقع وحجوزات", "en": "Coach Tarek — Site & Admin Portal" },
+      "desc": {
+        "ar": "نموذج تفاعلي متكامل لمدرب لياقة وكرة قدم يضم الموقع العام، حجز جلسات في 3 خطوات مرتبط بأيام وساعات العمل، طلب واتساب، ولوحة تحكم Admin متكاملة محفوظة في localStorage.",
+        "en": "Interactive Sports & Football Coach static prototype pairing a public site, 3-step live slot booking & WhatsApp dispatch with a PIN-gated Admin Dashboard persisted in localStorage."
+      },
+      "tech": ["Public + Admin Demo", "localStorage CRUD", "3-Step Booking", "AR/EN"],
+      "url": "Projects/coach-portfolio-demo/index.html",
+      "cta": { "ar": "معاينة موقع المدرب والـ Admin", "en": "Open Coach & Admin Demo" }
     }
   ]
 };
@@ -1302,6 +1316,10 @@ window.getPortfolioData = function () {
         if (!parsed.showcaseProjects.some((p) => p.id === "sc-veloura")) {
           const velouraProj = defaults.showcaseProjects.find((p) => p.id === "sc-veloura");
           if (velouraProj) parsed.showcaseProjects.push(velouraProj);
+        }
+        if (!parsed.showcaseProjects.some((p) => p.id === "sc-coach")) {
+          const coachProj = defaults.showcaseProjects.find((p) => p.id === "sc-coach");
+          if (coachProj) parsed.showcaseProjects.push(coachProj);
         }
         localStorage.setItem("me_portfolio_cms_data", JSON.stringify(parsed));
       }
