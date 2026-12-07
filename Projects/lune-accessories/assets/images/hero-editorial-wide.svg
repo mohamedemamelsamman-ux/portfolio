@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 840" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Lune Editorial Full-Bleed Accessories and Luxury Gift Box">
+  <defs>
+    <linearGradient id="edBg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#3c2b1f"/>
+      <stop offset="48%" stop-color="#8b6c4e"/>
+      <stop offset="100%" stop-color="#e4d0b8"/>
+    </linearGradient>
+    <radialGradient id="warmSpotlight" cx="52%" cy="34%" r="58%">
+      <stop offset="0%" stop-color="#fff6e6" stop-opacity="0.9"/>
+      <stop offset="55%" stop-color="#e4ceb0" stop-opacity="0.38"/>
+      <stop offset="100%" stop-color="#2c2017" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="kraftEd" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#cfa97c"/>
+      <stop offset="100%" stop-color="#9e7447"/>
+    </linearGradient>
+    <linearGradient id="goldEd" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fbe6a4"/>
+      <stop offset="50%" stop-color="#cfa04d"/>
+      <stop offset="100%" stop-color="#8b5e1a"/>
+    </linearGradient>
+    <linearGradient id="velvetEd" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#7c2636"/>
+      <stop offset="100%" stop-color="#43101a"/>
+    </linearGradient>
+    <filter id="edShadow" x="-20%" y="-20%" width="145%" height="145%">
+      <feDropShadow dx="0" dy="20" stdDeviation="22" flood-color="#191009" flood-opacity="0.38"/>
+    </filter>
+  </defs>
+
+  <rect width="1600" height="840" fill="url(#edBg)"/>
+  <rect width="1600" height="840" fill="url(#warmSpotlight)"/>
+
+  <!-- Editorial Morning Sunlight Beams -->
+  <polygon points="480,0 920,0 600,840 240,840" fill="#fffaf0" opacity="0.1"/>
+  <polygon points="1040,0 1320,0 1040,840 820,840" fill="#ffffff" opacity="0.09"/>
+
+  <!-- Silk Drapery Sweeps -->
+  <path d="M0,740 Q420,580 860,640 T1600,540 L1600,840 L0,840 Z" fill="#2c1e15" opacity="0.28"/>
+
+  <!-- Centerpiece Luxury Open Kraft Gift Box -->
+  <g filter="url(#edShadow)" transform="translate(470, 80) rotate(-3)">
+    <rect x="0" y="0" width="600" height="410" rx="18" fill="url(#kraftEd)"/>
+    <rect x="24" y="24" width="552" height="362" rx="12" fill="#f6efe5"/>
+    <rect x="-12" y="188" width="624" height="30" rx="4" fill="#ecd9bf" opacity="0.92"/>
+  </g>
+
+  <!-- Burgundy Velvet Case Inside Left -->
+  <g filter="url(#edShadow)" transform="translate(535, 118)">
+    <rect x="0" y="0" width="225" height="236" rx="22" fill="url(#velvetEd)"/>
+    <rect x="18" y="18" width="189" height="200" rx="14" fill="#f9f2e9"/>
+    <path d="M48,68 C48,162 176,162 176,68" fill="none" stroke="url(#goldEd)" stroke-width="5.5" stroke-dasharray="7 3" stroke-linecap="round"/>
+    <rect x="90" y="132" width="44" height="54" rx="6" fill="url(#goldEd)"/>
+    <rect x="97" y="139" width="30" height="40" rx="3" fill="none" stroke="#fff4d0" stroke-width="1.5"/>
+  </g>
+
+  <!-- Sculptural White Bubble Candle & Seal Right -->
+  <g filter="url(#edShadow)" transform="translate(835, 125)">
+    <circle cx="34" cy="112" r="28" fill="#f4ede3"/><circle cx="72" cy="114" r="28" fill="#ffffff"/><circle cx="110" cy="112" r="28" fill="#eae0d2"/>
+    <circle cx="34" cy="74" r="28" fill="#fbf7f0"/><circle cx="72" cy="76" r="29" fill="#ffffff"/><circle cx="110" cy="74" r="28" fill="#f3eadf"/>
+    <circle cx="36" cy="36" r="27" fill="#ffffff"/><circle cx="72" cy="36" r="28" fill="#fcfaf7"/><circle cx="108" cy="36" r="27" fill="#f5ede2"/>
+    <line x1="72" y1="8" x2="72" y2="-4" stroke="#45362a" stroke-width="2.5" stroke-linecap="round"/>
+  </g>
+
+  <!-- Gold Lune Wax Seal Disc -->
+  <g filter="url(#edShadow)" transform="translate(810, 320)">
+    <circle cx="42" cy="42" r="40" fill="url(#goldEd)"/>
+    <circle cx="42" cy="42" r="33" fill="none" stroke="#fff7e2" stroke-width="1.3" opacity="0.8"/>
+    <text x="42" y="48" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-size="21" fill="#fffaf0">Lune</text>
+  </g>
+
+  <!-- Crescent Moon Necklace Accent Floating Top-Left -->
+  <g filter="url(#edShadow)" transform="translate(185, 125) rotate(-8)">
+    <path d="M18,22 C18,124 176,124 176,22" fill="none" stroke="url(#goldEd)" stroke-width="4"/>
+    <circle cx="97" cy="108" r="22" fill="url(#goldEd)"/>
+    <circle cx="105" cy="103" r="17" fill="#4f3a29"/>
+  </g>
+
+  <!-- Botanical Gold Earrings Top-Right -->
+  <g filter="url(#edShadow)" transform="translate(1255, 165) rotate(7)">
+    <circle cx="28" cy="14" r="7" fill="url(#goldEd)"/>
+    <path d="M28,24 C8,42 8,78 28,94 C48,78 48,42 28,24 Z" fill="url(#goldEd)"/>
+    <circle cx="84" cy="24" r="7" fill="url(#goldEd)"/>
+    <path d="M84,34 C64,52 64,88 84,104 C104,88 104,52 84,34 Z" fill="url(#goldEd)"/>
+  </g>
+
+  <g fill="#fffdf2" opacity="0.9">
+    <path d="M688,195 L692,206 L703,210 L692,214 L688,225 L684,214 L673,210 L684,206 Z"/>
+    <path d="M1292,150 L1295,158 L1303,161 L1295,164 L1292,172 L1289,164 L1281,161 L1289,158 Z"/>
+  </g>
+</svg>
