@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LUNE | لُون للإكسسوارات والهدايا النسائية وهدايا الشركات</title>
+  <meta name="description" content="براند Lune للإكسسوارات والهدايا النسائية وهدايا الشركات — سلاسل وأساور وأطقم أنيقة وبوكسات هدايا جاهزة بالتغليف الفاخر." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/store.css" />
+</head>
+<body>
+  <!-- Prototype Bar + Navigation Between Portfolio / Storefront / Admin -->
+  <div class="lune-topbar">
+    <div class="lune-topbar-inner">
+      <a href="../../index.html#live-projects" class="topbar-link">
+        <span aria-hidden="true">←</span>
+        <span data-i18n="top.back">معرض المشاريع</span>
+      </a>
+      <p class="topbar-ticker" data-i18n="top.ticker">
+        ✨ شحن لجميع المحافظات • شحن مجاني للطلبات فوق 950 ج.م • ﴿ تَهَادُوا تَحَابُّوا ﴾ 🤍
+      </p>
+      <div class="topbar-controls">
+        <a href="admin.html" class="topbar-admin-pill">
+          <span class="dot-live" aria-hidden="true"></span>
+          <span data-i18n="top.admin">لوحة الإدارة (Admin)</span>
+        </a>
+        <button type="button" class="topbar-lang-btn" id="langToggleBtn">EN</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Header -->
+  <header class="lune-header">
+    <div class="container header-grid">
+      <nav class="header-nav" aria-label="Primary Navigation">
+        <a href="#catalog" data-i18n="nav.catalog">الإكسسوارات</a>
+        <a href="#gift-builder" data-i18n="nav.builder">صمّم هديتك</a>
+        <a href="#corporate" data-i18n="nav.corporate">هدايا الشركات</a>
+        <a href="#reviews" data-i18n="nav.reviews">آراء العميلات</a>
+      </nav>
+
+      <a href="#hero" class="brand-crest" aria-label="Lune Home">
+        <span class="brand-word" dir="ltr">Lune</span>
+        <span class="brand-sub" dir="ltr">ACCESSORIES &amp; GIFTS</span>
+      </a>
+
+      <div class="header-actions">
+        <a href="https://www.instagram.com/lune5_7/" target="_blank" rel="noopener noreferrer" class="ig-icon-link" aria-label="Lune Instagram @lune5_7" title="@lune5_7">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <rect x="2" y="2" width="20" height="20" rx="5"></rect>
+            <circle cx="12" cy="12" r="4"></circle>
+            <circle cx="17.5" cy="6.5" r="1" fill="currentColor"></circle>
+          </svg>
+        </a>
+        <button type="button" class="cart-pill-btn" id="openCartBtn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <path d="M6 7h12l-1 13H7L6 7z"></path>
+            <path d="M9 7V5a3 3 0 0 1 6 0v2"></path>
+          </svg>
+          <span data-i18n="nav.cart">الحقيبة</span>
+          <em id="cartCountBadge">0</em>
+        </button>
+        <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Menu">☰</button>
+      </div>
+    </div>
+
+    <!-- Mobile Drawer Links -->
+    <div class="mobile-nav-panel" id="mobileNavPanel">
+      <a href="#catalog" data-i18n="nav.catalog">الإكسسوارات</a>
+      <a href="#gift-builder" data-i18n="nav.builder">صمّم هديتك</a>
+      <a href="#corporate" data-i18n="nav.corporate">هدايا الشركات</a>
+      <a href="#reviews" data-i18n="nav.reviews">آراء العميلات</a>
+      <a href="admin.html" data-i18n="top.admin">لوحة الإدارة (Admin)</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- ==================== HERO SECTION ==================== -->
+    <section class="hero-section" id="hero">
+      <div class="container hero-layout">
+        <div class="hero-copy">
+          <span class="hero-motto" data-i18n="hero.motto">﴿ تَهَادُوا تَحَابُّوا ﴾ 🤍 • @lune5_7</span>
+          <h1 class="hero-title" data-i18n="hero.title">
+            إكسسوارات ناعمة وهدايا مُغلّفة بالحب.. تخلّد كل مناسبة.
+          </h1>
+          <p class="hero-desc" data-i18n="hero.desc">
+            تشكيلة مختارة من السلاسل والأساور والأطقم بتفاصيل ذهبية وفضية لا يتغير لونها، تصلك داخل بوكس Lune الفاخر بشريط الستان وشمعة البابل وكارت إهداء مكتوب باسم من تحبين.
+          </p>
+
+          <div class="hero-cta-row">
+            <a href="#catalog" class="btn btn-primary" data-i18n="hero.ctaShop">تصفحي الإكسسوارات</a>
+            <a href="#gift-builder" class="btn btn-outline" data-i18n="hero.ctaBox">صمّمي بوكس هديتك</a>
+          </div>
+
+          <div class="hero-highlights">
+            <div class="highlight-stat">
+              <strong>Gold &amp; Silver</strong>
+              <span data-i18n="hero.st1">خامات مختارة ضد تغير اللون</span>
+            </div>
+            <div class="highlight-stat">
+              <strong data-i18n="hero.st2Title">تغليف جاهز</strong>
+              <span data-i18n="hero.st2">كرافت أو مخمل + شريط وختم</span>
+            </div>
+            <div class="highlight-stat">
+              <strong data-i18n="hero.st3Title">شركات &amp; VIP</strong>
+              <span data-i18n="hero.st3">تنفيذ كميات Corporate Gifts</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <div class="hero-arch-card">
+            <img src="assets/images/hero-giftbox.svg" alt="Lune Signature Gift Box" />
+            <div class="hero-floating-tag">
+              <span dir="ltr">PACKED BY LUNE</span>
+              <strong data-i18n="hero.badgeSub">تغليف فاخر جاهز للتقديم</strong>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== CATALOG SECTION ==================== -->
+    <section class="catalog-section" id="catalog">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-kicker" dir="ltr">CURATED COLLECTION</span>
+            <h2 class="section-title" data-i18n="catalog.title">تشكيلة Lune المختارة</h2>
+          </div>
+
+          <div class="catalog-tools">
+            <div class="category-pills" id="categoryFilters"></div>
+            <select id="sortSelect" class="sort-select" aria-label="Sort products">
+              <option value="featured" data-i18n="sort.featured">الأكثر تميزاً</option>
+              <option value="price-asc" data-i18n="sort.low">السعر: الأقل للأعلى</option>
+              <option value="price-desc" data-i18n="sort.high">السعر: الأعلى للأقل</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="products-grid" id="productsGrid"></div>
+      </div>
+    </section>
+
+    <!-- ==================== INTERACTIVE GIFT BOX BUILDER ==================== -->
+    <section class="builder-section" id="gift-builder">
+      <div class="container">
+        <div class="section-head center-head">
+          <span class="section-kicker" dir="ltr">SIGNATURE GIFT STUDIO</span>
+          <h2 class="section-title" data-i18n="builder.title">صمّمي بوكس هديتك على ذوقك</h2>
+          <p class="section-subtitle" data-i18n="builder.sub">
+            اختاري شكل التغليف، أضيفي شمعة البابل أو باقة الزهور المجففة، واكتبي رسالة الإهداء ليصلك البوكس جاهزاً للتقديم فوراً.
+          </p>
+        </div>
+
+        <div class="builder-grid">
+          <div class="builder-steps-card">
+            <div class="builder-step">
+              <h3><span class="step-num">1</span> <span data-i18n="builder.s1">اختاري نوع البوكس والتغليف</span></h3>
+              <div class="box-options-grid" id="giftBoxOptions"></div>
+            </div>
+
+            <div class="builder-step">
+              <h3><span class="step-num">2</span> <span data-i18n="builder.s2">إضافات تدلّع الهدية (اختياري)</span></h3>
+              <div class="addons-list" id="giftAddonOptions"></div>
+            </div>
+
+            <div class="builder-step">
+              <h3><span class="step-num">3</span> <span data-i18n="builder.s3">رسالة كارت الإهداء</span></h3>
+              <div class="gift-note-fields">
+                <input type="text" id="giftRecipientInput" class="lune-input" data-i18n-placeholder="builder.recipientPh" placeholder="اسم المُهدى إليها (اختياري — مثلاً: لـ سلمى)" />
+                <textarea id="giftMessageInput" rows="3" class="lune-input" data-i18n-placeholder="builder.msgPh" placeholder="اكتبي رسالتك الدافئة التي ستُطبع على كارت Lune..."></textarea>
+              </div>
+            </div>
+          </div>
+
+          <aside class="builder-summary-card">
+            <div class="summary-preview-img">
+              <img src="assets/images/velvet-candle.svg" alt="Lune Velvet Box & Bubble Candle" />
+            </div>
+            <div class="summary-body">
+              <span class="summary-eyebrow" dir="ltr">CUSTOM GIFT SUMMARY</span>
+              <h3 data-i18n="builder.summaryTitle">ملخص البوكس المخصص</h3>
+              <ul class="summary-lines" id="builderSummaryLines"></ul>
+              <div class="summary-note-preview" id="builderNotePreview"></div>
+              <div class="summary-total-row">
+                <span data-i18n="builder.total">إجمالي البوكس والتغليف</span>
+                <strong id="builderTotalPrice">0 ج.م</strong>
+              </div>
+              <button type="button" class="btn btn-primary btn-full" id="addCustomBoxBtn" data-i18n="builder.addBtn">
+                أضيفي البوكس المخصص إلى الحقيبة
+              </button>
+              <p class="builder-hint" data-i18n="builder.hint">
+                * يمكنك إضافة أي قطعة إكسسوار من المتجر وسيتم وضعها تلقائياً داخل البوكس عند التجهيز.
+              </p>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== CORPORATE GIFTS (B2B) ==================== -->
+    <section class="corporate-section" id="corporate">
+      <div class="container corporate-grid">
+        <div class="corporate-visual-col">
+          <div class="corp-img-frame">
+            <img src="assets/images/corporate-boxes.svg" alt="Lune Corporate Gifting Collection" />
+            <div class="corp-badge-box">
+              <strong dir="ltr">10 – 500+ BOXES</strong>
+              <span data-i18n="corp.badge">تخصيص شعار الشركة وكروت التهنئة</span>
+            </div>
+          </div>
+          <div class="corp-perks">
+            <div><strong data-i18n="corp.p1t">أسعار جملة مرنة</strong><span data-i18n="corp.p1d">باقات مخصصة بدءاً من 10 بوكسات</span></div>
+            <div><strong data-i18n="corp.p2t">هوية مطابقة لشركتك</strong><span data-i18n="corp.p2d">أشرطة وكروت وختم باسم المؤسسة</span></div>
+          </div>
+        </div>
+
+        <div class="corporate-form-col">
+          <span class="section-kicker" dir="ltr">CORPORATE GIFTS 🎁</span>
+          <h2 class="section-title" data-i18n="corp.title">هدايا الشركات والفعاليات الخاصة</h2>
+          <p class="corp-desc" data-i18n="corp.desc">
+            نجهّز هدايا الترحيب بالموظفات الجدد، يوم المرأة، الأعياد، وافتتاح العيادات والشركات — اتركي بيانات طلبك وسيصل مباشرة إلى لوحة الإدارة ونرد عليكِ بأفضل عرض سعر.
+          </p>
+
+          <form id="corporateForm" class="corp-form">
+            <div class="form-row-2">
+              <label>
+                <span data-i18n="corp.fCompany">اسم الشركة / الجهة *</span>
+                <input type="text" name="companyName" required class="lune-input" />
+              </label>
+              <label>
+                <span data-i18n="corp.fContact">اسم المسؤول *</span>
+                <input type="text" name="contactName" required class="lune-input" />
+              </label>
+            </div>
+            <div class="form-row-2">
+              <label>
+                <span data-i18n="corp.fPhone">رقم الموبايل / واتساب *</span>
+                <input type="tel" name="phone" required class="lune-input" placeholder="010xxxxxxxx" />
+              </label>
+              <label>
+                <span data-i18n="corp.fQty">الكمية المتوقعة *</span>
+                <select name="quantityTier" class="lune-input">
+                  <option value="10–24 Boxes">10 – 24 Boxes</option>
+                  <option value="25–49 Boxes">25 – 49 Boxes</option>
+                  <option value="50+ Boxes">50+ Boxes</option>
+                </select>
+              </label>
+            </div>
+            <div class="form-row-2">
+              <label>
+                <span data-i18n="corp.fBudget">الميزانية التقريبية للبوكس</span>
+                <input type="text" name="budgetPerBox" class="lune-input" placeholder="350 EGP" />
+              </label>
+              <label>
+                <span data-i18n="corp.fDate">موعد التسليم المطلوب</span>
+                <input type="date" name="targetDate" class="lune-input" />
+              </label>
+            </div>
+            <label>
+              <span data-i18n="corp.fNotes">المناسبة والتفاصيل المقترحة</span>
+              <textarea name="notes" rows="2" class="lune-input" data-i18n-placeholder="corp.fNotesPh" placeholder="مثال: 30 بوكس مخمل + سلسلة ذهبية + كارت بشعار الشركة..."></textarea>
+            </label>
+            <button type="submit" class="btn btn-primary btn-full" data-i18n="corp.submitBtn">
+              إرسال طلب عرض السعر
+            </button>
+            <div class="form-feedback" id="corpFeedback" hidden></div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== CUSTOMER REVIEWS ==================== -->
+    <section class="reviews-section" id="reviews">
+      <div class="container">
+        <div class="section-head center-head">
+          <span class="section-kicker" dir="ltr">CUSTOMER LOVE &amp; REVIEWS ✨</span>
+          <h2 class="section-title" data-i18n="reviews.title">ثقة عميلات Lune في كل تفصيلة</h2>
+        </div>
+        <div class="reviews-grid" id="reviewsGrid"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="lune-footer">
+    <div class="container footer-grid">
+      <div>
+        <div class="brand-crest footer-crest">
+          <span class="brand-word" dir="ltr">Lune</span>
+          <span class="brand-sub" dir="ltr">ACCESSORIES &amp; GIFTS</span>
+        </div>
+        <p class="footer-tagline" data-i18n="footer.tag">﴿ تَهَادُوا تَحَابُّوا ﴾ 🤍 — هدايا وإكسسوارات نسائية بتغليف يعبّر عن ذوقك.</p>
+      </div>
+      <div class="footer-links">
+        <a href="https://www.instagram.com/lune5_7/" target="_blank" rel="noopener noreferrer">Instagram @lune5_7</a>
+        <a href="https://www.tiktok.com/@lune..57" target="_blank" rel="noopener noreferrer">TikTok @lune..57</a>
+        <a href="https://wa.me/201039679020" target="_blank" rel="noopener noreferrer" dir="ltr">WhatsApp: 01039679020</a>
+      </div>
+      <div class="footer-meta">
+        <a href="admin.html" class="footer-admin-btn" data-i18n="footer.adminLink">دخول لوحة الإدارة التجريبية →</a>
+        <small data-i18n="footer.proto">نسخة تصميم أولية قابلة للربط المباشر بـ ASP.NET Core MVC + SQL Server</small>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== SIDE CART DRAWER & CHECKOUT ==================== -->
+  <div class="drawer-backdrop" id="cartBackdrop" hidden></div>
+  <aside class="cart-drawer" id="cartDrawer" aria-hidden="true">
+    <div class="drawer-header">
+      <h3 data-i18n="cart.title">حقيبة الطلب</h3>
+      <button type="button" class="icon-close-btn" id="closeCartBtn" aria-label="Close">✕</button>
+    </div>
+
+    <div class="drawer-body" id="cartItemsContainer"></div>
+
+    <div class="drawer-checkout" id="checkoutBox" hidden>
+      <h4 data-i18n="cart.checkoutTitle">بيانات التوصيل السريع (Guest Checkout)</h4>
+      <form id="checkoutForm" class="checkout-form">
+        <input type="text" name="customerName" required class="lune-input" data-i18n-placeholder="cart.phName" placeholder="الاسم بالكامل *" />
+        <input type="tel" name="phone" required class="lune-input" data-i18n-placeholder="cart.phPhone" placeholder="رقم الموبايل / واتساب *" />
+        <input type="text" name="city" required class="lune-input" data-i18n-placeholder="cart.phCity" placeholder="المحافظة / المنطقة *" />
+        <input type="text" name="address" required class="lune-input" data-i18n-placeholder="cart.phAddr" placeholder="العنوان بالتفصيل *" />
+        <select name="paymentMethod" class="lune-input">
+          <option value="COD" data-i18n="cart.payCod">الدفع عند الاستلام (COD)</option>
+          <option value="InstaPay" data-i18n="cart.payInsta">تحويل InstaPay</option>
+        </select>
+        <div class="cart-totals">
+          <div><span data-i18n="cart.sub">المجموع الفرعي</span><strong id="cartSubtotalEl">0 ج.م</strong></div>
+          <div><span data-i18n="cart.ship">الشحن</span><strong id="cartShippingEl">65 ج.م</strong></div>
+          <div class="grand-total"><span data-i18n="cart.total">الإجمالي</span><strong id="cartGrandTotalEl">0 ج.م</strong></div>
+        </div>
+        <button type="submit" class="btn btn-primary btn-full" data-i18n="cart.confirmBtn">تأكيد الطلب الآن</button>
+      </form>
+    </div>
+  </aside>
+
+  <!-- ==================== QUICK VIEW / ORDER SUCCESS MODAL ==================== -->
+  <div class="lune-modal" id="luneModal" hidden>
+    <div class="lune-modal-card">
+      <button type="button" class="icon-close-btn modal-close" id="closeModalBtn" aria-label="Close">✕</button>
+      <div id="luneModalBody"></div>
+    </div>
+  </div>
+
+  <div class="lune-toast" id="luneToast" hidden></div>
+
+  <script src="js/lune-data.js"></script>
+  <script src="js/store.js"></script>
+</body>
+</html>

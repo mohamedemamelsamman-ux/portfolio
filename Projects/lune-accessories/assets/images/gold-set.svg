@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 640" role="img" aria-label="Lune 18K Gold Engraved Book Locket Necklace and Leaf Jewelry Set">
+  <defs>
+    <linearGradient id="silkBg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fdf9f3"/>
+      <stop offset="50%" stop-color="#f2e7d8"/>
+      <stop offset="100%" stop-color="#e5d4be"/>
+    </linearGradient>
+    <linearGradient id="goldMain" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fce9ad"/>
+      <stop offset="45%" stop-color="#d5a54f"/>
+      <stop offset="100%" stop-color="#8c5f1b"/>
+    </linearGradient>
+    <filter id="goldDrop" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="14" stdDeviation="14" flood-color="#5d4123" flood-opacity="0.18"/>
+    </filter>
+  </defs>
+
+  <rect width="800" height="640" fill="url(#silkBg)"/>
+  <!-- Soft silk folds -->
+  <path d="M0,430 Q260,360 520,450 T800,390 L800,640 L0,640 Z" fill="#efe2d0" opacity="0.65"/>
+  <path d="M0,180 Q240,250 480,140 T800,190 L800,0 L0,0 Z" fill="#ffffff" opacity="0.45"/>
+
+  <!-- Travertine Stone Podium -->
+  <rect x="160" y="385" width="480" height="145" rx="26" fill="#f7f1e7" stroke="#e4d6c2" stroke-width="2" filter="url(#goldDrop)"/>
+
+  <!-- Gold Rope Chain -->
+  <g filter="url(#goldDrop)">
+    <path d="M270,115 C270,310 530,310 530,115" fill="none" stroke="url(#goldMain)" stroke-width="7.5" stroke-dasharray="9 4" stroke-linecap="round"/>
+    <path d="M270,115 C270,310 530,310 530,115" fill="none" stroke="#fff3cd" stroke-width="2" opacity="0.6"/>
+    <!-- Bail ring -->
+    <circle cx="400" cy="272" r="11" fill="none" stroke="url(#goldMain)" stroke-width="4"/>
+
+    <!-- Engraved Book Locket Pendant -->
+    <rect x="358" y="282" width="84" height="106" rx="10" fill="url(#goldMain)"/>
+    <rect x="366" y="290" width="68" height="90" rx="6" fill="#f8e09d"/>
+    <rect x="373" y="297" width="54" height="76" rx="4" fill="none" stroke="#9d6d22" stroke-width="2"/>
+    <!-- Ornament center -->
+    <polygon points="400,314 416,335 400,356 384,335" fill="none" stroke="#8f611b" stroke-width="2"/>
+    <circle cx="400" cy="335" r="5" fill="#8f611b"/>
+  </g>
+
+  <!-- Botanical Leaf Earrings & Ring on Stone -->
+  <g filter="url(#goldDrop)" transform="translate(225, 420)">
+    <circle cx="24" cy="12" r="6" fill="url(#goldMain)"/>
+    <path d="M24,20 C8,34 8,60 24,72 C40,60 40,34 24,20 Z" fill="url(#goldMain)"/>
+    <line x1="24" y1="24" x2="24" y2="66" stroke="#fff4d1" stroke-width="1.5"/>
+  </g>
+  <g filter="url(#goldDrop)" transform="translate(515, 425)">
+    <ellipse cx="32" cy="38" rx="28" ry="20" fill="none" stroke="url(#goldMain)" stroke-width="7"/>
+    <polygon points="32,8 42,19 32,29 22,19" fill="#ffffff" stroke="#cfa14c" stroke-width="2"/>
+  </g>
+
+  <!-- Twinkle Accents -->
+  <g fill="#fff8dc">
+    <path d="M446,282 L450,292 L460,296 L450,300 L446,310 L442,300 L432,296 L442,292 Z"/>
+    <path d="M248,430 L251,437 L258,440 L251,443 L248,450 L245,443 L238,440 L245,437 Z"/>
+  </g>
+</svg>

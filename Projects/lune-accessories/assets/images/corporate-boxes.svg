@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 640" role="img" aria-label="Lune Curated Corporate Gift Boxes with Satin Ribbon and Gold Seals">
+  <defs>
+    <linearGradient id="linen" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#faf5ed"/>
+      <stop offset="100%" stop-color="#e8dac7"/>
+    </linearGradient>
+    <linearGradient id="kraftCorp" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#dab98f"/>
+      <stop offset="100%" stop-color="#bc925e"/>
+    </linearGradient>
+    <linearGradient id="goldCorp" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f7df9d"/>
+      <stop offset="100%" stop-color="#b48332"/>
+    </linearGradient>
+    <filter id="corpShadow" x="-15%" y="-15%" width="135%" height="140%">
+      <feDropShadow dx="0" dy="14" stdDeviation="14" flood-color="#4e3620" flood-opacity="0.18"/>
+    </filter>
+  </defs>
+
+  <rect width="800" height="640" fill="url(#linen)"/>
+
+  <!-- Box 1 (Top Left) -->
+  <g filter="url(#corpShadow)" transform="translate(85, 110) rotate(-6)">
+    <rect width="230" height="230" rx="18" fill="url(#kraftCorp)"/>
+    <rect x="0" y="98" width="230" height="26" fill="#f2e4ce"/>
+    <rect x="98" y="0" width="26" height="230" fill="#e6d0b1"/>
+    <circle cx="111" cy="111" r="24" fill="url(#goldCorp)"/>
+    <text x="111" y="116" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-size="13" fill="#fffaf0">Lune</text>
+  </g>
+
+  <!-- Box 2 (Center Hero) -->
+  <g filter="url(#corpShadow)" transform="translate(290, 195)">
+    <rect width="250" height="250" rx="20" fill="#fffaf2" stroke="#dfcfba" stroke-width="2"/>
+    <rect x="0" y="110" width="250" height="28" fill="#d8b57d"/>
+    <rect x="111" y="0" width="28" height="250" fill="#e5c896"/>
+    <circle cx="125" cy="124" r="27" fill="url(#goldCorp)"/>
+    <text x="125" y="130" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-size="14" fill="#fffaf0">Lune</text>
+  </g>
+
+  <!-- Box 3 (Right) -->
+  <g filter="url(#corpShadow)" transform="translate(495, 290) rotate(5)">
+    <rect width="215" height="215" rx="18" fill="url(#kraftCorp)"/>
+    <rect x="0" y="94" width="215" height="24" fill="#f3e7d4"/>
+    <rect x="94" y="0" width="24" height="215" fill="#e6d0b1"/>
+    <circle cx="106" cy="106" r="22" fill="url(#goldCorp)"/>
+    <text x="106" y="111" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-size="12" fill="#fffaf0">Lune</text>
+  </g>
+
+  <!-- Small Corporate Welcome Card -->
+  <g filter="url(#corpShadow)" transform="translate(115, 415) rotate(-4)">
+    <rect width="180" height="105" rx="12" fill="#fffdf9" stroke="#e4d6c2" stroke-width="1.5"/>
+    <text x="90" y="45" text-anchor="middle" font-family="Georgia, serif" font-size="13" fill="#8b6225">CORPORATE GIFTING</text>
+    <line x1="38" y1="64" x2="142" y2="64" stroke="#d9c3a5" stroke-width="2" stroke-linecap="round"/>
+    <line x1="56" y1="79" x2="124" y2="79" stroke="#eadbcb" stroke-width="2" stroke-linecap="round"/>
+  </g>
+</svg>

@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 640" role="img" aria-label="Lune Signature Kraft Gift Box with Velvet Case and Bubble Candle">
+  <defs>
+    <linearGradient id="bgWarm" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fbf7f1"/>
+      <stop offset="55%" stop-color="#f3e9dc"/>
+      <stop offset="100%" stop-color="#e8d8c4"/>
+    </linearGradient>
+    <radialGradient id="sunGlow" cx="25%" cy="20%" r="65%">
+      <stop offset="0%" stop-color="#fff8ea" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#f3e9dc" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="kraftBox" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#d8b994"/>
+      <stop offset="100%" stop-color="#b99265"/>
+    </linearGradient>
+    <linearGradient id="kraftInner" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f5ede2"/>
+      <stop offset="100%" stop-color="#e9dccb"/>
+    </linearGradient>
+    <linearGradient id="satin" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#d9be98"/>
+      <stop offset="45%" stop-color="#f2e4ce"/>
+      <stop offset="100%" stop-color="#c9a574"/>
+    </linearGradient>
+    <linearGradient id="goldLeaf" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f6de9c"/>
+      <stop offset="50%" stop-color="#cfa04d"/>
+      <stop offset="100%" stop-color="#9e7129"/>
+    </linearGradient>
+    <filter id="softShadow" x="-15%" y="-15%" width="130%" height="140%">
+      <feDropShadow dx="0" dy="18" stdDeviation="18" flood-color="#5c4028" flood-opacity="0.16"/>
+    </filter>
+    <filter id="itemShadow" x="-15%" y="-15%" width="130%" height="140%">
+      <feDropShadow dx="0" dy="8" stdDeviation="8" flood-color="#4e3520" flood-opacity="0.14"/>
+    </filter>
+  </defs>
+
+  <rect width="800" height="640" fill="url(#bgWarm)"/>
+  <rect width="800" height="640" fill="url(#sunGlow)"/>
+
+  <!-- Diagonal sunlight strips -->
+  <polygon points="0,0 290,0 140,640 0,640" fill="#ffffff" opacity="0.22"/>
+  <polygon points="480,0 640,0 440,640 280,640" fill="#ffffff" opacity="0.14"/>
+
+  <!-- Main Open Kraft Box -->
+  <g filter="url(#softShadow)">
+    <rect x="130" y="130" width="540" height="390" rx="22" fill="url(#kraftBox)"/>
+    <rect x="150" y="150" width="500" height="350" rx="16" fill="url(#kraftInner)"/>
+    <!-- Kraft lid peeking on left -->
+    <rect x="108" y="160" width="44" height="330" rx="10" fill="#c79e6e"/>
+  </g>
+
+  <!-- Cream Velvet Jewelry Box inside left -->
+  <g filter="url(#itemShadow)">
+    <rect x="195" y="195" width="190" height="190" rx="22" fill="#fbf6ef" stroke="#dfd2c0" stroke-width="2"/>
+    <rect x="210" y="210" width="160" height="160" rx="16" fill="#f3eadc"/>
+    <!-- Delicate Gold Necklace -->
+    <path d="M240,248 C240,318 340,318 340,248" fill="none" stroke="url(#goldLeaf)" stroke-width="3.2" stroke-linecap="round"/>
+    <!-- Crescent Pendant -->
+    <circle cx="290" cy="308" r="14" fill="url(#goldLeaf)"/>
+    <circle cx="295" cy="305" r="10.5" fill="#f3eadc"/>
+    <circle cx="298" cy="306" r="2.5" fill="#d4a64a"/>
+  </g>
+
+  <!-- Sculptural White Bubble Candle inside top right -->
+  <g filter="url(#itemShadow)" transform="translate(455, 195)">
+    <ellipse cx="62" cy="128" rx="52" ry="12" fill="#d9cab7" opacity="0.6"/>
+    <!-- 3x3 bubble grid look -->
+    <circle cx="32" cy="96" r="24" fill="#f5efe6"/>
+    <circle cx="62" cy="98" r="24" fill="#fbf8f3"/>
+    <circle cx="92" cy="96" r="24" fill="#efe6d9"/>
+    <circle cx="32" cy="64" r="24" fill="#faf6ef"/>
+    <circle cx="62" cy="66" r="25" fill="#ffffff"/>
+    <circle cx="92" cy="64" r="24" fill="#f4ece0"/>
+    <circle cx="34" cy="34" r="23" fill="#ffffff"/>
+    <circle cx="62" cy="34" r="24" fill="#fcfaf7"/>
+    <circle cx="90" cy="34" r="23" fill="#f6efe4"/>
+    <!-- Wick -->
+    <path d="M62,10 L62,2" stroke="#4d3d30" stroke-width="2.5" stroke-linecap="round"/>
+  </g>
+
+  <!-- Minimal Cream Thank You Card -->
+  <g filter="url(#itemShadow)" transform="translate(415, 345) rotate(-3)">
+    <rect x="0" y="0" width="205" height="122" rx="12" fill="#fffdf9" stroke="#e4d6c3" stroke-width="1.5"/>
+    <circle cx="102" cy="36" r="18" fill="none" stroke="url(#goldLeaf)" stroke-width="1.5"/>
+    <text x="102" y="41" text-anchor="middle" font-family="Georgia, serif" font-size="13" fill="#9c7333" letter-spacing="1">Lune</text>
+    <line x1="48" y1="68" x2="156" y2="68" stroke="#cbb598" stroke-width="2" stroke-linecap="round"/>
+    <line x1="65" y1="84" x2="140" y2="84" stroke="#dfd1be" stroke-width="2" stroke-linecap="round"/>
+  </g>
+
+  <!-- Satin Ribbon & Round Lune Seal -->
+  <rect x="195" y="425" width="205" height="22" rx="4" fill="url(#satin)" filter="url(#itemShadow)"/>
+  <g filter="url(#itemShadow)" transform="translate(275, 408)">
+    <circle cx="28" cy="28" r="27" fill="url(#goldLeaf)"/>
+    <circle cx="28" cy="28" r="22" fill="none" stroke="#fff6df" stroke-width="1.2" opacity="0.8"/>
+    <text x="28" y="33" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-size="14" fill="#fffaf0">Lune</text>
+  </g>
+
+  <!-- Baby's Breath Sprig -->
+  <g stroke="#9b8970" stroke-width="1.4" fill="none">
+    <path d="M168,480 Q190,435 182,390"/>
+    <path d="M180,440 Q208,425 220,405"/>
+  </g>
+  <g fill="#fffdf8" stroke="#e6dccb" stroke-width="1">
+    <circle cx="182" cy="388" r="5"/><circle cx="172" cy="402" r="4.5"/><circle cx="195" cy="400" r="4"/>
+    <circle cx="222" cy="404" r="5"/><circle cx="208" cy="418" r="4"/><circle cx="164" cy="422" r="4"/>
+  </g>
+</svg>

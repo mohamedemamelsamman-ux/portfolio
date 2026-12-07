@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 640" role="img" aria-label="Lune Silver Crescent Moon Pendant and Zircon Heart Tennis Bracelet">
+  <defs>
+    <linearGradient id="stoneBg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f7f5f2"/>
+      <stop offset="100%" stop-color="#e7e1d8"/>
+    </linearGradient>
+    <linearGradient id="burgundyVelvet" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#7c2838"/>
+      <stop offset="100%" stop-color="#4e1520"/>
+    </linearGradient>
+    <linearGradient id="silverMetal" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="50%" stop-color="#cfd6df"/>
+      <stop offset="100%" stop-color="#8b94a0"/>
+    </linearGradient>
+    <filter id="drop" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="16" stdDeviation="16" flood-color="#2e2124" flood-opacity="0.22"/>
+    </filter>
+  </defs>
+
+  <rect width="800" height="640" fill="url(#stoneBg)"/>
+
+  <!-- Deep Burgundy Velvet Jewelry Box -->
+  <g filter="url(#drop)">
+    <rect x="205" y="135" width="390" height="360" rx="34" fill="url(#burgundyVelvet)"/>
+    <rect x="230" y="160" width="340" height="310" rx="24" fill="#f7efe8"/>
+  </g>
+
+  <!-- Silver Celestial Crescent Moon & Sun Necklace -->
+  <g filter="url(#drop)">
+    <path d="M300,195 C300,320 500,320 500,195" fill="none" stroke="url(#silverMetal)" stroke-width="3.5"/>
+    <!-- Crescent -->
+    <circle cx="400" cy="306" r="28" fill="url(#silverMetal)"/>
+    <circle cx="410" cy="300" r="22" fill="#f7efe8"/>
+    <!-- Tiny Sun inside -->
+    <circle cx="410" cy="306" r="8" fill="#d2ab58"/>
+    <circle cx="410" cy="306" r="3.5" fill="#ffffff"/>
+  </g>
+
+  <!-- Sparkling Heart Tennis Bracelet across lower velvet cushion -->
+  <g filter="url(#drop)" transform="translate(270, 385)">
+    <path d="M10,30 Q130,52 250,30" fill="none" stroke="url(#silverMetal)" stroke-width="5"/>
+    <!-- Zircon stones -->
+    <g fill="#ffffff" stroke="#adb6c2" stroke-width="1.2">
+      <circle cx="30" cy="34" r="5.5"/><circle cx="52" cy="37" r="5.5"/><circle cx="74" cy="39" r="5.5"/>
+      <circle cx="96" cy="40" r="5.5"/><circle cx="164" cy="40" r="5.5"/><circle cx="186" cy="39" r="5.5"/>
+      <circle cx="208" cy="37" r="5.5"/><circle cx="230" cy="34" r="5.5"/>
+    </g>
+    <!-- Center Zircon Heart -->
+    <path d="M130,56 C130,56 108,42 108,29 C108,21 116,16 123,20 C127,22 130,26 130,26 C130,26 133,22 137,20 C144,16 152,21 152,29 C152,42 130,56 130,56 Z" fill="#ffffff" stroke="#9aa4b2" stroke-width="2"/>
+  </g>
+
+  <!-- Sparkle Stars -->
+  <g fill="#ffffff">
+    <path d="M366,276 L370,285 L379,289 L370,293 L366,302 L362,293 L353,289 L362,285 Z"/>
+    <path d="M495,405 L498,412 L505,415 L498,418 L495,425 L492,418 L485,415 L492,412 Z"/>
+  </g>
+</svg>

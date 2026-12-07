@@ -1258,6 +1258,20 @@ window.DEFAULT_PORTFOLIO_DATA = {
       "tech": ["Public + Admin Demo", "localStorage CRUD", "3-Step Booking", "AR/EN"],
       "url": "Projects/coach-portfolio-demo/index.html",
       "cta": { "ar": "معاينة موقع المدرب والـ Admin", "en": "Open Coach & Admin Demo" }
+    },
+    {
+      "id": "sc-lune-accessories",
+      "image": "Projects/lune-accessories/assets/images/hero-giftbox.svg",
+      "badge": { "ar": "متجر هدايا وإكسسوارات + Admin", "en": "Accessories & Gifts + Admin" },
+      "category": { "ar": "متاجر وهدايا • Store + Admin", "en": "Jewelry & Gifting • B2C + B2B" },
+      "title": { "ar": "Lune Accessories & Gifts — متجر ولوحة إدارة", "en": "Lune Accessories & Gifts — Store & Admin" },
+      "desc": {
+        "ar": "نموذج متجر إكسسوارات وهدايا نسائية مع مصمم بوكسات الهدايا التفاعلي، اختيار Gold/Silver بالكميات، طلبات هدايا الشركات (Corporate Gifts)، ولوحة تحكم Admin متكاملة لإدارة الطلبات والمخزون، جاهز للتنفيذ بـ ASP.NET Core MVC و SQL Server.",
+        "en": "Jewelry & luxury gifting storefront featuring Gold/Silver variant stock tracking, an interactive Custom Gift Box Builder, Corporate Gifts B2B lead capture, and a synced Admin Dashboard — architected for ASP.NET Core MVC & SQL Server."
+      },
+      "tech": ["Storefront + Admin", "Gift Box Builder", "Corporate B2B", "AR/EN"],
+      "url": "Projects/lune-accessories/index.html",
+      "cta": { "ar": "معاينة متجر Lune والـ Admin", "en": "Open Lune Store & Admin" }
     }
   ]
 };
@@ -1320,6 +1334,10 @@ window.getPortfolioData = function () {
         if (!parsed.showcaseProjects.some((p) => p.id === "sc-coach")) {
           const coachProj = defaults.showcaseProjects.find((p) => p.id === "sc-coach");
           if (coachProj) parsed.showcaseProjects.push(coachProj);
+        }
+        if (!parsed.showcaseProjects.some((p) => p.id === "sc-lune-accessories")) {
+          const luneAccProj = defaults.showcaseProjects.find((p) => p.id === "sc-lune-accessories");
+          if (luneAccProj) parsed.showcaseProjects.push(luneAccProj);
         }
         localStorage.setItem("me_portfolio_cms_data", JSON.stringify(parsed));
       }
