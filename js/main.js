@@ -163,6 +163,85 @@ function escapeHtml(str) {
     .replace(/"/g, "&quot;");
 }
 
+function attachInteractiveDrag({ viewportEl, getTrackEl, isDisabled, getBasePct, onStep, onSnapBack, onDragStart, onDragEnd }) {
+  if (!viewportEl) return;
+  let activePointerId = null;
+  let startX = 0;
+  let startY = 0;
+  let lastDx = 0;
+  let axisLocked = null;
+  let didDrag = false;
+
+  function onPointerMove(ev) {
+    if (activePointerId === null || ev.pointerId !== activePointerId) return;
+    const dx = ev.clientX - startX;
+    const dy = ev.clientY - startY;
+
+    if (!axisLocked) {
+      if (Math.hypot(dx, dy) < 6) return;
+      axisLocked = Math.abs(dx) >= Math.abs(dy) ? "x" : "y";
+      if (axisLocked === "y") {
+        finishDrag(ev);
+        return;
+      }
+      viewportEl.classList.add("is-grabbing");
+    }
+
+    if (axisLocked === "x") {
+      didDrag = true;
+      lastDx = dx;
+      const track = getTrackEl();
+      if (!track) return;
+      track.style.transition = "none";
+      const dragPct = (dx / Math.max(1, viewportEl.clientWidth)) * 100;
+      track.style.transform = `translateX(${getBasePct() + dragPct}%)`;
+    }
+  }
+
+  function finishDrag(ev) {
+    if (activePointerId === null || ev.pointerId !== activePointerId) return;
+    activePointerId = null;
+    viewportEl.classList.remove("is-grabbing");
+    window.removeEventListener("pointermove", onPointerMove);
+    window.removeEventListener("pointerup", finishDrag);
+    window.removeEventListener("pointercancel", finishDrag);
+
+    const track = getTrackEl();
+    if (track) track.style.transition = "";
+
+    if (didDrag) {
+      const suppressClick = (clickEv) => {
+        clickEv.preventDefault();
+        clickEv.stopPropagation();
+      };
+      viewportEl.addEventListener("click", suppressClick, { capture: true, once: true });
+      setTimeout(() => viewportEl.removeEventListener("click", suppressClick, { capture: true }), 80);
+
+      if (Math.abs(lastDx) > 45) {
+        onStep(lastDx < 0 ? 1 : -1);
+      } else if (onSnapBack) {
+        onSnapBack();
+      }
+    }
+    if (onDragEnd) onDragEnd();
+  }
+
+  viewportEl.addEventListener("pointerdown", (ev) => {
+    if (ev.pointerType === "mouse" && ev.button !== 0) return;
+    if (isDisabled && isDisabled()) return;
+    activePointerId = ev.pointerId;
+    startX = ev.clientX;
+    startY = ev.clientY;
+    lastDx = 0;
+    axisLocked = null;
+    didDrag = false;
+    if (onDragStart) onDragStart();
+    window.addEventListener("pointermove", onPointerMove);
+    window.addEventListener("pointerup", finishDrag);
+    window.addEventListener("pointercancel", finishDrag);
+  });
+}
+
 document.addEventListener("DOMContentLoaded", () => {
   const htmlEl = document.documentElement;
   const langToggleBtn = document.getElementById("langToggle");
@@ -321,13 +400,7 @@ document.addEventListener("DOMContentLoaded", () => {
       `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path><polyline points="9 12 11 14 15 10"></polyline></svg>`
     ];
 
-    function renderServicesInteractive() {
-      const gridEl = document.getElementById("servicesGrid");
-      if (!gridEl || !servicesList.length) return;
-
-      const activeIdx = window.__activeServiceIdx || 0;
-      const srv = servicesList[activeIdx] || servicesList[0];
-
+    function buildServiceStageMarkup(srv, idx) {
       const impactText = srv.impact && srv.impact[lang] ? srv.impact[lang] : "";
       const impactHtml = impactText ? `<div class="service-impact-box">${escapeHtml(impactText)}</div>` : "";
       const techHtml =
@@ -343,31 +416,12 @@ document.addEventListener("DOMContentLoaded", () => {
           ? "اطلب هذه الخدمة الآن"
           : "Request This Service";
 
-      const railHtml = servicesList
-        .map(
-          (item, idx) => `
-        <button type="button" class="service-rail-item service-${escapeHtml(item.color || "blue")} ${
-            idx === activeIdx ? "active" : ""
-          }" data-service-tab="${idx}">
-          <span class="rail-num" dir="ltr">${escapeHtml(item.num || `0${idx + 1}`)}</span>
-          <span class="rail-icon">${serviceIcons[idx % serviceIcons.length]}</span>
-          <span class="rail-text">
-            <strong>${escapeHtml(item.title[lang])}</strong>
-            <small>${escapeHtml(item.pill[lang])}</small>
-          </span>
-          <svg class="icon icon-arrow rail-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <polyline points="9 18 15 12 9 6"></polyline>
-          </svg>
-        </button>`
-        )
-        .join("");
-
-      const stageHtml = `
+      return `
       <article class="service-stage service-${escapeHtml(srv.color || "blue")}">
         <div class="service-top">
           <div style="display:flex; align-items:center; gap:14px;">
             <div class="service-icon-wrap">
-              ${serviceIcons[activeIdx % serviceIcons.length]}
+              ${serviceIcons[idx % serviceIcons.length]}
             </div>
             <div>
               <span class="service-pill">${escapeHtml(srv.pill[lang])}</span>
@@ -396,11 +450,80 @@ document.addEventListener("DOMContentLoaded", () => {
           </button>
         </div>
       </article>`;
+    }
+
+    function renderServicesInteractive() {
+      const gridEl = document.getElementById("servicesGrid");
+      if (!gridEl || !servicesList.length) return;
+
+      const activeIdx = window.__activeServiceIdx || 0;
+      const srv = servicesList[activeIdx] || servicesList[0];
+
+      const railHtml = servicesList
+        .map(
+          (item, idx) => `
+        <button type="button" class="service-rail-item service-${escapeHtml(item.color || "blue")} ${
+            idx === activeIdx ? "active" : ""
+          }" data-service-tab="${idx}">
+          <span class="rail-num" dir="ltr">${escapeHtml(item.num || `0${idx + 1}`)}</span>
+          <span class="rail-icon">${serviceIcons[idx % serviceIcons.length]}</span>
+          <span class="rail-text">
+            <strong>${escapeHtml(item.title[lang])}</strong>
+            <small>${escapeHtml(item.pill[lang])}</small>
+          </span>
+          <svg class="icon icon-arrow rail-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="9 18 15 12 9 6"></polyline>
+          </svg>
+        </button>`
+        )
+        .join("");
+
+      const desktopStageHtml = buildServiceStageMarkup(srv, activeIdx);
+
+      const mobileSlidesHtml = servicesList
+        .map(
+          (item, idx) =>
+            `<div class="services-mobile-slide">${buildServiceStageMarkup(item, idx)}</div>`
+        )
+        .join("");
+
+      const mobileDotsHtml = servicesList
+        .map(
+          (item, idx) =>
+            `<button type="button" class="srv-mob-dot ${idx === activeIdx ? "active" : ""}" data-srv-dot="${idx}" aria-label="Service ${
+              idx + 1
+            }">${escapeHtml(item.num || `0${idx + 1}`)}</button>`
+        )
+        .join("");
 
       gridEl.innerHTML = `
         <div class="services-rail">${railHtml}</div>
-        <div class="services-stage-wrap">${stageHtml}</div>
+        <div class="services-stage-wrap">${desktopStageHtml}</div>
+        <div class="services-mobile-carousel">
+          <div class="srv-mob-controls">
+            <div class="srv-mob-dots">${mobileDotsHtml}</div>
+            <div class="srv-mob-arrows" dir="ltr">
+              <button type="button" class="srv-mob-arrow" id="srvMobPrev" aria-label="Previous Service">‹</button>
+              <button type="button" class="srv-mob-arrow" id="srvMobNext" aria-label="Next Service">›</button>
+            </div>
+          </div>
+          <div class="services-mobile-viewport" id="srvMobileViewport" dir="ltr">
+            <div class="services-mobile-track" id="srvMobileTrack" style="transform: translateX(-${activeIdx * 100}%);">
+              ${mobileSlidesHtml}
+            </div>
+          </div>
+        </div>
       `;
+
+      function syncMobileCarousel(nextIdx) {
+        const count = servicesList.length;
+        const safeIdx = ((nextIdx % count) + count) % count;
+        window.__activeServiceIdx = safeIdx;
+        const track = document.getElementById("srvMobileTrack");
+        if (track) track.style.transform = `translateX(-${safeIdx * 100}%)`;
+        gridEl.querySelectorAll(".srv-mob-dot").forEach((d, i) => d.classList.toggle("active", i === safeIdx));
+        gridEl.querySelectorAll(".service-rail-item").forEach((r, i) => r.classList.toggle("active", i === safeIdx));
+      }
 
       gridEl.querySelectorAll(".service-rail-item").forEach((tab) => {
         tab.addEventListener("click", () => {
@@ -409,12 +532,38 @@ document.addEventListener("DOMContentLoaded", () => {
         });
       });
 
-      const ctaBtn = gridEl.querySelector(".service-cta-btn");
-      if (ctaBtn) {
+      gridEl.querySelectorAll(".srv-mob-dot").forEach((dot) => {
+        dot.addEventListener("click", () => {
+          syncMobileCarousel(parseInt(dot.getAttribute("data-srv-dot"), 10) || 0);
+        });
+      });
+
+      document.getElementById("srvMobPrev")?.addEventListener("click", () => {
+        syncMobileCarousel((window.__activeServiceIdx || 0) - 1);
+      });
+
+      document.getElementById("srvMobNext")?.addEventListener("click", () => {
+        syncMobileCarousel((window.__activeServiceIdx || 0) + 1);
+      });
+
+      // Live Mouse & Touch Drag Support on Mobile Services Carousel
+      const mobVp = document.getElementById("srvMobileViewport");
+      if (mobVp) {
+        attachInteractiveDrag({
+          viewportEl: mobVp,
+          getTrackEl: () => document.getElementById("srvMobileTrack"),
+          isDisabled: () => window.innerWidth > 960,
+          getBasePct: () => -((window.__activeServiceIdx || 0) * 100),
+          onStep: (delta) => syncMobileCarousel((window.__activeServiceIdx || 0) + delta),
+          onSnapBack: () => syncMobileCarousel(window.__activeServiceIdx || 0)
+        });
+      }
+
+      gridEl.querySelectorAll(".service-cta-btn").forEach((ctaBtn) => {
         ctaBtn.addEventListener("click", () => {
           const subjectTitle = ctaBtn.getAttribute("data-service-subject") || "";
           if (window.PortfolioAnalytics) {
-            window.PortfolioAnalytics.recordEvent("service_click", { index: activeIdx, title: subjectTitle });
+            window.PortfolioAnalytics.recordEvent("service_click", { index: window.__activeServiceIdx || 0, title: subjectTitle });
           }
           const subjectInput = document.getElementById("senderSubject");
           const contactSection = document.getElementById("contact");
@@ -427,7 +576,7 @@ document.addEventListener("DOMContentLoaded", () => {
             }, 550);
           }
         });
-      }
+      });
     }
 
     renderServicesInteractive();
@@ -776,8 +925,12 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape" && timelineModal && timelineModal.classList.contains("open")) {
-      closeModal();
+    if (e.key === "Escape") {
+      if (timelineModal && timelineModal.classList.contains("open")) closeModal();
+      const pv = document.getElementById("projectPreviewModal");
+      if (pv && pv.classList.contains("open") && typeof closeProjectPreviewModal === "function") {
+        closeProjectPreviewModal();
+      }
     }
   });
 
@@ -869,9 +1022,12 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  // 9. Live Projects Carousel Controller
+  // 9. Live Projects Showcase (Filters + Grid/Carousel Toggle + Touch Swipe + Live Preview Modal)
   let carouselIndex = 0;
   let carouselTimer = null;
+  let activeShowcaseFilter = "all";
+  let showcaseGridMode = false;
+  let currentPreviewProjectTitle = "";
 
   function getVisibleCarouselCount() {
     if (window.innerWidth <= 640) return 1;
@@ -879,10 +1035,117 @@ document.addEventListener("DOMContentLoaded", () => {
     return 3;
   }
 
+  function classifyShowcaseProject(item) {
+    const id = String(item.id || "").toLowerCase();
+    const haystack = `${id} ${item.url || ""} ${(item.tech || []).join(" ")}`.toLowerCase();
+    if (haystack.includes("redtrix") || haystack.includes("supermarket") || haystack.includes("lune") || haystack.includes("veloura") || haystack.includes("e-commerce")) {
+      return "stores";
+    }
+    if (haystack.includes("creator") || haystack.includes("architect") || haystack.includes("coach")) {
+      return "portfolios";
+    }
+    return "landing";
+  }
+
+  function renderShowcaseFilterBar(allItems, lang) {
+    const row = document.getElementById("showcaseFilterRow");
+    if (!row) return;
+    const filters = [
+      { key: "all", ar: `الكل (${allItems.length})`, en: `All (${allItems.length})` },
+      { key: "stores", ar: "متاجر وطلب واتساب", en: "Stores & WhatsApp" },
+      { key: "portfolios", ar: "بورتفوليو وحجوزات", en: "Portfolios & Booking" },
+      { key: "landing", ar: "منصات ومطاعم وطب", en: "Platforms & Landing" }
+    ];
+
+    row.innerHTML = filters
+      .map(
+        (f) =>
+          `<button type="button" class="sc-filter-btn ${activeShowcaseFilter === f.key ? "active" : ""}" data-sc-filter="${f.key}">${escapeHtml(
+            f[lang]
+          )}</button>`
+      )
+      .join("");
+
+    row.querySelectorAll(".sc-filter-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        activeShowcaseFilter = btn.getAttribute("data-sc-filter") || "all";
+        window.renderProjectsCarousel(window.getPortfolioData().showcaseProjects || [], currentLang);
+      });
+    });
+
+    const modeBtn = document.getElementById("showcaseModeBtn");
+    if (modeBtn) {
+      modeBtn.classList.toggle("active", showcaseGridMode);
+      modeBtn.textContent = showcaseGridMode
+        ? lang === "ar"
+          ? "عرض كسلايدر (كاروسيل)"
+          : "Carousel View"
+        : lang === "ar"
+        ? `عرض الكل (${allItems.length}) كشبكة`
+        : `View All (${allItems.length}) Grid`;
+    }
+  }
+
+  function openProjectPreviewModal(url, titleText) {
+    const modal = document.getElementById("projectPreviewModal");
+    const iframe = document.getElementById("projectPreviewIframe");
+    const titleEl = document.getElementById("previewModalTitle");
+    const extLink = document.getElementById("previewExternalLink");
+    const stage = document.getElementById("previewIframeStage");
+    if (!modal || !iframe) return;
+
+    currentPreviewProjectTitle = titleText;
+    if (titleEl) titleEl.textContent = titleText;
+    if (extLink) extLink.href = url;
+    if (stage) stage.classList.remove("is-mobile");
+    modal.querySelectorAll(".device-btn").forEach((b) => b.classList.toggle("active", b.getAttribute("data-device") === "desktop"));
+
+    iframe.src = url;
+    modal.classList.add("open");
+    modal.setAttribute("aria-hidden", "false");
+    document.body.style.overflow = "hidden";
+    stopCarouselAutoplay();
+  }
+
+  function closeProjectPreviewModal() {
+    const modal = document.getElementById("projectPreviewModal");
+    const iframe = document.getElementById("projectPreviewIframe");
+    if (!modal) return;
+    modal.classList.remove("open");
+    modal.setAttribute("aria-hidden", "true");
+    if (iframe) iframe.src = "about:blank";
+    document.body.style.overflow = "";
+    if (!showcaseGridMode) startCarouselAutoplay();
+  }
+
+  function requestSimilarProject(titleText) {
+    const subjectInput = document.getElementById("senderSubject");
+    const msgInput = document.getElementById("senderMessage");
+    const contactSec = document.getElementById("contact");
+    if (subjectInput) {
+      subjectInput.value = currentLang === "ar" ? `طلب مشروع مشابه لـ: ${titleText}` : `Similar Project Inquiry: ${titleText}`;
+    }
+    if (msgInput && !msgInput.value.trim()) {
+      msgInput.value =
+        currentLang === "ar"
+          ? `أعجبني نموذج (${titleText}) وأرغب في تصميم وتنفيذ موقع مشابه لنشاطي.`
+          : `I liked the (${titleText}) live demo and would like a tailored version for my business.`;
+    }
+    if (contactSec) {
+      contactSec.scrollIntoView({ behavior: "smooth" });
+      setTimeout(() => document.getElementById("senderName")?.focus(), 550);
+    }
+  }
+
   function updateCarouselTransform() {
     const track = document.getElementById("projectsCarouselTrack");
     const dotsWrap = document.getElementById("projectsCarouselDots");
     if (!track) return;
+
+    if (showcaseGridMode) {
+      track.style.transform = "none";
+      return;
+    }
 
     const totalSlides = track.children.length;
     const visible = getVisibleCarouselCount();
@@ -905,11 +1168,21 @@ document.addEventListener("DOMContentLoaded", () => {
     const dotsWrap = document.getElementById("projectsCarouselDots");
     if (!track) return;
 
-    track.innerHTML = (items || [])
+    const allItems = items || [];
+    renderShowcaseFilterBar(allItems, lang);
+
+    const visibleItems =
+      activeShowcaseFilter === "all"
+        ? allItems
+        : allItems.filter((it) => classifyShowcaseProject(it) === activeShowcaseFilter);
+
+    track.innerHTML = visibleItems
       .map((item) => {
         const isInternalAnchor = (item.url || "").startsWith("#");
         const targetAttr = isInternalAnchor ? "" : 'target="_blank" rel="noopener noreferrer"';
-        const ctaText = (item.cta && item.cta[lang]) || (lang === "ar" ? "معاينة المشروع" : "Open Project");
+        const ctaText = (item.cta && item.cta[lang]) || (lang === "ar" ? "فتح المشروع ↗" : "Open Demo ↗");
+        const previewBtnText = lang === "ar" ? "معاينة هنا" : "Live Preview";
+        const askSimilarText = lang === "ar" ? "اطلب مثله" : "Request Similar";
         const titleText = (item.title && (item.title[lang] || item.title.ar || item.title.en)) || "";
         const catObj = item.category || item.subtitle || {};
         const catText = catObj[lang] || catObj.ar || catObj.en || "";
@@ -934,13 +1207,23 @@ document.addEventListener("DOMContentLoaded", () => {
               <div class="showcase-tech">
                 ${(item.tech || []).map((t) => `<span dir="ltr">${escapeHtml(t)}</span>`).join("")}
               </div>
-              <a href="${escapeHtml(item.url || "#")}" ${targetAttr} class="showcase-link-btn">
-                <span>${escapeHtml(ctaText)}</span>
-                <svg class="icon icon-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-                  <line x1="5" y1="12" x2="19" y2="12"></line>
-                  <polyline points="12 5 19 12 12 19"></polyline>
-                </svg>
-              </a>
+              <div class="showcase-card-actions">
+                <a href="${escapeHtml(item.url || "#")}" ${targetAttr} class="showcase-link-btn">
+                  <span>${escapeHtml(ctaText)}</span>
+                  <svg class="icon icon-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                    <line x1="5" y1="12" x2="19" y2="12"></line>
+                    <polyline points="12 5 19 12 12 19"></polyline>
+                  </svg>
+                </a>
+                <div class="showcase-sub-actions">
+                  <button type="button" class="showcase-mini-btn js-inline-preview" data-url="${escapeHtml(item.url || "#")}" data-title="${escapeHtml(titleText)}">
+                    <span>🖥️</span><span>${escapeHtml(previewBtnText)}</span>
+                  </button>
+                  <button type="button" class="showcase-mini-btn js-ask-similar" data-title="${escapeHtml(titleText)}">
+                    <span>💬</span><span>${escapeHtml(askSimilarText)}</span>
+                  </button>
+                </div>
+              </div>
             </div>
           </article>
         </div>
@@ -948,9 +1231,22 @@ document.addEventListener("DOMContentLoaded", () => {
       })
       .join("");
 
+    track.querySelectorAll(".js-inline-preview").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        openProjectPreviewModal(btn.getAttribute("data-url"), btn.getAttribute("data-title"));
+      });
+    });
+
+    track.querySelectorAll(".js-ask-similar").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        requestSimilarProject(btn.getAttribute("data-title"));
+      });
+    });
+
     const visible = getVisibleCarouselCount();
-    const needsSliding = items.length > visible;
-    track.classList.toggle("centered", !needsSliding);
+    const needsSliding = !showcaseGridMode && visibleItems.length > visible;
+    track.classList.toggle("grid-mode", showcaseGridMode);
+    track.classList.toggle("centered", !showcaseGridMode && !needsSliding);
 
     const controlsEl = document.querySelector(".carousel-controls");
     if (controlsEl) {
@@ -963,7 +1259,7 @@ document.addEventListener("DOMContentLoaded", () => {
         dotsWrap.style.display = "none";
       } else {
         dotsWrap.style.display = "flex";
-        const pages = Math.max(1, items.length - visible + 1);
+        const pages = Math.max(1, visibleItems.length - visible + 1);
         dotsWrap.innerHTML = Array.from({ length: pages })
           .map(
             (_, idx) =>
@@ -1036,8 +1332,64 @@ document.addEventListener("DOMContentLoaded", () => {
 
   if (carouselViewport) {
     carouselViewport.addEventListener("mouseenter", stopCarouselAutoplay);
-    carouselViewport.addEventListener("mouseleave", startCarouselAutoplay);
+    carouselViewport.addEventListener("mouseleave", () => {
+      if (!showcaseGridMode) startCarouselAutoplay();
+    });
+
+    // Live Mouse & Touch Dragging on Live Projects Carousel
+    attachInteractiveDrag({
+      viewportEl: carouselViewport,
+      getTrackEl: () => document.getElementById("projectsCarouselTrack"),
+      isDisabled: () => {
+        const track = document.getElementById("projectsCarouselTrack");
+        if (showcaseGridMode || !track) return true;
+        return track.children.length <= getVisibleCarouselCount();
+      },
+      getBasePct: () => -(carouselIndex * (100 / getVisibleCarouselCount())),
+      onDragStart: stopCarouselAutoplay,
+      onDragEnd: () => {
+        if (!showcaseGridMode) startCarouselAutoplay();
+      },
+      onStep: (delta) => {
+        const track = document.getElementById("projectsCarouselTrack");
+        if (!track) return;
+        const visible = getVisibleCarouselCount();
+        const maxIdx = Math.max(0, track.children.length - visible);
+        carouselIndex = delta > 0 ? (carouselIndex >= maxIdx ? 0 : carouselIndex + 1) : carouselIndex <= 0 ? maxIdx : carouselIndex - 1;
+        updateCarouselTransform();
+      },
+      onSnapBack: updateCarouselTransform
+    });
   }
+
+  document.getElementById("showcaseModeBtn")?.addEventListener("click", () => {
+    showcaseGridMode = !showcaseGridMode;
+    window.renderProjectsCarousel(window.getPortfolioData().showcaseProjects || [], currentLang);
+    if (showcaseGridMode) {
+      stopCarouselAutoplay();
+    } else {
+      startCarouselAutoplay();
+    }
+  });
+
+  // Live Preview Modal Device Toggle & Close Handlers
+  document.getElementById("closePreviewModalBtn")?.addEventListener("click", closeProjectPreviewModal);
+  document.getElementById("projectPreviewModal")?.addEventListener("click", (e) => {
+    if (e.target.id === "projectPreviewModal") closeProjectPreviewModal();
+  });
+  document.getElementById("previewRequestBtn")?.addEventListener("click", () => {
+    const title = currentPreviewProjectTitle;
+    closeProjectPreviewModal();
+    requestSimilarProject(title);
+  });
+  document.querySelectorAll("#projectPreviewModal .device-btn").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const dev = btn.getAttribute("data-device");
+      document.querySelectorAll("#projectPreviewModal .device-btn").forEach((b) => b.classList.toggle("active", b === btn));
+      const stage = document.getElementById("previewIframeStage");
+      if (stage) stage.classList.toggle("is-mobile", dev === "mobile");
+    });
+  });
 
   window.addEventListener("resize", () => {
     const data = window.getPortfolioData();
