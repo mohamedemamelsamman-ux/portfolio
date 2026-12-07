@@ -1,12 +1,12 @@
 /* ==========================================================================
    LUNE Accessories & Gifts — Shared Storefront & Admin State
-   Designed to map cleanly to ASP.NET Core MVC + EF Core + SQL Server tables:
-   Categories, Products, ProductVariants, GiftAddons, Orders, CorporateInquiries, Reviews
+   Grounded in actual products & packaging from Instagram @lune5_7
+   (Prices are editable anytime via admin.html before connecting SQL Server)
    ========================================================================== */
 (function (global) {
   'use strict';
 
-  const STORAGE_KEY = 'lune_accessories_prototype_v1';
+  const STORAGE_KEY = 'lune_accessories_prototype_v2';
 
   const DEFAULT_DATA = {
     brand: {
@@ -25,133 +25,183 @@
       freeShippingThreshold: 950
     },
 
+    heroSlides: [
+      {
+        id: 'hs-1',
+        image: 'assets/images/ig-giftbox-tied.jpg',
+        kickerAr: 'PACKED WITH LOVE • @LUNE5_7',
+        kickerEn: 'PACKED WITH LOVE • @LUNE5_7',
+        titleAr: 'من بنت بتحب التفاصيل.. لكل بنت بتحب التميز.',
+        titleEn: 'Thoughtful Details, Wrapped to Cherish.',
+        subAr: 'كل باكدج في Lune معمول بحب واهتمام بشريط الستان وشمعة البابل وختم البراند.',
+        subEn: 'Signature kraft gift boxes tied in white satin with scented bubble candles and custom cards.'
+      },
+      {
+        id: 'hs-2',
+        image: 'assets/images/ig-mushaf-locket.jpg',
+        kickerAr: 'PURE STAINLESS STEEL 316',
+        kickerEn: 'PURE STAINLESS STEEL 316',
+        titleAr: 'سلسلة المصحف.. فخامة كالذهب بظبط.',
+        titleEn: 'Engraved Book Locket on Gold Rope Chain.',
+        subAr: 'استانلس بيور عيار 316 ثابت اللون مع قفل محكم يفتح لإضافة صورة أو ذكرى.',
+        subEn: 'Tarnish-resistant 316L stainless steel with a hinged keepsake locket design.'
+      },
+      {
+        id: 'hs-3',
+        image: 'assets/images/ig-leaf-collar.jpg',
+        kickerAr: 'STATEMENT COLLECTION',
+        kickerEn: 'STATEMENT COLLECTION',
+        titleAr: 'كوليه أوراق الشجر لحضور يخطف الأنظار.',
+        titleEn: 'Botanical Crystal Collar Statements.',
+        subAr: 'قطع بارزة مرصعة بالكريستال تناسب السهرات والمناسبات الخاصة.',
+        subEn: 'Sculpted leaf silhouettes illuminated with fine crystal pavé.'
+      },
+      {
+        id: 'hs-4',
+        image: 'assets/images/ig-giftbox-jewelry.jpg',
+        kickerAr: 'READY-TO-GIFT BOXES',
+        kickerEn: 'READY-TO-GIFT BOXES',
+        titleAr: 'تجهيز كامل لبوكسات الهدايا والشركات.',
+        titleEn: 'Curated Sets Ready Inside Every Box.',
+        subAr: 'تغليف ورق Lune النباتي الفاخر مع كارت تهنئة باسم من تحبين.',
+        subEn: 'Layered floral tissue wrap, branded wax seal, and coordinated jewelry pieces.'
+      }
+    ],
+
     categories: [
       { id: 'all', labelAr: 'الكل', labelEn: 'All Pieces' },
-      { id: 'necklaces', labelAr: 'سلاسل وقلائد', labelEn: 'Necklaces' },
-      { id: 'bracelets', labelAr: 'أساور', labelEn: 'Bracelets' },
-      { id: 'sets', labelAr: 'أطقم وحلقان', labelEn: 'Sets & Earrings' },
-      { id: 'packaging', labelAr: 'بوكسات وشموع', labelEn: 'Boxes & Candles' }
+      { id: 'necklaces', labelAr: 'سلاسل وكوليهات', labelEn: 'Necklaces' },
+      { id: 'bracelets', labelAr: 'أساور وانسيالات', labelEn: 'Bracelets' },
+      { id: 'sets', labelAr: 'أطقم فاخرة', labelEn: 'Jewelry Sets' },
+      { id: 'packaging', labelAr: 'بوكسات وباكدج', labelEn: 'Gift Boxes' }
     ],
 
     products: [
       {
         id: 'p-101',
         category: 'necklaces',
-        nameAr: 'سلسلة المصحف / الكتاب المفتوح بسلسلة مجدولة',
-        nameEn: 'Rope-Chain Engraved Book Locket Necklace',
-        descAr: 'قلادة فاخرة بتفاصيل دقيقة وسلسلة حبل لامعة ضد تغير اللون — مثالية كهدية راقية تحمل معنى خاص.',
-        descEn: 'Intricate miniature book-locket pendant on a durable anti-tarnish rope chain — crafted for meaningful gifting.',
-        badgeAr: 'الأكثر طلباً',
-        badgeEn: 'Best Seller',
+        nameAr: 'سلسلة المصحف — استانلس بيور عيار 316',
+        nameEn: '316L Stainless Steel Mushaf Book Locket',
+        descAr: 'سلسلة مجدولة مطلية كلون الذهب تماماً مع دلاية المصحف القابلة للفتح — استانلس بيور لا يتغير لونه.',
+        descEn: 'Pure 316L stainless steel rope-chain necklace with a detailed hinged Quran/book locket in lasting gold tone.',
+        badgeAr: 'من أحدث البوستات',
+        badgeEn: 'IG Favorite',
         price: 340,
-        oldPrice: 410,
-        image: 'assets/images/gold-set.svg',
+        oldPrice: null,
+        image: 'assets/images/ig-mushaf-locket.jpg',
+        igUrl: 'https://www.instagram.com/lune5_7/p/DglTBRIEfro/',
         isActive: true,
         variants: [
-          { id: 'v-101-g', labelAr: 'ذهبي 18K', labelEn: 'Gold Plated', colorHex: '#c79a4b', sku: 'LN-NL-101G', stock: 14 },
-          { id: 'v-101-s', labelAr: 'فضي', labelEn: 'Silver', colorHex: '#b9bfc7', sku: 'LN-NL-101S', stock: 7 }
+          { id: 'v-101-g', labelAr: 'ذهبي عيار 316', labelEn: 'Gold Tone 316L', colorHex: '#c79a4b', sku: 'LN-MSH-316G', stock: 12 },
+          { id: 'v-101-pair', labelAr: 'طقم سلسلتين', labelEn: 'Duo Set', colorHex: '#e2bd70', sku: 'LN-MSH-DUO', stock: 5 }
         ]
       },
       {
         id: 'p-102',
         category: 'necklaces',
-        nameAr: 'قلادة الشمس والهلال السماوية',
-        nameEn: 'Celestial Sun & Crescent Moon Pendant',
-        descAr: 'تصميم مستوحى من اسم Lune يجمع بين إشراقة الشمس ونعومة الهلال مع ترصيع زيركون دقيق.',
-        descEn: 'Signature Lune silhouette uniting a sculpted sun & crescent moon motif with fine zirconia sparkles.',
-        badgeAr: 'قطعة مميزة',
-        badgeEn: 'Signature',
-        price: 295,
-        oldPrice: 350,
-        image: 'assets/images/silver-celestial.svg',
+        nameAr: 'كوليه أوراق الشجر المرصع بالكريستال (حجم كبير)',
+        nameEn: 'Statement Leaf & Crystal Y-Necklace',
+        descAr: 'أشيك كوليه بحجم كبير وتصميم أوراق متدرجة مرصعة بفصوص لامعة للمناسبات والسهرات.',
+        descEn: 'Eye-catching cascading leaf Y-collar embellished with shimmering pavé crystals on warm gold links.',
+        badgeAr: 'تصميم مميز',
+        badgeEn: 'Statement',
+        price: 420,
+        oldPrice: null,
+        image: 'assets/images/ig-leaf-collar.jpg',
+        igUrl: 'https://www.instagram.com/lune5_7/p/DglQrCAEXMM/',
         isActive: true,
         variants: [
-          { id: 'v-102-s', labelAr: 'فضي', labelEn: 'Silver', colorHex: '#b9bfc7', sku: 'LN-NL-102S', stock: 11 },
-          { id: 'v-102-g', labelAr: 'ذهبي', labelEn: 'Gold', colorHex: '#c79a4b', sku: 'LN-NL-102G', stock: 9 }
+          { id: 'v-102-g', labelAr: 'ذهبي شامبين', labelEn: 'Champagne Gold', colorHex: '#d1a24e', sku: 'LN-COL-204G', stock: 8 }
         ]
       },
       {
         id: 'p-103',
         category: 'bracelets',
-        nameAr: 'إسورة التنس المرصعة بقلب زيركون',
-        nameEn: 'Sparkling Heart Tennis Bracelet',
-        descAr: 'إسورة ناعمة بلمعة كريستال هادئة وقفل آمن، تليق بالارتداء اليومي والمناسبات.',
-        descEn: 'Delicate crystal-cut zirconia tennis bracelet centered with a heart clasp for effortless daily shine.',
-        badgeAr: 'وصل حديثاً',
-        badgeEn: 'New Drop',
-        price: 280,
-        oldPrice: 330,
-        image: 'assets/images/silver-celestial.svg',
+        nameAr: 'الانسيال الباندورا الشداد بكل ألوانه',
+        nameEn: 'Crystal Heart Drawstring Bracelet (5 Colors)',
+        descAr: 'انسيال تنس فضي لامع بقفل شداد عملي ودلاية قلب ملونة — متاح بـ 5 ألوان جذابة.',
+        descEn: 'Adjustable slider tennis bracelet with pavé frame and colored heart stone in 5 signature shades.',
+        badgeAr: '5 ألوان متاحة',
+        badgeEn: '5 Colors',
+        price: 265,
+        oldPrice: null,
+        image: 'assets/images/ig-pandora-bracelet.jpg',
+        igUrl: 'https://www.instagram.com/lune5_7/reel/DglNcUwt-N-/',
         isActive: true,
         variants: [
-          { id: 'v-103-s', labelAr: 'فضي زيركون', labelEn: 'Silver Zircon', colorHex: '#b9bfc7', sku: 'LN-BR-103S', stock: 16 },
-          { id: 'v-103-g', labelAr: 'ذهبي شامبين', labelEn: 'Champagne Gold', colorHex: '#d1a85e', sku: 'LN-BR-103G', stock: 4 }
+          { id: 'v-103-pu', labelAr: 'موف أرجواني', labelEn: 'Amethyst Purple', colorHex: '#7e3af2', sku: 'LN-BND-PUR', stock: 10 },
+          { id: 'v-103-bl', labelAr: 'أزرق سماوي', labelEn: 'Sky Blue', colorHex: '#60a5fa', sku: 'LN-BND-BLU', stock: 9 },
+          { id: 'v-103-gr', labelAr: 'أخضر زمردي', labelEn: 'Emerald', colorHex: '#059669', sku: 'LN-BND-GRN', stock: 7 },
+          { id: 'v-103-rd', labelAr: 'أحمر ياقوتي', labelEn: 'Ruby Red', colorHex: '#dc2626', sku: 'LN-BND-RED', stock: 4 },
+          { id: 'v-103-wh', labelAr: 'أبيض شفاف', labelEn: 'Clear Crystal', colorHex: '#e5e7eb', sku: 'LN-BND-CLR', stock: 11 }
         ]
       },
       {
         id: 'p-104',
-        category: 'sets',
-        nameAr: 'طقم أوراق الشجر الذهبي (قلادة + حلق + خاتم)',
-        nameEn: 'Botanical Gold Leaf Trio Set',
-        descAr: 'طقم متكامل بتفاصيل أوراق ناعمة يجمع بين الرقة والفخامة في كل تفصيلة.',
-        descEn: 'Curated three-piece botanical gold set including dainty necklace, leaf drops, and minimalist ring.',
-        badgeAr: 'طقم هدية',
-        badgeEn: 'Gift Trio',
-        price: 540,
-        oldPrice: 650,
-        image: 'assets/images/gold-set.svg',
+        category: 'packaging',
+        nameAr: 'باكدج Lune الفاخر بالتغليف الكامل + شمعة بابل',
+        nameEn: 'Lune Signature Kraft Box + Satin & Candle Bundle',
+        descAr: 'بوكس كرافت مربوط بشريط ستان أبيض وختم Lune + شمعة بابل بيضاء + كارت شكر مطبوع.',
+        descEn: 'Hand-wrapped kraft gift box finished with white satin ribbon, Lune logo seal, bubble candle & card.',
+        badgeAr: 'تغليف Lune الأصلي',
+        badgeEn: 'Original Wrap',
+        price: 240,
+        oldPrice: null,
+        image: 'assets/images/ig-giftbox-tied.jpg',
+        igUrl: 'https://www.instagram.com/lune5_7/p/DZPrsT6DD13/',
         isActive: true,
         variants: [
-          { id: 'v-104-g', labelAr: 'ذهبي مطفي', labelEn: 'Brushed Gold', colorHex: '#c79a4b', sku: 'LN-ST-104G', stock: 6 }
+          { id: 'v-104-s', labelAr: 'ستان أبيض + شمعة', labelEn: 'White Satin + Candle', colorHex: '#f5f0e8', sku: 'LN-PKG-001', stock: 20 }
         ]
       },
       {
         id: 'p-105',
-        category: 'packaging',
-        nameAr: 'بوكس Lune التوقيع الجاهز للإهداء',
-        nameEn: 'Lune Signature Ready-to-Gift Box',
-        descAr: 'بوكس كرافت فاخر بشريط ستان + ختم Lune + شمعة بابل بيضاء + علبة مخمل + كارت إهداء مكتوب.',
-        descEn: 'Complete presentation bundle: Kraft box with satin ribbon, round wax seal, white bubble candle & custom card.',
-        badgeAr: 'جاهز للإهداء',
-        badgeEn: 'Gift Ready',
-        price: 220,
-        oldPrice: 265,
-        image: 'assets/images/hero-giftbox.svg',
+        category: 'sets',
+        nameAr: 'طقم أوراق الزيتون الفاخر داخل علبة مخمل',
+        nameEn: 'Olive-Leaf Crystal Trio Set in Velvet Box',
+        descAr: 'طقم متناسق من سلسلة وإسورة وخاتم بتصميم أغصان الزيتون المرصعة داخل علبة عرض أنيقة.',
+        descEn: 'Coordinated necklace, bracelet, and ring olive-leaf crystal set presented inside a soft velvet box.',
+        badgeAr: 'طقم متكامل',
+        badgeEn: 'Velvet Set',
+        price: 560,
+        oldPrice: null,
+        image: 'assets/images/ig-olive-velvet-set.jpg',
+        igUrl: 'https://www.instagram.com/lune5_7/reel/DglLDaIN4ju/',
         isActive: true,
         variants: [
-          { id: 'v-105-c', labelAr: 'شامبين كريمي', labelEn: 'Cream Satin', colorHex: '#dfd1be', sku: 'LN-BX-105C', stock: 22 },
-          { id: 'v-105-b', labelAr: 'عنابي مخملي', labelEn: 'Burgundy Velvet', colorHex: '#6c2430', sku: 'LN-BX-105B', stock: 12 }
+          { id: 'v-105-g', labelAr: 'ذهبي مرصع', labelEn: 'Gold Pavé', colorHex: '#c79a4b', sku: 'LN-SET-501G', stock: 5 }
         ]
       },
       {
         id: 'p-106',
-        category: 'packaging',
-        nameAr: 'علبة مخمل فاخرة + شمعة بابل عطرية',
-        nameEn: 'Velvet Jewelry Box & Bubble Candle Duo',
-        descAr: 'لمسة ديكور دافئة تحفظ مجوهراتك بأناقة وتضيف رائحة هادئة لطاولة الزينة.',
-        descEn: 'Plush velvet keepsake ring/necklace case paired with a scented sculptural soy bubble candle.',
-        badgeAr: 'تغليف خاص',
-        badgeEn: 'Atelier Care',
-        price: 175,
-        oldPrice: 210,
-        image: 'assets/images/velvet-candle.svg',
+        category: 'sets',
+        nameAr: 'بوكس الهدايا المتكامل (نجمة البوصلة + فراشة لؤلؤ + أساور)',
+        nameEn: 'Curated Gift Box (Starburst + Butterfly Pearl + Bangles)',
+        descAr: 'بوكس جاهز للإهداء يضم سلسلتين وأساور ذهبية ملفوفة بورق Lune النباتي وكارت تهنئة.',
+        descEn: 'Ready-to-gift kraft box featuring starburst pendant necklace, pearl drop chain, bangles & floral wrap.',
+        badgeAr: 'جاهز للإهداء',
+        badgeEn: 'Gift Ready',
+        price: 680,
+        oldPrice: null,
+        image: 'assets/images/ig-giftbox-jewelry.jpg',
+        igUrl: 'https://www.instagram.com/lune5_7/p/DZPrsT6DD13/',
         isActive: true,
         variants: [
-          { id: 'v-106-b', labelAr: 'عنابي / كريمي', labelEn: 'Burgundy / Cream', colorHex: '#7d2837', sku: 'LN-PK-106B', stock: 3 }
+          { id: 'v-106-g', labelAr: 'باكدج ذهبي كامل', labelEn: 'Full Gold Curated', colorHex: '#cfa04d', sku: 'LN-BOX-680', stock: 3 }
         ]
       }
     ],
 
     giftBoxes: [
       { id: 'box-kraft', nameAr: 'بوكس كرافت + شريط ستان وختم Lune', nameEn: 'Signature Kraft Box + Satin Ribbon & Seal', price: 65, isActive: true },
-      { id: 'box-velvet-cream', nameAr: 'بوكس مخمل كريمي فاخر', nameEn: 'Luxury Cream Velvet Box', price: 115, isActive: true },
-      { id: 'box-velvet-burgundy', nameAr: 'بوكس مخمل عنابي ملكي', nameEn: 'Royal Burgundy Velvet Box', price: 125, isActive: true }
+      { id: 'box-floral', nameAr: 'بوكس كرافت + ورق تغليف نباتي + كارت Lune', nameEn: 'Kraft Box + Botanical Tissue Wrap + Card', price: 95, isActive: true },
+      { id: 'box-velvet-burgundy', nameAr: 'بوكس مخمل عنابي فاخر', nameEn: 'Royal Burgundy Velvet Jewelry Case', price: 130, isActive: true }
     ],
 
     giftAddons: [
       { id: 'add-candle', nameAr: 'شمعة بابل بيضاء عطرية', nameEn: 'White Scented Bubble Candle', price: 85, isActive: true },
-      { id: 'add-card', nameAr: 'كارت تهنئة مطبوع بخط أنيق', nameEn: 'Calligraphy Greeting Card', price: 25, isActive: true },
-      { id: 'add-flowers', nameAr: 'باقة جيبسوفيليا مجففة للتغليف', nameEn: 'Dried Baby’s Breath Accent', price: 35, isActive: true }
+      { id: 'add-card', nameAr: 'كارت تهنئة مطبوع @lune5_7', nameEn: 'Printed Greeting Card @lune5_7', price: 25, isActive: true },
+      { id: 'add-wheat', nameAr: 'أعواد قمح وجيبسوفيليا مجففة للتغليف', nameEn: 'Dried Wheat & Baby’s Breath Accent', price: 35, isActive: true }
     ],
 
     orders: [
@@ -164,15 +214,15 @@
         address: 'شارع التسعين الشمالي، كمبوند الياسمين، فيلا 14',
         paymentMethod: 'InstaPay',
         status: 'Pending',
-        giftMessage: 'كل سنة وإنتي أحلى صاحبة في الدنيا يا ندى 🤍',
-        packagingSummaryAr: 'بوكس كرافت + شمعة بابل + كارت تهنئة',
-        packagingSummaryEn: 'Kraft Box + Bubble Candle + Custom Card',
+        giftMessage: 'من بنت بتحب التفاصيل.. كل سنة وإنتي طيبة يا ندى 🤍',
+        packagingSummaryAr: 'بوكس كرافت + ورق نباتي + شمعة بابل + كارت Lune',
+        packagingSummaryEn: 'Kraft Box + Floral Wrap + Bubble Candle + Card',
         items: [
-          { nameAr: 'سلسلة المصحف / الكتاب المفتوح بسلسلة مجدولة', variantAr: 'ذهبي 18K', qty: 1, unitPrice: 340 }
+          { nameAr: 'سلسلة المصحف — استانلس بيور عيار 316', variantAr: 'ذهبي عيار 316', qty: 1, unitPrice: 340 }
         ],
-        packagingFee: 175,
+        packagingFee: 180,
         shippingFee: 65,
-        total: 580
+        total: 585
       },
       {
         id: 'LN-1041',
@@ -184,14 +234,14 @@
         paymentMethod: 'COD',
         status: 'Packed',
         giftMessage: 'هدية تخرج مبروك يا دكتورة ✨',
-        packagingSummaryAr: 'بوكس مخمل عنابي ملكي + كارت تهنئة',
-        packagingSummaryEn: 'Royal Burgundy Velvet Box + Greeting Card',
+        packagingSummaryAr: 'بوكس مخمل عنابي فاخر + كارت تهنئة',
+        packagingSummaryEn: 'Burgundy Velvet Case + Greeting Card',
         items: [
-          { nameAr: 'طقم أوراق الشجر الذهبي (قلادة + حلق + خاتم)', variantAr: 'ذهبي مطفي', qty: 1, unitPrice: 540 }
+          { nameAr: 'كوليه أوراق الشجر المرصع بالكريستال (حجم كبير)', variantAr: 'ذهبي شامبين', qty: 1, unitPrice: 420 }
         ],
-        packagingFee: 150,
+        packagingFee: 155,
         shippingFee: 65,
-        total: 755
+        total: 640
       },
       {
         id: 'LN-1040',
@@ -203,15 +253,15 @@
         paymentMethod: 'InstaPay',
         status: 'Shipped',
         giftMessage: '',
-        packagingSummaryAr: 'تغليف Lune القياسي',
-        packagingSummaryEn: 'Standard Lune Wrap',
+        packagingSummaryAr: 'بوكس كرافت + شريط ستان وختم Lune',
+        packagingSummaryEn: 'Kraft Box + Satin Ribbon & Seal',
         items: [
-          { nameAr: 'قلادة الشمس والهلال السماوية', variantAr: 'فضي', qty: 1, unitPrice: 295 },
-          { nameAr: 'إسورة التنس المرصعة بقلب زيركون', variantAr: 'فضي زيركون', qty: 1, unitPrice: 280 }
+          { nameAr: 'الانسيال الباندورا الشداد بكل ألوانه', variantAr: 'أخضر زمردي', qty: 1, unitPrice: 265 },
+          { nameAr: 'الانسيال الباندورا الشداد بكل ألوانه', variantAr: 'موف أرجواني', qty: 1, unitPrice: 265 }
         ],
-        packagingFee: 0,
+        packagingFee: 65,
         shippingFee: 65,
-        total: 640
+        total: 660
       },
       {
         id: 'LN-1039',
@@ -223,14 +273,14 @@
         paymentMethod: 'COD',
         status: 'Delivered',
         giftMessage: 'تَهَادُوا تَحَابُّوا 🤍',
-        packagingSummaryAr: 'بوكس كرافت + شمعة بابل بيضاء',
-        packagingSummaryEn: 'Kraft Box + Bubble Candle',
+        packagingSummaryAr: 'تغليف Lune الأصلي',
+        packagingSummaryEn: 'Original Lune Packaging',
         items: [
-          { nameAr: 'بوكس Lune التوقيع الجاهز للإهداء', variantAr: 'شامبين كريمي', qty: 2, unitPrice: 220 }
+          { nameAr: 'باكدج Lune الفاخر بالتغليف الكامل + شمعة بابل', variantAr: 'ستان أبيض + شمعة', qty: 2, unitPrice: 240 }
         ],
         packagingFee: 0,
         shippingFee: 65,
-        total: 505
+        total: 545
       }
     ],
 
@@ -260,7 +310,7 @@
         occasionEn: 'New Branch VIP Launch Gifting',
         budgetPerBox: '450 EGP',
         targetDate: '2026-12-28',
-        notes: 'بوكس مخمل عنابي + إسورة + شمعة بابل',
+        notes: 'بوكس كرافت + إنسيال شداد + شمعة بابل',
         status: 'Quoted'
       }
     ],
@@ -272,8 +322,8 @@
         cityAr: 'القاهرة',
         cityEn: 'Cairo',
         rating: 5,
-        textAr: 'أرقى تغليف وصلني في حياتي! البوكس بشريط الستان وشمعة البابل وكارت الإهداء خلّوا الهدية شكلها فخم جداً قبل ما تتفتح أصلاً.',
-        textEn: 'The most delicate packaging I have ever received! The satin-tied kraft box, bubble candle, and handwritten card felt so luxurious.',
+        textAr: 'أرقى تغليف وصلني في حياتي! البوكس بشريط الستان وشمعة البابل وورق التغليف المشجر خلّوا الهدية شكلها فخم جداً قبل ما تتفتح أصلاً.',
+        textEn: 'The most delicate packaging I have ever received! The satin-tied kraft box, bubble candle, and floral inner wrap felt so luxurious.',
         featured: true
       },
       {
@@ -282,8 +332,8 @@
         cityAr: 'الشيخ زايد',
         cityEn: 'Sheikh Zayed',
         rating: 5,
-        textAr: 'سلسلة المصحف الذهبي على الحقيقة أحلى من الصور بمراحل ولمعتها لسه زي ما هي من شهور.',
-        textEn: 'The gold locket necklace looks even prettier in person and the shine hasn’t tarnished after months of wear.',
+        textAr: 'سلسلة المصحف الاستانلس 316 زي الدهب بظبط ولمعتها ثابتة من شهور، والانسيال الباندورا الشداد عملي جداً.',
+        textEn: 'The 316L Mushaf necklace looks just like real gold with lasting shine, and the adjustable heart bracelet fits effortlessly.',
         featured: true
       },
       {

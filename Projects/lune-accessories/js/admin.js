@@ -530,10 +530,10 @@
       const numId = st.products.length + 101;
       const cat = fd.get('category');
       const imgMap = {
-        necklaces: 'assets/images/gold-set.svg',
-        bracelets: 'assets/images/silver-celestial.svg',
-        sets: 'assets/images/gold-set.svg',
-        packaging: 'assets/images/velvet-candle.svg'
+        necklaces: 'assets/images/ig-mushaf-locket.jpg',
+        bracelets: 'assets/images/ig-pandora-bracelet.jpg',
+        sets: 'assets/images/ig-olive-velvet-set.jpg',
+        packaging: 'assets/images/ig-giftbox-tied.jpg'
       };
       st.products.unshift({
         id: 'p-' + numId,
@@ -546,7 +546,7 @@
         badgeEn: 'New',
         price: Number(fd.get('price')) || 250,
         oldPrice: null,
-        image: imgMap[cat] || 'assets/images/hero-giftbox.svg',
+        image: imgMap[cat] || 'assets/images/ig-giftbox-tied.jpg',
         isActive: true,
         variants: [
           {

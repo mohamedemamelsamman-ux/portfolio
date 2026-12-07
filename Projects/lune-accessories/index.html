@@ -77,22 +77,31 @@
   </header>
 
   <main>
-    <!-- ==================== FULL-BLEED EDITORIAL HERO ==================== -->
+    <!-- ==================== FULL-BLEED EDITORIAL PHOTO SLIDER HERO ==================== -->
     <section class="hero-editorial" id="hero">
-      <img src="assets/images/hero-editorial-wide.svg" alt="Lune Editorial Jewelry and Luxury Gift Box" class="hero-editorial-bg" />
+      <div class="hero-slides-stage" id="heroSlidesStage"></div>
       <div class="hero-editorial-scrim" aria-hidden="true"></div>
+
       <div class="container hero-editorial-inner">
         <div class="hero-editorial-copy">
-          <span class="hero-kicker-line" data-i18n="hero.motto">LUNE ACCESSORIES • ﴿ تَهَادُوا تَحَابُّوا ﴾ 🤍</span>
-          <h1 class="hero-editorial-title" data-i18n="hero.title">
-            هدية تُحفظ.. وتفاصيل تلمع في كل لحظة.
+          <span class="hero-kicker-line" id="heroSlideKicker">PACKED WITH LOVE • @LUNE5_7</span>
+          <h1 class="hero-editorial-title" id="heroSlideTitle">
+            من بنت بتحب التفاصيل.. لكل بنت بتحب التميز.
           </h1>
-          <p class="hero-editorial-sub" data-i18n="hero.desc">
-            إكسسوارات مختارة ضد تغير اللون في تغليف Lune الفاخر بشريط الستان وشمعة البابل.
+          <p class="hero-editorial-sub" id="heroSlideSub">
+            كل باكدج في Lune معمول بحب واهتمام بشريط الستان وشمعة البابل وختم البراند.
           </p>
           <div class="hero-editorial-actions">
             <a href="#catalog" class="editorial-cta-btn" data-i18n="hero.ctaShop">تسوّقي التشكيلة</a>
             <a href="#gift-builder" class="editorial-cta-link" data-i18n="hero.ctaBox">صمّمي بوكس هديتك ←</a>
+          </div>
+        </div>
+
+        <div class="hero-slider-controls" aria-label="Slider Controls">
+          <div class="hero-slider-dots" id="heroSliderDots"></div>
+          <div class="hero-slider-arrows">
+            <button type="button" class="hero-arrow-btn" id="heroPrevBtn" aria-label="Previous slide">‹</button>
+            <button type="button" class="hero-arrow-btn" id="heroNextBtn" aria-label="Next slide">›</button>
           </div>
         </div>
       </div>
@@ -155,7 +164,7 @@
 
           <aside class="builder-summary-card">
             <div class="summary-preview-img">
-              <img src="assets/images/velvet-candle.svg" alt="Lune Velvet Box & Bubble Candle" />
+              <img src="assets/images/ig-giftbox-card.jpg" alt="Lune Gift Box Floral Wrap & Card" />
             </div>
             <div class="summary-body">
               <span class="summary-eyebrow" dir="ltr">CUSTOM GIFT SUMMARY</span>

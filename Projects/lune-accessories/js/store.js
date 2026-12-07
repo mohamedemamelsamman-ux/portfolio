@@ -140,6 +140,8 @@
   let selectedVariants = {};
   let selectedBoxId = 'box-kraft';
   let selectedAddonIds = new Set(['add-candle', 'add-card']);
+  let heroSlideIdx = 0;
+  let heroTimer = null;
   let cart = loadCart();
 
   function loadCart() {
@@ -179,11 +181,72 @@
       if (dict[k]) el.placeholder = dict[k];
     });
 
+    renderHeroSlider();
     renderCategoryFilters();
     renderProducts();
     renderGiftBuilder();
     renderReviews();
     renderCart();
+  }
+
+  function renderHeroSlider() {
+    const state = LuneStore.getState();
+    const slides = state.heroSlides || [];
+    if (!slides.length) return;
+    if (heroSlideIdx >= slides.length) heroSlideIdx = 0;
+
+    const stage = document.getElementById('heroSlidesStage');
+    const dots = document.getElementById('heroSliderDots');
+    if (!stage || !dots) return;
+
+    if (!stage.dataset.built) {
+      stage.innerHTML = slides.map((s, idx) => `
+        <div class="hero-slide-layer ${idx === heroSlideIdx ? 'active' : ''}" data-slide="${idx}">
+          <img src="${s.image}" alt="" class="hero-slide-blur" aria-hidden="true" />
+          <img src="${s.image}" alt="${lang === 'ar' ? s.titleAr : s.titleEn}" class="hero-slide-focus" />
+        </div>
+      `).join('');
+
+      dots.innerHTML = slides.map((_, idx) => `
+        <button type="button" class="hero-dot-bar ${idx === heroSlideIdx ? 'active' : ''}" data-dot="${idx}" aria-label="Slide ${idx + 1}"></button>
+      `).join('');
+
+      dots.querySelectorAll('.hero-dot-bar').forEach(btn => {
+        btn.addEventListener('click', () => {
+          heroSlideIdx = Number(btn.dataset.dot);
+          renderHeroSlider();
+          startHeroAutoplay();
+        });
+      });
+      stage.dataset.built = '1';
+    }
+
+    stage.querySelectorAll('.hero-slide-layer').forEach((layer, idx) => {
+      layer.classList.toggle('active', idx === heroSlideIdx);
+    });
+    dots.querySelectorAll('.hero-dot-bar').forEach((bar, idx) => {
+      bar.classList.toggle('active', idx === heroSlideIdx);
+    });
+
+    const cur = slides[heroSlideIdx];
+    const kickerEl = document.getElementById('heroSlideKicker');
+    const titleEl = document.getElementById('heroSlideTitle');
+    const subEl = document.getElementById('heroSlideSub');
+    if (kickerEl) kickerEl.textContent = lang === 'ar' ? cur.kickerAr : cur.kickerEn;
+    if (titleEl) titleEl.textContent = lang === 'ar' ? cur.titleAr : cur.titleEn;
+    if (subEl) subEl.textContent = lang === 'ar' ? cur.subAr : cur.subEn;
+  }
+
+  function stepHeroSlide(delta) {
+    const slides = (LuneStore.getState().heroSlides || []);
+    if (!slides.length) return;
+    heroSlideIdx = (heroSlideIdx + delta + slides.length) % slides.length;
+    renderHeroSlider();
+  }
+
+  function startHeroAutoplay() {
+    clearInterval(heroTimer);
+    heroTimer = setInterval(() => stepHeroSlide(1), 5200);
   }
 
   function renderCategoryFilters() {
@@ -338,6 +401,7 @@
           <button type="button" class="btn btn-primary btn-full" id="modalAddBtn" ${v.stock === 0 ? 'disabled' : ''}>
             ${lang === 'ar' ? 'أضيفي القطعة للحقيبة' : 'Add Piece to Bag'}
           </button>
+          ${p.igUrl ? `<a href="${p.igUrl}" target="_blank" rel="noopener noreferrer" style="display:block;text-align:center;margin-top:10px;font-size:0.84rem;color:var(--gold-dark);font-weight:700;">${lang === 'ar' ? 'عرض المنشور الأصلي على إنستجرام ↗' : 'View Original Post on Instagram ↗'}</a>` : ''}
         </div>
       </div>
     `;
@@ -664,6 +728,28 @@
     document.getElementById('checkoutForm').addEventListener('submit', handleCheckoutSubmit);
     document.getElementById('corporateForm').addEventListener('submit', handleCorporateSubmit);
 
+    const prevBtn = document.getElementById('heroPrevBtn');
+    const nextBtn = document.getElementById('heroNextBtn');
+    const heroSec = document.getElementById('hero');
+    if (prevBtn) prevBtn.addEventListener('click', () => { stepHeroSlide(-1); startHeroAutoplay(); });
+    if (nextBtn) nextBtn.addEventListener('click', () => { stepHeroSlide(1); startHeroAutoplay(); });
+    if (heroSec) {
+      heroSec.addEventListener('mouseenter', () => clearInterval(heroTimer));
+      heroSec.addEventListener('mouseleave', startHeroAutoplay);
+      let startX = null;
+      heroSec.addEventListener('pointerdown', e => { startX = e.clientX; });
+      heroSec.addEventListener('pointerup', e => {
+        if (startX === null) return;
+        const diff = e.clientX - startX;
+        startX = null;
+        if (Math.abs(diff) > 45) {
+          stepHeroSlide(diff > 0 ? -1 : 1);
+          startHeroAutoplay();
+        }
+      });
+    }
+
     applyLanguage('ar');
+    startHeroAutoplay();
   });
 })();

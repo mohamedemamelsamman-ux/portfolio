@@ -280,37 +280,83 @@ button, input, select, textarea { font-family: inherit; }
   box-shadow: 0 0 0 3px rgba(184, 137, 57, 0.14);
 }
 
-/* ==================== FULL-BLEED EDITORIAL HERO (CARTIER / MEJURI STYLE) ==================== */
+/* ==================== FULL-BLEED EDITORIAL PHOTO SLIDER (CARTIER / MEJURI STYLE) ==================== */
 .hero-editorial {
   position: relative;
-  min-height: clamp(470px, 74vh, 690px);
+  min-height: clamp(500px, 78vh, 710px);
   display: flex;
   align-items: flex-end;
   overflow: hidden;
-  background: #2c2017;
+  background: #1e150f;
+  touch-action: pan-y;
 }
-.hero-editorial-bg {
+.hero-slides-stage {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+.hero-slide-layer {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 0.85s ease;
+  pointer-events: none;
+}
+.hero-slide-layer.active { opacity: 1; }
+
+/* Ambient warm blurred backdrop so vertical/4:5 IG photos fill widescreen seamlessly */
+.hero-slide-blur {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center;
+  filter: blur(34px) brightness(0.45) saturate(1.08);
+  transform: scale(1.14);
 }
+/* Crisp uncropped subject framed softly into the composition */
+.hero-slide-focus {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  inset-inline-end: max(4vw, 0px);
+  width: min(56vw, 680px);
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  transform: scale(1.05);
+  transition: transform 6s ease-out;
+  -webkit-mask-image: linear-gradient(to left, transparent 0%, rgba(0, 0, 0, 0.92) 16%, #000 74%, transparent 100%);
+  mask-image: linear-gradient(to left, transparent 0%, rgba(0, 0, 0, 0.92) 16%, #000 74%, transparent 100%);
+}
+html[dir="ltr"] .hero-slide-focus {
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, rgba(0, 0, 0, 0.92) 16%, #000 74%, transparent 100%);
+  mask-image: linear-gradient(to right, transparent 0%, rgba(0, 0, 0, 0.92) 16%, #000 74%, transparent 100%);
+}
+.hero-slide-layer.active .hero-slide-focus { transform: scale(1); }
+
 .hero-editorial-scrim {
   position: absolute;
   inset: 0;
+  z-index: 1;
   background:
-    linear-gradient(to top, rgba(22, 15, 10, 0.92) 0%, rgba(22, 15, 10, 0.56) 44%, rgba(22, 15, 10, 0.1) 100%);
+    linear-gradient(to top, rgba(18, 12, 8, 0.94) 0%, rgba(18, 12, 8, 0.56) 46%, rgba(18, 12, 8, 0.14) 100%),
+    linear-gradient(to left, rgba(18, 12, 8, 0.72) 0%, rgba(18, 12, 8, 0.18) 54%, transparent 100%);
 }
 html[dir="ltr"] .hero-editorial-scrim {
   background:
-    linear-gradient(to top, rgba(22, 15, 10, 0.92) 0%, rgba(22, 15, 10, 0.56) 44%, rgba(22, 15, 10, 0.1) 100%);
+    linear-gradient(to top, rgba(18, 12, 8, 0.94) 0%, rgba(18, 12, 8, 0.56) 46%, rgba(18, 12, 8, 0.14) 100%),
+    linear-gradient(to right, rgba(18, 12, 8, 0.72) 0%, rgba(18, 12, 8, 0.18) 54%, transparent 100%);
 }
 .hero-editorial-inner {
   position: relative;
   z-index: 2;
-  padding-block: 56px;
+  padding-block: 52px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  flex-wrap: wrap;
 }
 .hero-editorial-copy {
   max-width: 560px;
@@ -329,20 +375,20 @@ html[dir="ltr"] .hero-editorial-scrim {
 }
 .hero-editorial-title {
   margin: 0 0 12px;
-  font-size: clamp(2rem, 4.1vw, 3.35rem);
-  line-height: 1.18;
+  font-size: clamp(1.95rem, 4vw, 3.2rem);
+  line-height: 1.2;
   font-weight: 700;
   color: #ffffff;
 }
 html[dir="ltr"] .hero-editorial-title {
   font-family: var(--font-serif);
   font-weight: 600;
-  font-size: clamp(2.4rem, 4.8vw, 4rem);
+  font-size: clamp(2.35rem, 4.7vw, 3.85rem);
 }
 .hero-editorial-sub {
-  margin: 0 0 28px;
-  color: rgba(255, 248, 238, 0.86);
-  font-size: 1rem;
+  margin: 0 0 26px;
+  color: rgba(255, 248, 238, 0.88);
+  font-size: 0.98rem;
   max-width: 470px;
 }
 .hero-editorial-actions {
@@ -363,21 +409,65 @@ html[dir="ltr"] .hero-editorial-title {
   letter-spacing: 0.04em;
   border: 1px solid #fffaf2;
   border-radius: 2px;
-  transition: background 0.22s ease, color 0.22s ease, border-color 0.22s ease;
+  transition: background 0.22s ease, color 0.22s ease;
 }
-.editorial-cta-btn:hover {
-  background: transparent;
-  color: #fffaf2;
-}
+.editorial-cta-btn:hover { background: transparent; color: #fffaf2; }
 .editorial-cta-link {
   color: var(--gold-light);
   font-weight: 700;
   font-size: 0.92rem;
   padding-bottom: 3px;
   border-bottom: 1px solid rgba(231, 207, 158, 0.65);
-  transition: opacity 0.2s ease;
 }
 .editorial-cta-link:hover { opacity: 0.8; }
+
+.hero-slider-controls {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+.hero-slider-dots {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.hero-dot-bar {
+  width: 24px;
+  height: 3px;
+  border: none;
+  padding: 0;
+  border-radius: 2px;
+  background: rgba(255, 250, 242, 0.32);
+  cursor: pointer;
+  transition: width 0.25s ease, background 0.25s ease;
+}
+.hero-dot-bar.active {
+  width: 42px;
+  background: var(--gold-light);
+}
+.hero-slider-arrows { display: flex; gap: 8px; }
+.hero-arrow-btn {
+  width: 40px;
+  height: 40px;
+  border-radius: 2px;
+  border: 1px solid rgba(255, 250, 242, 0.35);
+  background: rgba(22, 15, 10, 0.35);
+  color: #fffaf2;
+  font-size: 1.35rem;
+  line-height: 1;
+  cursor: pointer;
+  transition: border-color 0.2s ease, background 0.2s ease;
+}
+.hero-arrow-btn:hover { background: #fffaf2; color: #241911; border-color: #fffaf2; }
+
+@media (max-width: 780px) {
+  .hero-slide-focus {
+    inset-inline: 0;
+    width: 100%;
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+}
 
 /* ==================== SECTION HEADERS ==================== */
 .section-head {

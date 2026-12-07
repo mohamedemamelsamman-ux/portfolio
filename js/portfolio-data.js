@@ -1261,15 +1261,15 @@ window.DEFAULT_PORTFOLIO_DATA = {
     },
     {
       "id": "sc-lune-accessories",
-      "image": "Projects/lune-accessories/assets/images/hero-giftbox.svg",
+      "image": "Projects/lune-accessories/assets/images/ig-giftbox-tied.jpg",
       "badge": { "ar": "متجر هدايا وإكسسوارات + Admin", "en": "Accessories & Gifts + Admin" },
       "category": { "ar": "متاجر وهدايا • Store + Admin", "en": "Jewelry & Gifting • B2C + B2B" },
       "title": { "ar": "Lune Accessories & Gifts — متجر ولوحة إدارة", "en": "Lune Accessories & Gifts — Store & Admin" },
       "desc": {
-        "ar": "نموذج متجر إكسسوارات وهدايا نسائية مع مصمم بوكسات الهدايا التفاعلي، اختيار Gold/Silver بالكميات، طلبات هدايا الشركات (Corporate Gifts)، ولوحة تحكم Admin متكاملة لإدارة الطلبات والمخزون، جاهز للتنفيذ بـ ASP.NET Core MVC و SQL Server.",
-        "en": "Jewelry & luxury gifting storefront featuring Gold/Silver variant stock tracking, an interactive Custom Gift Box Builder, Corporate Gifts B2B lead capture, and a synced Admin Dashboard — architected for ASP.NET Core MVC & SQL Server."
+        "ar": "نموذج متجر إكسسوارات وهدايا نسائية مستوحى من صفحة @lune5_7 مع بانر سلايدر لصور حقيقية، منتجات فعلية بالـ Variants، مصمم بوكسات الهدايا، طلبات الشركات، ولوحة Admin متكاملة جاهزة للتنفيذ بـ ASP.NET Core MVC و SQL Server.",
+        "en": "Jewelry & luxury gifting storefront inspired by @lune5_7 featuring a real-photo editorial Hero slider, actual catalog items & color variants, Custom Gift Box Builder, Corporate Gifts B2B, and synced Admin Dashboard — architected for ASP.NET Core MVC & SQL Server."
       },
-      "tech": ["Storefront + Admin", "Gift Box Builder", "Corporate B2B", "AR/EN"],
+      "tech": ["Storefront + Admin", "Real IG Catalog", "Gift Box Builder", "AR/EN"],
       "url": "Projects/lune-accessories/index.html",
       "cta": { "ar": "معاينة متجر Lune والـ Admin", "en": "Open Lune Store & Admin" }
     }
@@ -1335,9 +1335,11 @@ window.getPortfolioData = function () {
           const coachProj = defaults.showcaseProjects.find((p) => p.id === "sc-coach");
           if (coachProj) parsed.showcaseProjects.push(coachProj);
         }
-        if (!parsed.showcaseProjects.some((p) => p.id === "sc-lune-accessories")) {
-          const luneAccProj = defaults.showcaseProjects.find((p) => p.id === "sc-lune-accessories");
-          if (luneAccProj) parsed.showcaseProjects.push(luneAccProj);
+        const luneAccDefault = defaults.showcaseProjects.find((p) => p.id === "sc-lune-accessories");
+        const luneAccIdx = parsed.showcaseProjects.findIndex((p) => p.id === "sc-lune-accessories");
+        if (luneAccDefault) {
+          if (luneAccIdx === -1) parsed.showcaseProjects.push(luneAccDefault);
+          else parsed.showcaseProjects[luneAccIdx] = luneAccDefault;
         }
         localStorage.setItem("me_portfolio_cms_data", JSON.stringify(parsed));
       }
